@@ -1,8 +1,8 @@
 package com.labpro.model;
 
-public class Parcel {
+public class Parsel {
 
-    private int idParcel;
+    private int idParsel;
     private int panjangCm; 
     private int lebarCm;  
     private int tinggiCm; 
@@ -10,8 +10,8 @@ public class Parcel {
     private String jenisBarang;
     private String status;
 
-    public Parcel(int idParcel, int panjangCm, int lebarCm, int tinggiCm, int beratGram, String jenisBarang) {
-        this.idParcel = idParcel;
+    public Parsel(int idParsel, int panjangCm, int lebarCm, int tinggiCm, int beratGram, String jenisBarang) {
+        this.idParsel = idParsel;
         this.panjangCm = panjangCm;
         this.lebarCm = lebarCm;
         this.tinggiCm = tinggiCm;
@@ -20,8 +20,8 @@ public class Parcel {
         this.status = "registered";
     }
 
-    public int getIdParcel() {
-        return idParcel;
+    public int getIdParsel() {
+        return idParsel;
     }
 
     public int getPanjangCm() {
@@ -52,8 +52,8 @@ public class Parcel {
         return status;
     }
 
-    public void setIdParcel(int idParcel) {
-        this.idParcel = idParcel;
+    public void setIdParsel(int idParsel) {
+        this.idParsel = idParsel;
     }
 
     public void setPanjangCm(int panjangCm) {
@@ -98,8 +98,8 @@ public class Parcel {
 
     @Override
     public String toString() {
-        return "Parcel{" +
-               "idParcel=" + idParcel +
+        return "Parsel{" +
+               "idParsel=" + idParsel +
                ", dimensi='" + getDimensiFormatted() + '\'' + 
                ", beratGram=" + beratGram +
                ", jenisBarang='" + jenisBarang + '\'' +
