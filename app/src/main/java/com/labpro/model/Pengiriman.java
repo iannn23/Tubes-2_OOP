@@ -254,21 +254,21 @@ public class Pengiriman {
     // metode toString()
     @Override
     public String toString() {
-        return "Pengiriman{" +
-                "id='" + id + '\'' +
-                ", noResi='" + noResi + '\'' +
-                ", tujuan='" + tujuan + '\'' +
-                ", tipe=" + tipe +
-                ", customInfo=" + customInfo +
-                ", status=" + status +
-                ", tanggalPembuatan=" + tanggalPembuatan +
-                ", tanggalDiperbarui=" + tanggalDiperbarui +
-                ", namaPengirim='" + namaPengirim + '\'' +
-                ", noTelpPengirim='" + noTelpPengirim + '\'' +
-                ", namaPenerima='" + namaPenerima + '\'' +
-                ", noTelpPenerima='" + noTelpPenerima + '\'' +
-                ", listParsel=" + listParsel +
-                '}';
+        return "Pengiriman{\n" +
+                "  id='" + id + "'\n" +
+                "  noResi='" + noResi + "'\n" +
+                "  tujuan='" + tujuan + "'\n" +
+                "  tipe=" + tipe + "\n" +
+                "  customInfo=" + customInfo + "\n" +
+                "  status=" + status + "\n" +
+                "  tanggalPembuatan=" + tanggalPembuatan + "\n" +
+                "  tanggalDiperbarui=" + tanggalDiperbarui + "\n" +
+                "  namaPengirim='" + namaPengirim + "'\n" +
+                "  noTelpPengirim='" + noTelpPengirim + "'\n" +
+                "  namaPenerima='" + namaPenerima + "'\n" +
+                "  noTelpPenerima='" + noTelpPenerima + "'\n" +
+                "  listParsel=" + listParsel + "\n" +
+                "}";
     }
 
     // metode equals
