@@ -1,4 +1,4 @@
-package com.labpro.Parcel;
+package com.labpro.model;
 
 public class Parcel {
 
