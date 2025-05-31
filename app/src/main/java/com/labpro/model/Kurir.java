@@ -1,99 +1,152 @@
 package com.labpro.model;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.time.LocalDate;
+import java.time.Period;
 
 public class Kurir {
     private String id;
     private String nama;
-    private String noTelp;
-    private String email;
+
+    public enum JenisKelamin {
+        Male, Female;
+    }
+    private JenisKelamin jenisKelamin;
+
+    private String fotoPath;
+    private LocalDate tanggalLahir;
     private String jenisKendaraan;
-    private boolean tersedia;
-    private List<String> daftarPengiriman; // ID pengiriman yang ditangani
 
     // Constructor
-    public Kurir(String id, String nama, String noTelp, String email, String jenisKendaraan) {
-        assert id != null && !id.isEmpty() : "ID kurir tidak boleh kosong";
-        assert nama != null && !nama.isEmpty() : "Nama kurir tidak boleh kosong";
-        assert noTelp != null && noTelp.matches("\\d{10,15}") : "No telp kurir invalid";
-        
+    public Kurir(String id,
+                 String nama,
+                 JenisKelamin jenisKelamin,
+                 String fotoPath,
+                 LocalDate tanggalLahir,
+                 String jenisKendaraan) {
+        if (id == null || id.isEmpty()) {
+            throw new IllegalArgumentException("ID Kurir tidak boleh kosong");
+        }
+        if (nama == null || nama.length() < 3) {
+            throw new IllegalArgumentException("Nama Kurir minimal 3 karakter");
+        }
+        if (jenisKelamin == null) {
+            throw new IllegalArgumentException("Jenis Kelamin tidak boleh null");
+        }
+        if (fotoPath == null || fotoPath.isEmpty()) {
+            throw new IllegalArgumentException("Foto path tidak boleh kosong");
+        }
+        if (tanggalLahir == null || tanggalLahir.isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException("Tanggal Lahir tidak valid");
+        }
+        if (jenisKendaraan == null || jenisKendaraan.isEmpty()) {
+            throw new IllegalArgumentException("Jenis Kendaraan tidak boleh kosong");
+        }
+
         this.id = id;
         this.nama = nama;
-        this.noTelp = noTelp;
-        this.email = email;
+        this.jenisKelamin = jenisKelamin;
+        this.fotoPath = fotoPath;
+        this.tanggalLahir = tanggalLahir;
         this.jenisKendaraan = jenisKendaraan;
-        this.tersedia = true;
-        this.daftarPengiriman = new ArrayList<>();
     }
 
-    // Default constructor
-    public Kurir() {
-        this.id = "";
-        this.nama = "";
-        this.noTelp = "";
-        this.email = "";
-        this.jenisKendaraan = "";
-        this.tersedia = true;
-        this.daftarPengiriman = new ArrayList<>();
+    // Getter & Setter
+    public String getId() {
+        return id;
     }
 
-    // Getters
-    public String getId() { return id; }
-    public String getNama() { return nama; }
-    public String getNoTelp() { return noTelp; }
-    public String getEmail() { return email; }
-    public String getJenisKendaraan() { return jenisKendaraan; }
-    public boolean isTersedia() { return tersedia; }
-    public List<String> getDaftarPengiriman() { return new ArrayList<>(daftarPengiriman); }
-
-    // Setters
     public void setId(String id) {
-        assert id != null && !id.isEmpty() : "ID kurir tidak boleh kosong";
+        if (id == null || id.isEmpty()) {
+            throw new IllegalArgumentException("ID Kurir tidak boleh kosong");
+        }
         this.id = id;
+    }
+
+    public String getNama() {
+        return nama;
     }
 
     public void setNama(String nama) {
-        assert nama != null && !nama.isEmpty() : "Nama kurir tidak boleh kosong";
+        if (nama == null || nama.length() < 3) {
+            throw new IllegalArgumentException("Nama Kurir minimal 3 karakter");
+        }
         this.nama = nama;
     }
 
-    public void setNoTelp(String noTelp) {
-        assert noTelp != null && noTelp.matches("\\d{10,15}") : "No telp kurir invalid";
-        this.noTelp = noTelp;
+    public JenisKelamin getJenisKelamin() {
+        return jenisKelamin;
     }
 
-    public void setEmail(String email) {
-        this.email = email;
+    public void setJenisKelamin(JenisKelamin jenisKelamin) {
+        if (jenisKelamin == null) {
+            throw new IllegalArgumentException("Jenis Kelamin tidak boleh null");
+        }
+        this.jenisKelamin = jenisKelamin;
+    }
+
+    public String getFotoPath() {
+        return fotoPath;
+    }
+
+    public void setFotoPath(String fotoPath) {
+        if (fotoPath == null || fotoPath.isEmpty()) {
+            throw new IllegalArgumentException("Foto path tidak boleh kosong");
+        }
+        this.fotoPath = fotoPath;
+    }
+
+    public LocalDate getTanggalLahir() {
+        return tanggalLahir;
+    }
+
+    public void setTanggalLahir(LocalDate tanggalLahir) {
+        if (tanggalLahir == null || tanggalLahir.isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException("Tanggal Lahir tidak valid");
+        }
+        this.tanggalLahir = tanggalLahir;
+    }
+
+    public String getJenisKendaraan() {
+        return jenisKendaraan;
     }
 
     public void setJenisKendaraan(String jenisKendaraan) {
+        if (jenisKendaraan == null || jenisKendaraan.isEmpty()) {
+            throw new IllegalArgumentException("Jenis Kendaraan tidak boleh kosong");
+        }
         this.jenisKendaraan = jenisKendaraan;
     }
 
-    public void setTersedia(boolean tersedia) {
-        this.tersedia = tersedia;
-    }
-
-    // Methods untuk mengelola pengiriman
-    public void ambilPengiriman(String idPengiriman) {
-        assert idPengiriman != null && !idPengiriman.isEmpty() : "ID pengiriman invalid";
-        if (!daftarPengiriman.contains(idPengiriman)) {
-            daftarPengiriman.add(idPengiriman);
-            this.tersedia = false;
-        }
-    }
-
-    public void selesaiPengiriman(String idPengiriman) {
-        daftarPengiriman.remove(idPengiriman);
-        if (daftarPengiriman.isEmpty()) {
-            this.tersedia = true;
-        }
+    /**
+     * Hitung umur kurir berdasarkan tanggal lahir hingga hari ini (tahun penuh).
+     */
+    public int getUmur() {
+        return Period.between(this.tanggalLahir, LocalDate.now()).getYears();
     }
 
     @Override
     public String toString() {
-        return String.format("Kurir{id='%s', nama='%s', noTelp='%s', email='%s', jenisKendaraan='%s', tersedia=%s, jumlahPengiriman=%d}",
-                id, nama, noTelp, email, jenisKendaraan, tersedia, daftarPengiriman.size());
+        return "Kurir{\n" +
+            "  id='" + id + "'\n" +
+            "  nama='" + nama + "'\n" +
+            "  jenisKelamin=" + jenisKelamin + "\n" +
+            "  fotoPath='" + fotoPath + "'\n" +
+            "  tanggalLahir=" + tanggalLahir + "\n" +
+            "  umur=" + getUmur() + " tahun\n" +
+            "  jenisKendaraan='" + jenisKendaraan + "'\n" +
+            "}";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Kurir)) return false;
+        Kurir kurir = (Kurir) o;
+        return id.equals(kurir.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return id.hashCode();
     }
 }
