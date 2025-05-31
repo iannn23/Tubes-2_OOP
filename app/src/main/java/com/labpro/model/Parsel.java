@@ -98,12 +98,12 @@ public class Parsel {
 
     @Override
     public String toString() {
-        return "Parsel{" +
-               "idParsel=" + idParsel +
-               ", dimensi='" + getDimensiFormatted() + '\'' + 
-               ", beratGram=" + beratGram +
-               ", jenisBarang='" + jenisBarang + '\'' +
-               ", status='" + status + '\'' +
-               '}';
+        return "Parsel{\n" +
+            "  idParsel=" + idParsel + "\n" +
+            "  dimensi='" + getDimensiFormatted() + "'\n" + 
+            "  beratGram=" + beratGram + "\n" +
+            "  jenisBarang='" + jenisBarang + "'\n" +
+            "  status='" + status + "'\n" +
+            "}";
     }
 }
