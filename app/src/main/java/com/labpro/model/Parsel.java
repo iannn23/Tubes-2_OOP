@@ -1,8 +1,10 @@
 package com.labpro.model;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class Parsel {
 
-    private int idParsel;
+    private String id;
     private int panjangCm; 
     private int lebarCm;  
     private int tinggiCm; 
@@ -10,8 +12,8 @@ public class Parsel {
     private String jenisBarang;
     private String status;
 
-    public Parsel(int idParsel, int panjangCm, int lebarCm, int tinggiCm, int beratGram, String jenisBarang) {
-        this.idParsel = idParsel;
+    public Parsel(String id, int panjangCm, int lebarCm, int tinggiCm, int beratGram, String jenisBarang) {
+        this.id = id;
         this.panjangCm = panjangCm;
         this.lebarCm = lebarCm;
         this.tinggiCm = tinggiCm;
@@ -19,9 +21,10 @@ public class Parsel {
         this.jenisBarang = jenisBarang;
         this.status = "registered";
     }
+    public Parsel() { }
 
-    public int getIdParsel() {
-        return idParsel;
+    public String getId() {
+        return id;
     }
 
     public int getPanjangCm() {
@@ -52,8 +55,8 @@ public class Parsel {
         return status;
     }
 
-    public void setIdParsel(int idParsel) {
-        this.idParsel = idParsel;
+    public void setId(String id) {
+        this.id = id;
     }
 
     public void setPanjangCm(int panjangCm) {
@@ -98,12 +101,12 @@ public class Parsel {
 
     @Override
     public String toString() {
-        return "Parsel{" +
-               "idParsel=" + idParsel +
-               ", dimensi='" + getDimensiFormatted() + '\'' + 
-               ", beratGram=" + beratGram +
-               ", jenisBarang='" + jenisBarang + '\'' +
-               ", status='" + status + '\'' +
-               '}';
+        return "Parsel{\n" +
+            "  idParsel=" + id + "\n" +
+            "  dimensi='" + getDimensiFormatted() + "'\n" + 
+            "  beratGram=" + beratGram + "\n" +
+            "  jenisBarang='" + jenisBarang + "'\n" +
+            "  status='" + status + "'\n" +
+            "}";
     }
 }
