@@ -9,9 +9,14 @@ public class App extends Application {
 
     @Override
     public void start(Stage primaryStage) throws Exception {
-        Parent root = FXMLLoader.load(getClass().getResource("/fxml/main.fxml"));
-        primaryStage.setTitle("LabPro Courier App");
-        primaryStage.setScene(new Scene(root));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/main.fxml"));
+        Scene scene = new Scene(loader.load());
+
+        MainController controller = loader.getController();
+        controller.loadDashboard();
+
+        primaryStage.setTitle("Courier App");
+        primaryStage.setScene(scene);
         primaryStage.show();
     }
 
