@@ -7,6 +7,22 @@
 
 <AnchorPane fx:id="mainPane" prefHeight="720.0" prefWidth="1280.0" style="-fx-background-color: #ECECEC;" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.labpro.MainController">
    <children>
+
+      <!-- Digital clock di tampilkan di bagian kanan atas -->
+      <VBox alignment="TOP_RIGHT" layoutX="1020.0" layoutY="15.0" spacing="3">
+         <children>
+            <!-- Display waktu pada digital clock -->
+            <Label fx:id="digitalClockLabel" alignment="CENTER" prefHeight="40.0" prefWidth="240.0" 
+                   style="-fx-background-color: linear-gradient(to right, #1a237e, #3949ab); -fx-background-radius: 15; -fx-text-fill: #00ff41; -fx-font-family: 'Courier New', 'Lucida Console', monospace; -fx-font-size: 22px; -fx-font-weight: bold; -fx-padding: 10 20 10 20; -fx-border-color: #00ff41; -fx-border-width: 2; -fx-border-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,255,65,0.5), 8, 0, 0, 0);"
+                   text="00:00:00" />
+            
+            <!-- Digital tanggal pada digital clock -->
+            <Label fx:id="digitalDateLabel" alignment="CENTER" prefHeight="28.0" prefWidth="240.0"
+                   style="-fx-background-color: linear-gradient(to right, #072138, #1976d2); -fx-background-radius: 12; -fx-text-fill: #ffffff; -fx-font-family: 'Arial', sans-serif; -fx-font-size: 13px; -fx-font-weight: bold; -fx-padding: 6 15 6 15; -fx-border-color: #1976d2; -fx-border-width: 1; -fx-border-radius: 12;"
+                   text="Senin, 01 Januari 2025" />
+         </children>
+      </VBox>
+      
       <!-- Sidebar Navbar -->
       <VBox alignment="TOP_CENTER" layoutX="16.0" layoutY="122.0" prefHeight="598.0" prefWidth="260.0" spacing="20" style="-fx-background-color: #072138; -fx-background-radius: 40 40 0 0; -fx-padding: 15 10 0 10;">
          <children>
@@ -57,7 +73,6 @@
          </children>
       </VBox>
 
-
       <!-- Konten utama -->
       <StackPane layoutY="8.0" prefHeight="117.0" prefWidth="292.0">
          <!-- Latar belakang -->
@@ -79,13 +94,15 @@
             <Label prefHeight="30.0" prefWidth="122.0" style="-fx-font-size: 25px; -fx-letter-spacing: 50px ; -fx-text-fill: #072138; -fx-font-weight: bold;" text="O.W.C.A" />
          </HBox>
       </StackPane>
-      <Button fx:id="userButton" alignment="CENTER" contentDisplay="TOP" layoutX="1236.0" layoutY="20.0" mnemonicParsing="false" prefHeight="87.0" prefWidth="95.0" styleClass="user-button" text="User">
+      
+      <Button fx:id="userButton" alignment="CENTER" contentDisplay="TOP" layoutX="1236.0" layoutY="130.0" mnemonicParsing="false" prefHeight="87.0" prefWidth="95.0" styleClass="user-button" text="User">
          <graphic>
             <ImageView fitHeight="42.0" fitWidth="53.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../image/user.png" />
                </image></ImageView>
          </graphic></Button>
+      
       <AnchorPane fx:id="contentPane" layoutX="310.0" prefHeight="720.0" prefWidth="1021.0" />
    </children>
 </AnchorPane>
