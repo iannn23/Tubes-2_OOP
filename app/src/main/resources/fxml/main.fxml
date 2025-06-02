@@ -10,19 +10,12 @@
       <!-- Sidebar Navbar -->
       <VBox alignment="TOP_CENTER" layoutX="16.0" layoutY="122.0" prefHeight="598.0" prefWidth="260.0" spacing="20" style="-fx-background-color: #072138; -fx-background-radius: 40 40 0 0; -fx-padding: 15 10 0 10;">
          <children>
-            <Button fx:id="btnDashboard" onAction="#loadDashboard" prefHeight="68.0" prefWidth="239.0" styleClass="button-navbar" text="Manajemen&#10;Pengiriman">
+            <Button fx:id="btnDashboard" onAction="#loadDashboard" prefHeight="68.0" prefWidth="239.0" styleClass="button-navbar" text="Dashboard"></Button>
+            <Button fx:id="btnManajemenPnegiriman" onAction="#loadManajemenPengiriman" prefHeight="68.0" prefWidth="253.0" styleClass="button-navbar" text="Manajemen&#10;Pengiriman">
                <graphic>
                   <ImageView fitHeight="40.0" fitWidth="52.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../image/icon.png" />
-                     </image>
-                  </ImageView>
-               </graphic></Button>
-            <Button fx:id="btnTransaksi" onAction="#loadTransaksi" prefHeight="68.0" prefWidth="253.0" styleClass="button-navbar" text="Tracking&#10;Pengiriman">
-               <graphic>
-                  <ImageView fitHeight="40.0" fitWidth="52.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../image/tests.png" />
                      </image>
                   </ImageView>
                </graphic>

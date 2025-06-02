@@ -46,6 +46,12 @@
             <artifactId>jackson-dataformat-xml</artifactId>
             <version>2.14.0</version> <!-- atau versi Jackson yang kamu pakai -->
         </dependency>
+
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-core</artifactId>
+            <version>2.14.0</version>
+        </dependency>
         
         <dependency>
             <groupId>org.junit.jupiter</groupId>

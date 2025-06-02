@@ -48,6 +48,18 @@ public class MainController{
     }
 
     @FXML
+    private void loadManajemenPengiriman() throws Exception {
+        AnchorPane pane = FXMLLoader.load(getClass().getResource("/fxml/ManajemenPengiriman.fxml"));
+        contentPane.getChildren().removeIf(node -> node != userButton); // hapus semua kecuali userButton
+        AnchorPane.setTopAnchor(pane, 0.0);
+        AnchorPane.setBottomAnchor(pane, 0.0);
+        AnchorPane.setLeftAnchor(pane, 0.0);
+        AnchorPane.setRightAnchor(pane, 0.0);
+        contentPane.getChildren().add(pane);
+        userButton.toFront(); // pastikan tombol tetap di atas
+    }
+
+    @FXML
     private void loadSetting() throws Exception{
         AnchorPane pane = FXMLLoader.load(getClass().getResource("/fxml/Kurir.fxml"));
         contentPane.getChildren().setAll(pane);

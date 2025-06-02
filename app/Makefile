@@ -21,7 +21,7 @@ setup:
 
 # Compile dengan Maven
 build: setup
-	mvn clean package
+	mvn package
 
 # Jalankan aplikasi yang sudah dibuild
 run: build
@@ -37,7 +37,8 @@ test: setup
 
 # Bersihkan hasil build
 clean:
-	mvn clean
+	@echo "Cleaning target folder contents..."
+	@rm -rf target/* target/.* 2>/dev/null || true
 
 # Compile dan jalankan aplikasi secara bersamaan
 all: build run
