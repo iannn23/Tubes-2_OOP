@@ -31,7 +31,6 @@ public class Pengiriman {
                String noResi,
                String tujuan,
                TipePengiriman tipe,
-               CustomInformation customInfo, // null jika domestik
                Status status,
                LocalDateTime tanggalPembuatan,
                LocalDateTime tanggalDiperbarui,
@@ -55,7 +54,6 @@ public class Pengiriman {
 
         // Jika Internasional, customInfo dan kode/pathe dokumen pajak wajib valid
         if (tipe == TipePengiriman.Internasional) {
-            assert customInfo != null : "Informasi paket internasional tidak valid";
             assert kodePajak != null && !kodePajak.isEmpty() : "Kode pajak invalid";
             assert pathDokumenPajak != null && !pathDokumenPajak.isEmpty() : "Dokumen pajak invalid";
         } else {
@@ -74,7 +72,12 @@ public class Pengiriman {
         this.namaPenerima = namaPenerima;
         this.noTelpPenerima = noTelpPenerima;
         this.listParsel = (listParsel != null) ? listParsel : new ArrayList<>();
-        this.customInfo = customInfo;
+        if (this.tipe == TipePengiriman.Domestik) {
+            this.customInfo = null;
+        }
+        else {
+            this.customInfo = new CustomInformation(kodePajak, pathDokumenPajak);
+        }
     }
 
     public Pengiriman() {
