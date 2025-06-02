@@ -1,5 +1,10 @@
 package com.labpro.model;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Parsel {
@@ -23,40 +28,8 @@ public class Parsel {
     }
     public Parsel() { }
 
-    public String getId() {
-        return id;
-    }
-
-    public int getPanjangCm() {
-        return panjangCm;
-    }
-
-    public int getLebarCm() {
-        return lebarCm;
-    }
-
-    public int getTinggiCm() {
-        return tinggiCm;
-    }
-
     public String getDimensiFormatted() {
         return String.format("%dx%dx%d cm", panjangCm, lebarCm, tinggiCm);
-    }
-
-    public int getBeratGram() {
-        return beratGram;
-    }
-
-    public String getJenisBarang() {
-        return jenisBarang;
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
-    public void setId(String id) {
-        this.id = id;
     }
 
     public void setPanjangCm(int panjangCm) {
@@ -89,14 +62,6 @@ public class Parsel {
         } else {
             System.err.println("Berat harus lebih besar dari 0.");
         }
-    }
-
-    public void setJenisBarang(String jenisBarang) {
-        this.jenisBarang = jenisBarang;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
     }
 
     @Override

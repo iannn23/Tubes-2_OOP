@@ -1,11 +1,16 @@
 package com.labpro.model;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+@Getter
+@Setter
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Pengiriman {
@@ -82,19 +87,7 @@ public class Pengiriman {
 
     public Pengiriman() {}
 
-    // Getter & Setter
-
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    public String getId() {
-        return id;
-    }
-    
-    public String getNoResi() {
-        return noResi;
-    }
+    // Essential Getter & Setter
 
     public void setNoResi(String noResi) {
         if (noResi == null || noResi.isEmpty()) {
@@ -103,19 +96,11 @@ public class Pengiriman {
         this.noResi = noResi;
     }
 
-    public String getTujuan() {
-        return tujuan;
-    }
-
     public void setTujuan(String tujuan) {
         if (tujuan == null || tujuan.isEmpty()) {
             throw new IllegalArgumentException("Tujuan tidak boleh kosong");
         }
         this.tujuan = tujuan;
-    }
-
-    public TipePengiriman getTipe() {
-        return tipe;
     }
 
     public void setTipe(TipePengiriman tipe) {
@@ -128,14 +113,17 @@ public class Pengiriman {
             this.customInfo = null;
         }
 
+
         if (tipe == TipePengiriman.Internasional && this.customInfo == null) {
             CustomInformation defaultCustomInfo = new CustomInformation("-", "-");
             this.customInfo = defaultCustomInfo; // Set default CustomInformation jika Internasional
         }
     }
 
-    public CustomInformation getCustomInfo() {
-        return customInfo;
+        if (tipe == TipePengiriman.Internasional && this.customInfo == null) {
+            CustomInformation defaultCustomInfo = new CustomInformation("-", "-");
+            this.customInfo = defaultCustomInfo; // Set default CustomInformation jika Internasional
+        }
     }
 
     public void setCustomInfo(CustomInformation customInfo) {
