@@ -139,6 +139,11 @@ public class Pengiriman {
         if (tipe == TipePengiriman.Domestik) {
             this.customInfo = null;
         }
+
+        if (tipe == TipePengiriman.Internasional && this.customInfo == null) {
+            CustomInformation defaultCustomInfo = new CustomInformation("-", "-");
+            this.customInfo = defaultCustomInfo; // Set default CustomInformation jika Internasional
+        }
     }
 
     public CustomInformation getCustomInfo() {
@@ -146,13 +151,16 @@ public class Pengiriman {
     }
 
     public void setCustomInfo(CustomInformation customInfo) {
-        if (this.tipe != TipePengiriman.Internasional) {
-            throw new IllegalStateException("Hanya Internasional yang boleh punya CustomInformation");
-        }
-        if (customInfo == null) {
-            throw new IllegalArgumentException("CustomInformation tidak boleh null");
-        }
         this.customInfo = customInfo;
+    }
+
+    public void validateCustomInfo() {
+        if (this.tipe == TipePengiriman.Domestik && this.customInfo != null) {
+            throw new IllegalStateException("CustomInformation tidak boleh ada untuk pengiriman Domestik");
+        }
+        if (this.tipe == TipePengiriman.Internasional && this.customInfo == null) {
+            throw new IllegalStateException("CustomInformation wajib untuk pengiriman Internasional");
+        }
     }
 
     // public void setCustomInfo(CustomInformation customInfo) {
