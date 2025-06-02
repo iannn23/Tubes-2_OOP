@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="720" prefWidth="1030" style="-fx-background-color: #ECECEC;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+    <children>
+        <Label layoutX="50" layoutY="50" text="Ini halaman Dashboard" />
+        <ImageView fitHeight="509.0" fitWidth="514.0" layoutX="261.0" layoutY="105.0" opacity="0.28" pickOnBounds="true" preserveRatio="true">
+            <image>
+                <Image url="@../image/owca-logo.png" />
+            </image>
+        </ImageView>
+    </children>
+</AnchorPane>

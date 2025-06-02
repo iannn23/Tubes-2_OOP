@@ -3,6 +3,7 @@ package com.labpro.model;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -11,7 +12,8 @@ import com.labpro.datastore.JSONAdapter;
 import com.labpro.datastore.KurirRepository;
 import com.labpro.datastore.ParselRepository;
 import com.labpro.datastore.PengirimanRepository;
-import com.labpro.model.Kurir.JenisKelamin;                  // enum Status (Misalnya Menunggu, Diproses, dll.)
+import com.labpro.model.Kurir.JenisKelamin;
+
 
 /**
  * Kelas Main di paket com.labpro.model
@@ -50,7 +52,7 @@ public class Main {
         // Tampilkan seluruh Kurir
         System.out.println("=== Daftar Kurir ===");
         List<Kurir> semuaKurir = kurirRepo.findAll();
-        semuaKurir.forEach(k -> System.out.println(k.getId() + " • " + k.getNama()));
+        semuaKurir.forEach(k -> System.out.println(k.getId() + " • " + k.getNama() + " • " + k.getJenisKelamin() + " • " + k.getJenisKendaraan()));
 
         // Update data Kurir K002
         k2.setNama("Siti Nurhaliza");
@@ -78,6 +80,7 @@ public class Main {
         parselRepo.findAll().forEach(p ->
             System.out.println(p.getId() + " • " + p.getJenisBarang() + " • Status: " + p.getStatus()));
 
+        
         // -------------------------------------------------
         // 3. UJI PENGIRIMAN
         // -------------------------------------------------
@@ -85,56 +88,34 @@ public class Main {
             new JSONAdapter<>(new TypeReference<List<Pengiriman>>() {});
         PengirimanRepository pengirimanRepo = new PengirimanRepository(pengirimanAdapter);
 
-        // === a) Buat object Pengiriman secara "empty" pakai no-arg constructor ===
-        Pengiriman s1 = new Pengiriman();  // gunakan konstruktor tanpa argumen
+        List<Parsel> daftarParsel = new ArrayList<>();
+        daftarParsel.add(p1); // Tambahkan Parsel p1 ke daftar
+        Pengiriman s1 = new Pengiriman(
+            "PENG-2025-01",                     // idPengiriman
+            "RESI-123456",                      // noResi
+            "Bandung, Jawa Barat",              // tujuan
+            Pengiriman.TipePengiriman.Internasional, // tipe
+            Status.Menunggu,                    // status awal
+            LocalDateTime.now(),                // tanggalPembuatan
+            LocalDateTime.now(),                // tanggalDiperbarui
+            "Agus Santoso",                     // namaPengirim (>= 3 karakter)
+            "081234567890",                     // noTelpPengirim (10–15 digit)
+            "Siti Aminah",                      // namaPenerima (>= 3 karakter)
+            "082987654321",                     // noTelpPenerima (10–15 digit)
+            daftarParsel,                       // listParsel
+            "mama",                                 // kodePajak (kosong untuk domestik)
+            "meme"                                  // pathDokumenPajak (kosong untuk domestik)
+        );
 
-        // Isi field sesuai setter yang ada di Pengiriman.java
-        // 1) Set semua field selain customInfo
-        s1.setId("S001");
-        s1.setNoResi("SPX00001");
-        s1.setTujuan("Jl. Sudirman 123, Jakarta");
-
-        // Karena ini DOMESTIK, set tipe Domestik
-        s1.setTipe(Pengiriman.TipePengiriman.Domestik);
-
-        // **JANGAN panggil s1.setCustomInfo(null) sama sekali.**
-        // default customInfo-nya sudah null, dan setCustomInfo akan menolak
-        // pemanggilan bila tipe != Internasional
-
-        s1.setStatus(Status.Menunggu);
-        s1.setTanggalPembuatan(LocalDateTime.now());
-        s1.setTanggalDiperbarui(LocalDateTime.now());
-        s1.setNamaPengirim("Anton");
-        s1.setNoTelpPengirim("081234567890");
-        s1.setNamaPenerima("Bima");
-        s1.setNoTelpPenerima("089876543210");
-        
-        // Mulai dengan list parsel kosong (constructor tanpa argumen sudah membuat listParsel = new ArrayList<>())
-        // Jika perlu, Anda dapat mengeset ulang atau menaruh list Parsek secara manual:
-        // s1.setListParsel(new ArrayList<>()); // sebenarnya ini sudah disiapkan di default constructor
-
-        // Karena DOMESTIK, tidak perlu isi kodePajak atau pathDokumenPajak.
-        // (Field tersebut tidak memiliki setter terpisah; saat menggunakan no-arg, 
-        //  keduanya default null—cukup aman untuk DOMESTIK.)
-
-        // === b) Tambahkan Parsel p1 ke dalam listParsel pada s1 ===
-        s1.getListParsel().add(p1);
-
-        // Jika Anda ingin menyimpan Kode Pajak (untuk Internasional), seharusnya di Pengiriman.java
-        // akan ada setter seperti setKodePajak(...) dan setPathDokumenPajak(...).
-        // Karena kita tidak menyimpan pajak untuk DOMESTIK, kita biarkan default (null).
-
-        // c) Simpan s1 ke repository / file JSON
+        System.out.println(s1.getTipe() + s1.getCustomInfo().getKodePajak());
         pengirimanRepo.save(s1);
 
-        // d) Tampilkan semua Pengiriman
-        System.out.println("\n=== Daftar Pengiriman ===");
-        pengirimanRepo.findAll().forEach(pi ->
-            System.out.println(
-                pi.getId() + " • " +
-                pi.getNoResi() + " • " +
-                pi.getStatus()
-            )
-        );
+        List<Pengiriman> semuaPengiriman = pengirimanRepo.findAll();
+
+
+        for (Pengiriman pi : semuaPengiriman) {
+            System.out.println(pi.getId() + " • " + pi.getTipe() + " • " + pi.getCustomInfo().getKodePajak());
+        }
+
     }
 }

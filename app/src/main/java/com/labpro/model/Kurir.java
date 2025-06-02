@@ -58,7 +58,7 @@ public class Kurir {
         this.jenisKendaraan = jenisKendaraan;
     }
 
-    public Kurir() { }
+    public Kurir() {}
 
     // Getter & Sette
 

@@ -85,22 +85,7 @@ public class Pengiriman {
         }
     }
 
-    public Pengiriman() {
-        // Inisialisasi default
-        this.id = "";
-        this.noResi = "";
-        this.tujuan = "";
-        this.tipe = TipePengiriman.Domestik;
-        this.customInfo = null;
-        this.status = Status.Menunggu;
-        this.tanggalPembuatan = LocalDateTime.now();
-        this.tanggalDiperbarui = LocalDateTime.now();
-        this.namaPengirim = "";
-        this.noTelpPengirim = "";
-        this.namaPenerima = "";
-        this.noTelpPenerima = "";
-        this.listParsel = new ArrayList<>();
-    }
+    public Pengiriman() {}
 
     // Essential Getter & Setter
 
@@ -128,19 +113,28 @@ public class Pengiriman {
             this.customInfo = null;
         }
 
+
         if (tipe == TipePengiriman.Internasional && this.customInfo == null) {
             CustomInformation defaultCustomInfo = new CustomInformation("-", "-");
             this.customInfo = defaultCustomInfo; // Set default CustomInformation jika Internasional
         }
     }
 
-    public void validateCustomInfo() {
-        if (this.tipe == TipePengiriman.Domestik && this.customInfo != null) {
-            throw new IllegalStateException("CustomInformation tidak boleh ada untuk pengiriman Domestik");
+        if (tipe == TipePengiriman.Internasional && this.customInfo == null) {
+            CustomInformation defaultCustomInfo = new CustomInformation("-", "-");
+            this.customInfo = defaultCustomInfo; // Set default CustomInformation jika Internasional
         }
-        if (this.tipe == TipePengiriman.Internasional && this.customInfo == null) {
-            throw new IllegalStateException("CustomInformation wajib untuk pengiriman Internasional");
+    }
+
+    public void setCustomInfo(CustomInformation customInfo) {
+        if (customInfo == null) {
+            this.customInfo = null;
+            return;
         }
+        if (this.tipe != TipePengiriman.Internasional) {
+            throw new IllegalStateException("Hanya Internasional yang boleh punya CustomInformation");
+        }
+        this.customInfo = customInfo;
     }
 
     public Status getStatus() {
