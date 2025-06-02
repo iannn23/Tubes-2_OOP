@@ -19,15 +19,16 @@ setup:
 		echo "JavaFX SDK already exists."; \
 	fi
 
-# Compile dengan Maven
-build: setup
-	mvn clean package
+# Compile dan buat fat-jar dengan Maven
+build: setup clean
+	mvn clean compile assembly:single
 
-# Jalankan aplikasi yang sudah dibuild
+# Jalankan aplikasi dari fat-jar
 run: build
 	@echo "Running the Courier App..."
 	@PATH_TO_FX="$$PWD/javafx-sdk-$(JAVAFX_VERSION)/lib" && \
-	java --module-path "$$PATH_TO_FX" --add-modules javafx.controls,javafx.fxml -jar target/courier-app-1.0-SNAPSHOT.jar
+	java --module-path "$$PATH_TO_FX" --add-modules javafx.controls,javafx.fxml \
+	     -jar target/courier-app-1.0-SNAPSHOT-jar-with-dependencies.jar
 
 # Jalankan Unit Testing
 test: setup
@@ -37,7 +38,8 @@ test: setup
 
 # Bersihkan hasil build
 clean:
-	mvn clean
+	@echo "Cleaning target folder contents..."
+	@rm -rf target/* target/.* 2>/dev/null || true
 
 # Compile dan jalankan aplikasi secara bersamaan
 all: build run

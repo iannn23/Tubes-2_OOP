@@ -1,16 +1,11 @@
 package com.labpro.model;
 
-import lombok.Getter;
-import lombok.Setter;
-
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
-@Getter
-@Setter
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Pengiriman {
@@ -18,7 +13,10 @@ public class Pengiriman {
     private String noResi;
     private String tujuan;
 
-    public enum TipePengiriman {Domestik, Internasional}
+    public enum TipePengiriman {
+        Domestik, Internasional
+    }
+
     private TipePengiriman tipe;
     private CustomInformation customInfo;
 
@@ -33,19 +31,19 @@ public class Pengiriman {
 
     // Constructor
     public Pengiriman(String idPengiriman,
-               String noResi,
-               String tujuan,
-               TipePengiriman tipe,
-               Status status,
-               LocalDateTime tanggalPembuatan,
-               LocalDateTime tanggalDiperbarui,
-               String namaPengirim,
-               String noTelpPengirim,
-               String namaPenerima,
-               String noTelpPenerima,
-               List<Parsel> listParsel,
-               String kodePajak, // bisa empty
-               String pathDokumenPajak) // <-- bia empty
+            String noResi,
+            String tujuan,
+            TipePengiriman tipe,
+            Status status,
+            LocalDateTime tanggalPembuatan,
+            LocalDateTime tanggalDiperbarui,
+            String namaPengirim,
+            String noTelpPengirim,
+            String namaPenerima,
+            String noTelpPenerima,
+            List<Parsel> listParsel,
+            String kodePajak, // bisa empty
+            String pathDokumenPajak) // <-- bia empty
     {
         // Validasi dasar
         assert idPengiriman != null && !idPengiriman.isEmpty() : "ID Pengiriman tidak boleh kosong";
@@ -53,9 +51,9 @@ public class Pengiriman {
         assert tipe == TipePengiriman.Domestik || tipe == TipePengiriman.Internasional : "Tipe pengiriman invalid";
         assert tujuan != null && !tujuan.isEmpty() : "Tujuan tidak boleh kosong";
         assert namaPengirim != null : "Nama pengirim tidak boleh null";
-        assert noTelpPengirim != null && noTelpPengirim.matches("\\d{10,15}"): "No telp pengirim invalid";
+        assert noTelpPengirim != null && noTelpPengirim.matches("\\d{10,15}") : "No telp pengirim invalid";
         assert namaPenerima != null : "Nama penerima tidak boleh null";
-        assert noTelpPenerima != null && noTelpPenerima.matches("\\d{10,15}"): "No telp penerima invalid";
+        assert noTelpPenerima != null && noTelpPenerima.matches("\\d{10,15}") : "No telp penerima invalid";
 
         // Jika Internasional, customInfo dan kode/pathe dokumen pajak wajib valid
         if (tipe == TipePengiriman.Internasional) {
@@ -79,15 +77,27 @@ public class Pengiriman {
         this.listParsel = (listParsel != null) ? listParsel : new ArrayList<>();
         if (this.tipe == TipePengiriman.Domestik) {
             this.customInfo = null;
-        }
-        else {
+        } else {
             this.customInfo = new CustomInformation(kodePajak, pathDokumenPajak);
         }
     }
 
-    public Pengiriman() {}
+    public Pengiriman() {
+    }
 
-    // Essential Getter & Setter
+    // Getter & Setter
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public String getNoResi() {
+        return noResi;
+    }
 
     public void setNoResi(String noResi) {
         if (noResi == null || noResi.isEmpty()) {
@@ -96,11 +106,19 @@ public class Pengiriman {
         this.noResi = noResi;
     }
 
+    public String getTujuan() {
+        return tujuan;
+    }
+
     public void setTujuan(String tujuan) {
         if (tujuan == null || tujuan.isEmpty()) {
             throw new IllegalArgumentException("Tujuan tidak boleh kosong");
         }
         this.tujuan = tujuan;
+    }
+
+    public TipePengiriman getTipe() {
+        return tipe;
     }
 
     public void setTipe(TipePengiriman tipe) {
@@ -113,17 +131,14 @@ public class Pengiriman {
             this.customInfo = null;
         }
 
-
         if (tipe == TipePengiriman.Internasional && this.customInfo == null) {
             CustomInformation defaultCustomInfo = new CustomInformation("-", "-");
             this.customInfo = defaultCustomInfo; // Set default CustomInformation jika Internasional
         }
     }
 
-        if (tipe == TipePengiriman.Internasional && this.customInfo == null) {
-            CustomInformation defaultCustomInfo = new CustomInformation("-", "-");
-            this.customInfo = defaultCustomInfo; // Set default CustomInformation jika Internasional
-        }
+    public CustomInformation getCustomInfo() {
+        return customInfo;
     }
 
     public void setCustomInfo(CustomInformation customInfo) {
@@ -261,10 +276,12 @@ public class Pengiriman {
     }
 
     // metode equals
-    @Override 
+    @Override
     public boolean equals(Object o) {
-        if (this == o) return true; // cek berdasarkan reference
-        if (!(o instanceof Pengiriman)) return false; // cek berdasarkan instance
+        if (this == o)
+            return true; // cek berdasarkan reference
+        if (!(o instanceof Pengiriman))
+            return false; // cek berdasarkan instance
         Pengiriman that = (Pengiriman) o; // casting
         return Objects.equals(id, that.id); // cek berdasarkan id pengiriman
     }
