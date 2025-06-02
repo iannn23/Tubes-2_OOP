@@ -1,0 +1,10 @@
+[ {
+  "id" : "P001",
+  "panjangCm" : 30,
+  "lebarCm" : 20,
+  "tinggiCm" : 10,
+  "beratGram" : 1500,
+  "jenisBarang" : "Elektronik",
+  "status" : "registered",
+  "dimensiFormatted" : "30x20x10 cm"
+} ]
