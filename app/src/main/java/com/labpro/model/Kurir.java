@@ -3,6 +3,9 @@ package com.labpro.model;
 import java.time.LocalDate;
 import java.time.Period;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class Kurir {
     private String id;
     private String nama;
@@ -49,6 +52,8 @@ public class Kurir {
         this.tanggalLahir = tanggalLahir;
         this.jenisKendaraan = jenisKendaraan;
     }
+
+    public Kurir() { }
 
     // Getter & Setter
     public String getId() {
