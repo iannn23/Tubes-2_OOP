@@ -11,9 +11,53 @@ body {
     -fx-background-radius: 5px;
 }
 
-.button:hover {
-    -fx-background-color: #0056b3;
+.user-button{
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #4C4C4C;
+    -fx-font-size: 14px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 30 0 0 30;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.12), 16.1, 0, 7, 7);
 }
+
+.user-button:hover {
+    -fx-background-color: #d9dce4;
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 5, 0.5, 0, 2);
+}
+
+
+.button-navbar {
+    -fx-background-color: white;
+    -fx-text-fill: #4C4C4C;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-background-radius: 30;
+}
+
+.button-navbar:hover {
+    -fx-background-color: #d9dce4;
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 5, 0.5, 0, 2);
+}
+
+/*.button:hover {*/
+/*    -fx-background-color: #cae3ed;*/
+/*}*/
+
+.logo-box{
+    -fx-background-color: white;
+    -fx-background-radius: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.12), 16.1, 0, 7, 7);
+}
+
+/*.logo-box:hover{*/
+/*    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.4), 10, 0.5, 0, 6);*/
+/*}*/
 
 .label {
     -fx-font-size: 16px;
