@@ -5,7 +5,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class Pengiriman {
     private String id;
     private String noResi;
@@ -47,9 +49,9 @@ public class Pengiriman {
         assert tipe == TipePengiriman.Domestik || tipe == TipePengiriman.Internasional : "Tipe pengiriman invalid";
         assert tujuan != null && !tujuan.isEmpty() : "Tujuan tidak boleh kosong";
         assert namaPengirim != null : "Nama pengirim tidak boleh null";
-        assert noTelpPengirim != null && !noTelpPengirim.matches("\\d{10,15}"): "No telp pengirim invalid";
+        assert noTelpPengirim != null && noTelpPengirim.matches("\\d{10,15}"): "No telp pengirim invalid";
         assert namaPenerima != null : "Nama penerima tidak boleh null";
-        assert noTelpPenerima != null && !noTelpPenerima.matches("\\d{10,15}"): "No telp pengirim invalid";
+        assert noTelpPenerima != null && noTelpPenerima.matches("\\d{10,15}"): "No telp penerima invalid";
 
         // Jika Internasional, customInfo dan kode/pathe dokumen pajak wajib valid
         if (tipe == TipePengiriman.Internasional) {
@@ -93,11 +95,16 @@ public class Pengiriman {
     }
 
     // Getter & Setter
-     public String getId() {
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public String getId() {
         return id;
     }
     
-        public String getNoResi() {
+    public String getNoResi() {
         return noResi;
     }
 
@@ -147,6 +154,16 @@ public class Pengiriman {
         }
         this.customInfo = customInfo;
     }
+
+    // public void setCustomInfo(CustomInformation customInfo) {
+    //     if (this.tipe == null) {
+    //         this.customInfo = customInfo;
+    //         return;
+    //     }
+    //     if (this.tipe == TipePengiriman.Internasional) {
+    //         this.customInfo = customInfo;
+    //     }
+    // }
 
     public Status getStatus() {
         return status;
