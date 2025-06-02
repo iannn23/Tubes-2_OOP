@@ -4,6 +4,11 @@ import java.time.LocalDate;
 import java.time.Period;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Kurir {
@@ -55,10 +60,7 @@ public class Kurir {
 
     public Kurir() { }
 
-    // Getter & Setter
-    public String getId() {
-        return id;
-    }
+    // Getter & Sette
 
     public void setId(String id) {
         if (id == null || id.isEmpty()) {
@@ -67,9 +69,6 @@ public class Kurir {
         this.id = id;
     }
 
-    public String getNama() {
-        return nama;
-    }
 
     public void setNama(String nama) {
         if (nama == null || nama.length() < 3) {
@@ -78,9 +77,6 @@ public class Kurir {
         this.nama = nama;
     }
 
-    public JenisKelamin getJenisKelamin() {
-        return jenisKelamin;
-    }
 
     public void setJenisKelamin(JenisKelamin jenisKelamin) {
         if (jenisKelamin == null) {
@@ -89,9 +85,6 @@ public class Kurir {
         this.jenisKelamin = jenisKelamin;
     }
 
-    public String getFotoPath() {
-        return fotoPath;
-    }
 
     public void setFotoPath(String fotoPath) {
         if (fotoPath == null || fotoPath.isEmpty()) {
@@ -100,9 +93,6 @@ public class Kurir {
         this.fotoPath = fotoPath;
     }
 
-    public LocalDate getTanggalLahir() {
-        return tanggalLahir;
-    }
 
     public void setTanggalLahir(LocalDate tanggalLahir) {
         if (tanggalLahir == null || tanggalLahir.isAfter(LocalDate.now())) {
@@ -111,9 +101,6 @@ public class Kurir {
         this.tanggalLahir = tanggalLahir;
     }
 
-    public String getJenisKendaraan() {
-        return jenisKendaraan;
-    }
 
     public void setJenisKendaraan(String jenisKendaraan) {
         if (jenisKendaraan == null || jenisKendaraan.isEmpty()) {

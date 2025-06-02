@@ -1,11 +1,16 @@
 package com.labpro.model;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+@Getter
+@Setter
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Pengiriman {
@@ -97,19 +102,7 @@ public class Pengiriman {
         this.listParsel = new ArrayList<>();
     }
 
-    // Getter & Setter
-
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    public String getId() {
-        return id;
-    }
-    
-    public String getNoResi() {
-        return noResi;
-    }
+    // Essential Getter & Setter
 
     public void setNoResi(String noResi) {
         if (noResi == null || noResi.isEmpty()) {
@@ -118,19 +111,11 @@ public class Pengiriman {
         this.noResi = noResi;
     }
 
-    public String getTujuan() {
-        return tujuan;
-    }
-
     public void setTujuan(String tujuan) {
         if (tujuan == null || tujuan.isEmpty()) {
             throw new IllegalArgumentException("Tujuan tidak boleh kosong");
         }
         this.tujuan = tujuan;
-    }
-
-    public TipePengiriman getTipe() {
-        return tipe;
     }
 
     public void setTipe(TipePengiriman tipe) {
@@ -149,14 +134,6 @@ public class Pengiriman {
         }
     }
 
-    public CustomInformation getCustomInfo() {
-        return customInfo;
-    }
-
-    public void setCustomInfo(CustomInformation customInfo) {
-        this.customInfo = customInfo;
-    }
-
     public void validateCustomInfo() {
         if (this.tipe == TipePengiriman.Domestik && this.customInfo != null) {
             throw new IllegalStateException("CustomInformation tidak boleh ada untuk pengiriman Domestik");
@@ -165,16 +142,6 @@ public class Pengiriman {
             throw new IllegalStateException("CustomInformation wajib untuk pengiriman Internasional");
         }
     }
-
-    // public void setCustomInfo(CustomInformation customInfo) {
-    //     if (this.tipe == null) {
-    //         this.customInfo = customInfo;
-    //         return;
-    //     }
-    //     if (this.tipe == TipePengiriman.Internasional) {
-    //         this.customInfo = customInfo;
-    //     }
-    // }
 
     public Status getStatus() {
         return status;
