@@ -31,7 +31,6 @@ public class Pengiriman {
                String noResi,
                String tujuan,
                TipePengiriman tipe,
-               CustomInformation customInfo, // null jika domestik
                Status status,
                LocalDateTime tanggalPembuatan,
                LocalDateTime tanggalDiperbarui,
@@ -55,7 +54,6 @@ public class Pengiriman {
 
         // Jika Internasional, customInfo dan kode/pathe dokumen pajak wajib valid
         if (tipe == TipePengiriman.Internasional) {
-            assert customInfo != null : "Informasi paket internasional tidak valid";
             assert kodePajak != null && !kodePajak.isEmpty() : "Kode pajak invalid";
             assert pathDokumenPajak != null && !pathDokumenPajak.isEmpty() : "Dokumen pajak invalid";
         } else {
@@ -74,25 +72,15 @@ public class Pengiriman {
         this.namaPenerima = namaPenerima;
         this.noTelpPenerima = noTelpPenerima;
         this.listParsel = (listParsel != null) ? listParsel : new ArrayList<>();
-        this.customInfo = customInfo;
+        if (this.tipe == TipePengiriman.Domestik) {
+            this.customInfo = null;
+        }
+        else {
+            this.customInfo = new CustomInformation(kodePajak, pathDokumenPajak);
+        }
     }
 
-    public Pengiriman() {
-        // Inisialisasi default
-        this.id = "";
-        this.noResi = "";
-        this.tujuan = "";
-        this.tipe = TipePengiriman.Domestik;
-        this.customInfo = null;
-        this.status = Status.Menunggu;
-        this.tanggalPembuatan = LocalDateTime.now();
-        this.tanggalDiperbarui = LocalDateTime.now();
-        this.namaPengirim = "";
-        this.noTelpPengirim = "";
-        this.namaPenerima = "";
-        this.noTelpPenerima = "";
-        this.listParsel = new ArrayList<>();
-    }
+    public Pengiriman() {}
 
     // Getter & Setter
 
@@ -139,6 +127,11 @@ public class Pengiriman {
         if (tipe == TipePengiriman.Domestik) {
             this.customInfo = null;
         }
+
+        if (tipe == TipePengiriman.Internasional && this.customInfo == null) {
+            CustomInformation defaultCustomInfo = new CustomInformation("-", "-");
+            this.customInfo = defaultCustomInfo; // Set default CustomInformation jika Internasional
+        }
     }
 
     public CustomInformation getCustomInfo() {
@@ -146,24 +139,15 @@ public class Pengiriman {
     }
 
     public void setCustomInfo(CustomInformation customInfo) {
+        if (customInfo == null) {
+            this.customInfo = null;
+            return;
+        }
         if (this.tipe != TipePengiriman.Internasional) {
             throw new IllegalStateException("Hanya Internasional yang boleh punya CustomInformation");
         }
-        if (customInfo == null) {
-            throw new IllegalArgumentException("CustomInformation tidak boleh null");
-        }
         this.customInfo = customInfo;
     }
-
-    // public void setCustomInfo(CustomInformation customInfo) {
-    //     if (this.tipe == null) {
-    //         this.customInfo = customInfo;
-    //         return;
-    //     }
-    //     if (this.tipe == TipePengiriman.Internasional) {
-    //         this.customInfo = customInfo;
-    //     }
-    // }
 
     public Status getStatus() {
         return status;
