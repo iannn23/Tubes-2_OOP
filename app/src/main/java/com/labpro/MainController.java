@@ -1,19 +1,228 @@
 package com.labpro;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.AnchorPane;
 
-public class MainController {
+import java.net.URL;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
+import java.util.ResourceBundle;
+
+public class MainController implements Initializable {
+
+    @FXML private AnchorPane contentPane;
+    @FXML private Button userButton;
+
+    // Komponen digital clock untuk interface utama
+    @FXML private Label digitalClockLabel;
+    @FXML private Label digitalDateLabel;
+
+    // Komponen digital clock untuk dashboard
+    @FXML private Label dashboardClockLabel;
+    @FXML private Label dashboardDateLabel;
+
+    // Threading untuk digital clock
+    private Thread digitalClockThread;
+    private volatile boolean isClockRunning = true;
+
+    // Formatters untuk tampilan jam dan tanggal pada digital clock
+    private final DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
+    private final DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("EEEE, dd MMMM yyyy", new Locale("id", "ID"));
+
+    private Object dashboardController;
+
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+        if (digitalClockLabel != null) {
+            digitalClockLabel.setText("BINDING TEST OK");
+        }
+
+        if (digitalDateLabel != null) {
+            digitalDateLabel.setText("DATE BINDING TEST OK");
+        }
+
+        // Start Digital Clock Thread
+        new Thread(() -> {
+            try {
+                Thread.sleep(2000); 
+                startDigitalClockThread();
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }).start();
+    }
 
     @FXML
-    private Label messageLabel; // Make sure this name matches the fx:id in FXML
+    public void loadDashboard() throws Exception {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/Dashboard.fxml"));
+        AnchorPane pane = loader.load();
+        contentPane.getChildren().removeIf(node -> node != userButton);
+        AnchorPane.setTopAnchor(pane, 0.0);
+        AnchorPane.setBottomAnchor(pane, 0.0);
+        AnchorPane.setLeftAnchor(pane, 0.0);
+        AnchorPane.setRightAnchor(pane, 0.0);
+        contentPane.getChildren().add(pane);
+        userButton.toFront();
+
+        dashboardController = loader.getController();
+
+        try {
+            dashboardClockLabel = (Label) pane.lookup("#dashboardClockLabel");
+            dashboardDateLabel = (Label) pane.lookup("#dashboardDateLabel");
+        } catch (Exception e) {
+            dashboardClockLabel = null;
+            dashboardDateLabel = null;
+        }
+    }
 
     @FXML
-    private Button button;
+    private void loadTransaksi() throws Exception {
+        AnchorPane pane = FXMLLoader.load(getClass().getResource("/fxml/Transaksi.fxml"));
+        contentPane.getChildren().setAll(pane);
+
+        dashboardClockLabel = null;
+        dashboardDateLabel = null;
+    }
 
     @FXML
-    private void handleButtonClick() {
-        messageLabel.setText("Button clicked!");
+    private void loadKurir() throws Exception {
+        AnchorPane pane = FXMLLoader.load(getClass().getResource("/fxml/Kurir.fxml"));
+        contentPane.getChildren().setAll(pane);
+
+        dashboardClockLabel = null;
+        dashboardDateLabel = null;
+    }
+
+    @FXML
+    private void loadLaporan() throws Exception {
+        AnchorPane pane = FXMLLoader.load(getClass().getResource("/fxml/ManajemenParsel.fxml"));
+        contentPane.getChildren().removeIf(node -> node != userButton);
+        AnchorPane.setTopAnchor(pane, 0.0);
+        AnchorPane.setBottomAnchor(pane, 0.0);
+        AnchorPane.setLeftAnchor(pane, 0.0);
+        AnchorPane.setRightAnchor(pane, 0.0);
+        contentPane.getChildren().add(pane);
+        userButton.toFront();
+
+        dashboardClockLabel = null;
+        dashboardDateLabel = null;
+    }
+
+    @FXML
+    private void loadSetting() throws Exception {
+        AnchorPane pane = FXMLLoader.load(getClass().getResource("/fxml/Kurir.fxml"));
+        contentPane.getChildren().setAll(pane);
+
+        dashboardClockLabel = null;
+        dashboardDateLabel = null;
+    }
+
+    private void startDigitalClockThread() {
+        digitalClockThread = new Thread(() -> {
+            while (isClockRunning && !Thread.currentThread().isInterrupted()) {
+                try {
+                    // Gunakan waktu saat ini
+                    LocalDateTime currentTime = LocalDateTime.now();
+
+                    // Format jam dan tanggal
+                    String timeText = currentTime.format(timeFormatter);
+                    String dateText = currentTime.format(dateFormatter);
+
+                    Platform.runLater(() -> {
+                        updateDigitalClock(timeText, dateText);
+                    });
+
+                    Thread.sleep(1000);
+
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    break;
+                } catch (Exception e) {
+                }
+            }
+        });
+
+        digitalClockThread.setDaemon(true);
+        digitalClockThread.setName("DigitalClockThread-OWCA");
+        digitalClockThread.setPriority(Thread.NORM_PRIORITY);
+        digitalClockThread.start();
+    }
+
+    private void updateDigitalClock(String timeText, String dateText) {
+        try {
+            if (digitalClockLabel != null) {
+                digitalClockLabel.textProperty().setValue(timeText);
+                Platform.runLater(() -> digitalClockLabel.setText(timeText));
+            }
+
+            if (digitalDateLabel != null) {
+                digitalDateLabel.textProperty().setValue(dateText);
+                Platform.runLater(() -> digitalDateLabel.setText(dateText));
+            }
+
+            if (dashboardClockLabel != null) {
+                dashboardClockLabel.textProperty().setValue(timeText);
+                Platform.runLater(() -> dashboardClockLabel.setText(timeText));
+            }
+
+            if (dashboardDateLabel != null) {
+                dashboardDateLabel.textProperty().setValue(dateText);
+                Platform.runLater(() -> dashboardDateLabel.setText(dateText));
+            }
+
+        } catch (Exception e) {
+        }
+    }
+
+    /**
+     * Stop digital clock thread saat aplikasi ditutup
+     */
+    public void stopDigitalClock() {
+        isClockRunning = false;
+        if (digitalClockThread != null && digitalClockThread.isAlive()) {
+            digitalClockThread.interrupt();
+            try {
+                digitalClockThread.join(2000);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
+    }
+
+    /**
+     * Get waktu saat ini dari thread
+     */
+    public String getCurrentTime() {
+        return LocalDateTime.now().format(timeFormatter);
+    }
+
+    /**
+     * Get tanggal saat ini dari thread
+     */
+    public String getCurrentDate() {
+        return LocalDateTime.now().format(dateFormatter);
+    }
+
+    /**
+     * Cek apakah digital clock thread masih running
+     */
+    public boolean isDigitalClockRunning() {
+        return isClockRunning && digitalClockThread != null && digitalClockThread.isAlive();
+    }
+
+    public String getThreadInfo() {
+        if (digitalClockThread != null) {
+            return String.format("Thread: %s, State: %s, Alive: %s",
+                    digitalClockThread.getName(),
+                    digitalClockThread.getState(),
+                    digitalClockThread.isAlive());
+        }
+        return "Thread not initialized";
     }
 }
