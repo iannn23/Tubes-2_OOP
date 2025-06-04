@@ -36,6 +36,7 @@ public class MainController implements Initializable {
     private final DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("EEEE, dd MMMM yyyy", new Locale("id", "ID"));
 
     private Object dashboardController;
+    private ManajemenParselController manajemenParselController;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -84,24 +85,6 @@ public class MainController implements Initializable {
     @FXML
     private void loadTransaksi() throws Exception {
         AnchorPane pane = FXMLLoader.load(getClass().getResource("/fxml/Transaksi.fxml"));
-        contentPane.getChildren().setAll(pane);
-
-        dashboardClockLabel = null;
-        dashboardDateLabel = null;
-    }
-
-    @FXML
-    private void loadKurir() throws Exception {
-        AnchorPane pane = FXMLLoader.load(getClass().getResource("/fxml/Kurir.fxml"));
-        contentPane.getChildren().setAll(pane);
-
-        dashboardClockLabel = null;
-        dashboardDateLabel = null;
-    }
-
-    @FXML
-    private void loadLaporan() throws Exception {
-        AnchorPane pane = FXMLLoader.load(getClass().getResource("/fxml/ManajemenParsel.fxml"));
         contentPane.getChildren().removeIf(node -> node != userButton);
         AnchorPane.setTopAnchor(pane, 0.0);
         AnchorPane.setBottomAnchor(pane, 0.0);
@@ -115,9 +98,50 @@ public class MainController implements Initializable {
     }
 
     @FXML
-    private void loadSetting() throws Exception {
+    private void loadKurir() throws Exception {
         AnchorPane pane = FXMLLoader.load(getClass().getResource("/fxml/Kurir.fxml"));
-        contentPane.getChildren().setAll(pane);
+        contentPane.getChildren().removeIf(node -> node != userButton);
+        AnchorPane.setTopAnchor(pane, 0.0);
+        AnchorPane.setBottomAnchor(pane, 0.0);
+        AnchorPane.setLeftAnchor(pane, 0.0);
+        AnchorPane.setRightAnchor(pane, 0.0);
+        contentPane.getChildren().add(pane);
+        userButton.toFront();
+
+        dashboardClockLabel = null;
+        dashboardDateLabel = null;
+    }
+
+    @FXML
+    private void loadLaporan() throws Exception {
+        // Load halaman Manajemen Parsel yang sudah dibuat
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/ManajemenParsel.fxml"));
+        AnchorPane pane = loader.load();
+        contentPane.getChildren().removeIf(node -> node != userButton);
+        AnchorPane.setTopAnchor(pane, 0.0);
+        AnchorPane.setBottomAnchor(pane, 0.0);
+        AnchorPane.setLeftAnchor(pane, 0.0);
+        AnchorPane.setRightAnchor(pane, 0.0);
+        contentPane.getChildren().add(pane);
+        userButton.toFront();
+
+        // Simpan reference ke controller untuk keperluan refresh data
+        manajemenParselController = loader.getController();
+
+        dashboardClockLabel = null;
+        dashboardDateLabel = null;
+    }
+
+    @FXML
+    private void loadSetting() throws Exception {
+        AnchorPane pane = FXMLLoader.load(getClass().getResource("/fxml/Settings.fxml"));
+        contentPane.getChildren().removeIf(node -> node != userButton);
+        AnchorPane.setTopAnchor(pane, 0.0);
+        AnchorPane.setBottomAnchor(pane, 0.0);
+        AnchorPane.setLeftAnchor(pane, 0.0);
+        AnchorPane.setRightAnchor(pane, 0.0);
+        contentPane.getChildren().add(pane);
+        userButton.toFront();
 
         dashboardClockLabel = null;
         dashboardDateLabel = null;
@@ -224,5 +248,18 @@ public class MainController implements Initializable {
                     digitalClockThread.isAlive());
         }
         return "Thread not initialized";
+    }
+
+    /**
+     * Method untuk refresh data parsel dari controller lain
+     */
+    public void refreshParselData() {
+        if (manajemenParselController != null) {
+            manajemenParselController.refreshData();
+        }
+    }
+
+    public ManajemenParselController getManajemenParselController() {
+        return manajemenParselController;
     }
 }
