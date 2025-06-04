@@ -1,5 +1,6 @@
 package com.labpro;
 
+import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -10,6 +11,9 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 
@@ -43,17 +47,27 @@ public class ManajemenParselController implements Initializable {
     @FXML private ComboBox<String> comboFilterJenisBarang;
     @FXML private Button tombolTambahParsel;
     @FXML private Button tombolRefresh;
+    
+    // Komponen Pagination 
+    @FXML private HBox paginationContainer;
 
     // Data dan Repository
     private ParselRepository parselRepository;
     private ObservableList<Parsel> daftarParsel = FXCollections.observableArrayList();
     private ObservableList<Parsel> daftarParselTerfilter = FXCollections.observableArrayList();
+    
+    // Pagination variable
+    private ObservableList<Parsel> allFilteredData = FXCollections.observableArrayList();
+    private int currentPage = 1;
+    private int itemsPerPage = 5; 
+    private int totalPages = 1;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         inisialisasiRepository();
         setupTabel();
         setupFilter();
+        setupPagination(); 
         muatData();
         setupEventHandlers();
     }
@@ -91,7 +105,7 @@ public class ManajemenParselController implements Initializable {
         });
     }
 
-     // Setup untuk bagian kolom aksi
+    // Setup untuk bagian kolom aksi
     private void setupKolomAksi() {
         kolomAksi.setCellFactory(param -> new TableCell<Parsel, Void>() {
             private final Button btnEdit = new Button();
@@ -165,6 +179,121 @@ public class ManajemenParselController implements Initializable {
         });
     }
 
+    // Setup untuk pagination 
+    private void setupPagination() {
+        if (paginationContainer == null) {
+            paginationContainer = new HBox();
+            paginationContainer.setAlignment(Pos.CENTER);
+            paginationContainer.setSpacing(8);
+            paginationContainer.getStyleClass().add("pagination-container");
+            paginationContainer.setPadding(new Insets(15, 0, 15, 0));
+        }
+    }
+
+    // Update pagination 
+    private void updatePaginationControls() {
+        paginationContainer.getChildren().clear();
+
+        if (totalPages <= 1) {
+            return; // Tidak perlu ditampilkan pagination jika hanya 1 halaman atau kurang
+        }
+
+        // Previous button
+        Button prevButton = createPaginationButton("<");
+        prevButton.getStyleClass().add("pagination-nav");
+        if (currentPage <= 1) {
+            prevButton.getStyleClass().add("white"); 
+        }
+        prevButton.setDisable(currentPage <= 1);
+        prevButton.setOnAction(e -> goToPage(currentPage - 1));
+        paginationContainer.getChildren().add(prevButton);
+
+        // Tombol page number
+        int startPage = Math.max(1, currentPage - 2);
+        int endPage = Math.min(totalPages, currentPage + 2);
+
+        if (startPage > 1) {
+            Button firstPage = createPaginationButton("1");
+            firstPage.getStyleClass().add("pagination-number");
+            if (currentPage == 1) {
+                firstPage.getStyleClass().add("pagination-current");
+            }
+            firstPage.setOnAction(e -> goToPage(1));
+            paginationContainer.getChildren().add(firstPage);
+
+            if (startPage > 2) {
+                Label dots = new Label("...");
+                dots.getStyleClass().add("pagination-dots");
+                paginationContainer.getChildren().add(dots);
+            }
+        }
+
+        for (int i = startPage; i <= endPage; i++) {
+            Button pageButton = createPaginationButton(String.valueOf(i));
+            pageButton.getStyleClass().add("pagination-number");
+            if (i == currentPage) {
+                pageButton.getStyleClass().add("pagination-current");
+            }
+            final int pageNum = i;
+            pageButton.setOnAction(e -> goToPage(pageNum));
+            paginationContainer.getChildren().add(pageButton);
+        }
+
+        if (endPage < totalPages) {
+            if (endPage < totalPages - 1) {
+                Label dots = new Label("...");
+                dots.getStyleClass().add("pagination-dots");
+                paginationContainer.getChildren().add(dots);
+            }
+
+            Button lastPage = createPaginationButton(String.valueOf(totalPages));
+            lastPage.getStyleClass().add("pagination-number");
+            if (currentPage == totalPages) {
+                lastPage.getStyleClass().add("pagination-current");
+            }
+            lastPage.setOnAction(e -> goToPage(totalPages));
+            paginationContainer.getChildren().add(lastPage);
+        }
+
+        // Next button
+        Button nextButton = createPaginationButton(">");
+        nextButton.getStyleClass().add("pagination-nav");
+        if (currentPage >= totalPages) {
+            nextButton.getStyleClass().add("white");
+        }
+        nextButton.setDisable(currentPage >= totalPages);
+        nextButton.setOnAction(e -> goToPage(currentPage + 1));
+        paginationContainer.getChildren().add(nextButton);
+    }
+
+    // Create pagination button 
+    private Button createPaginationButton(String text) {
+        Button button = new Button(text);
+        button.getStyleClass().add("pagination-button");
+        button.setPrefSize(40, 40);
+        return button;
+    }
+
+    // Buka page tertentu
+    private void goToPage(int page) {
+        if (page < 1 || page > totalPages) {
+            return;
+        }
+        
+        currentPage = page;
+        updateTableForCurrentPage();
+        updatePaginationControls();
+    }
+
+    private void updateTableForCurrentPage() {
+        int startIndex = (currentPage - 1) * itemsPerPage;
+        int endIndex = Math.min(startIndex + itemsPerPage, allFilteredData.size());
+        
+        List<Parsel> pageData = allFilteredData.subList(startIndex, endIndex);
+        daftarParselTerfilter.clear();
+        daftarParselTerfilter.addAll(pageData);
+    }
+
     // Bagian filter setup
     private void setupFilter() {
         comboFilterStatus.getItems().addAll(ParselStatusHelper.getAllStatusForFilter());
@@ -182,12 +311,12 @@ public class ManajemenParselController implements Initializable {
         tombolTambahParsel.setOnAction(e -> tambahParsel());
         tombolRefresh.setOnAction(e -> {
             muatData();
-            tampilkanAlert(Alert.AlertType.INFORMATION, "Sukses", "Data berhasil diperbarui");
+            tampilkanAlert(Alert.AlertType.INFORMATION, "Sukses", "Data berhasil diperbarui!");
         });
     }
 
     private void muatData() {
-        try {
+         try {
             List<Parsel> semua = parselRepository.findAll();
             daftarParsel.clear();
             daftarParsel.addAll(semua);
@@ -226,8 +355,14 @@ public class ManajemenParselController implements Initializable {
             .filter(p -> "Semua Jenis".equals(filterJenis) || p.getJenisBarang().equals(filterJenis))
             .collect(Collectors.toList());
 
-        daftarParselTerfilter.clear();
-        daftarParselTerfilter.addAll(hasil);
+        allFilteredData.clear();
+        allFilteredData.addAll(hasil);
+        
+        totalPages = (int) Math.ceil((double) allFilteredData.size() / itemsPerPage);
+        currentPage = 1; 
+        
+        updateTableForCurrentPage();
+        Platform.runLater(() -> updatePaginationControls());
     }
 
     // Untuk nambah parsel
@@ -243,7 +378,7 @@ public class ManajemenParselController implements Initializable {
                 }
                 parselRepository.save(parsel);
                 muatData();
-                tampilkanAlert(Alert.AlertType.INFORMATION, "Sukses", "Parsel berhasil ditambah!");
+                tampilkanAlert(Alert.AlertType.INFORMATION, "Sukses", "Parsel berhasil ditambahkan!");
             } catch (Exception e) {
                 tampilkanAlert(Alert.AlertType.ERROR, "Error", "Gagal menambah: " + e.getMessage());
             }
@@ -280,12 +415,49 @@ public class ManajemenParselController implements Initializable {
             return;
         }
 
-        Alert konfirmasi = new Alert(Alert.AlertType.CONFIRMATION);
-        konfirmasi.setTitle("Konfirmasi");
-        konfirmasi.setHeaderText("Hapus Parsel");
-        konfirmasi.setContentText("Yakin hapus parsel '" + parsel.getId() + "'?");
+        Dialog<ButtonType> konfirmasi = new Dialog<>();
+        konfirmasi.setTitle("Konfirmasi Hapus");
+        konfirmasi.getDialogPane().getStylesheets().add(getClass().getResource("/css/styles.css").toExternalForm());
+        konfirmasi.getDialogPane().getStyleClass().add("confirmation-dialog");
 
-        if (konfirmasi.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
+        ButtonType btnHapus = new ButtonType("Hapus", ButtonBar.ButtonData.OK_DONE);
+        ButtonType btnBatal = new ButtonType("Batal", ButtonBar.ButtonData.CANCEL_CLOSE);
+        konfirmasi.getDialogPane().getButtonTypes().addAll(btnHapus, btnBatal);
+
+        // Style buttons
+        Button deleteButton = (Button) konfirmasi.getDialogPane().lookupButton(btnHapus);
+        Button cancelButton = (Button) konfirmasi.getDialogPane().lookupButton(btnBatal);
+        deleteButton.getStyleClass().addAll("danger-button");
+        cancelButton.getStyleClass().addAll("safe-button");
+
+        // Create content
+        VBox mainContainer = new VBox();
+        mainContainer.setSpacing(0);
+
+        // Header
+        VBox headerSection = new VBox();
+        headerSection.getStyleClass().add("confirmation-header");
+        
+        Label titleLabel = new Label("Hapus Parsel");
+        titleLabel.getStyleClass().add("confirmation-title");
+        headerSection.getChildren().add(titleLabel);
+
+        // Content
+        VBox contentSection = new VBox();
+        contentSection.getStyleClass().add("confirmation-content");
+
+        Label messageLabel = new Label("Apakah Anda yakin ingin menghapus parsel '" + parsel.getId() + "'?");
+        messageLabel.getStyleClass().add("confirmation-message");
+
+        Label warningLabel = new Label("Tindakan ini tidak akan dapat dibatalkan.");
+        warningLabel.getStyleClass().add("confirmation-warning");
+
+        contentSection.getChildren().addAll(messageLabel, warningLabel);
+
+        mainContainer.getChildren().addAll(headerSection, contentSection);
+        konfirmasi.getDialogPane().setContent(mainContainer);
+
+        if (konfirmasi.showAndWait().orElse(ButtonType.CANCEL) == btnHapus) {
             try {
                 parselRepository.delete(parsel.getId());
                 muatData();
@@ -299,10 +471,19 @@ public class ManajemenParselController implements Initializable {
     private Dialog<Parsel> buatDialog(String judul, Parsel existing) {
         Dialog<Parsel> dialog = new Dialog<>();
         dialog.setTitle(judul);
-        dialog.setHeaderText("Masukkan data parsel:");
+        
+        // Setup dialog appearance
+        dialog.getDialogPane().getStylesheets().add(getClass().getResource("/css/styles.css").toExternalForm());
+        dialog.getDialogPane().getStyleClass().add("dialog-pane");
 
         ButtonType btnSimpan = new ButtonType("Simpan", ButtonBar.ButtonData.OK_DONE);
-        dialog.getDialogPane().getButtonTypes().addAll(btnSimpan, ButtonType.CANCEL);
+        ButtonType btnBatal = new ButtonType("Batal", ButtonBar.ButtonData.CANCEL_CLOSE);
+        dialog.getDialogPane().getButtonTypes().addAll(btnSimpan, btnBatal);
+
+        Button saveButton = (Button) dialog.getDialogPane().lookupButton(btnSimpan);
+        Button cancelButton = (Button) dialog.getDialogPane().lookupButton(btnBatal);
+        saveButton.getStyleClass().addAll("button-primary", "dialog-button");
+        cancelButton.getStyleClass().addAll("button-secondary", "dialog-button");
 
         TextField fieldId = new TextField();
         TextField fieldPanjang = new TextField();
@@ -310,6 +491,22 @@ public class ManajemenParselController implements Initializable {
         TextField fieldTinggi = new TextField();
         TextField fieldBerat = new TextField();
         TextField fieldJenis = new TextField();
+
+        // Style text fields
+        fieldId.getStyleClass().add("styled-text-field");
+        fieldPanjang.getStyleClass().add("styled-text-field");
+        fieldLebar.getStyleClass().add("styled-text-field");
+        fieldTinggi.getStyleClass().add("styled-text-field");
+        fieldBerat.getStyleClass().add("styled-text-field");
+        fieldJenis.getStyleClass().add("styled-text-field");
+
+        // Prompts
+        fieldId.setPromptText("Masukkan ID unik parsel");
+        fieldPanjang.setPromptText("cm");
+        fieldLebar.setPromptText("cm");
+        fieldTinggi.setPromptText("cm");
+        fieldBerat.setPromptText("gram");
+        fieldJenis.setPromptText("Contoh: Elektronik, Pakaian, dll");
 
         if (existing != null) {
             fieldId.setText(existing.getId());
@@ -321,18 +518,92 @@ public class ManajemenParselController implements Initializable {
             fieldJenis.setText(existing.getJenisBarang());
         }
 
-        VBox content = new VBox(10);
-        content.setPadding(new Insets(20));
-        content.getChildren().addAll(
-            new Label("ID Parsel:"), fieldId,
-            new Label("Panjang (cm):"), fieldPanjang,
-            new Label("Lebar (cm):"), fieldLebar,
-            new Label("Tinggi (cm):"), fieldTinggi,
-            new Label("Berat (gram):"), fieldBerat,
-            new Label("Jenis Barang:"), fieldJenis
+        // Create main container
+        VBox mainContainer = new VBox();
+        mainContainer.getStyleClass().add("dialog-container");
+        mainContainer.setSpacing(20);
+        mainContainer.setPadding(new Insets(25));
+
+        // Header section
+        VBox headerSection = new VBox(10);
+        headerSection.getStyleClass().add("dialog-header");
+        
+        Label titleLabel = new Label(judul);
+        titleLabel.getStyleClass().add("dialog-title");
+        
+        Label subtitleLabel = new Label(existing != null ? 
+            "Perbarui informasi parsel dengan detail yang akurat" : 
+            "Masukkan informasi parsel dengan detail yang lengkap dan akurat");
+        subtitleLabel.getStyleClass().add("dialog-subtitle");
+        
+        headerSection.getChildren().addAll(titleLabel, subtitleLabel);
+
+        VBox formSection = new VBox(15);
+        formSection.getStyleClass().add("form-section");
+
+        // ID Section
+        VBox idSection = createFormGroup("ID Parsel", fieldId, 
+            existing != null ? "ID tidak dapat diubah setelah dibuat" : "ID tidak boleh sama");
+
+        // Dimensions section
+        Label dimensiLabel = new Label("Dimensi Parsel");
+        dimensiLabel.getStyleClass().add("form-label");
+        
+        GridPane dimensiGrid = new GridPane();
+        dimensiGrid.setHgap(15);
+        dimensiGrid.setVgap(10);
+        dimensiGrid.getStyleClass().add("dimension-grid");
+
+        // Panjang
+        VBox panjangBox = createDimensionField("Panjang", fieldPanjang);
+        // Lebar  
+        VBox lebarBox = createDimensionField("Lebar", fieldLebar);
+        // Tinggi
+        VBox tinggiBox = createDimensionField("Tinggi", fieldTinggi);
+
+        dimensiGrid.add(panjangBox, 0, 0);
+        dimensiGrid.add(lebarBox, 1, 0);
+        dimensiGrid.add(tinggiBox, 2, 0);
+
+        for (int i = 0; i < 3; i++) {
+            dimensiGrid.getColumnConstraints().add(new javafx.scene.layout.ColumnConstraints());
+            dimensiGrid.getColumnConstraints().get(i).setHgrow(Priority.ALWAYS);
+        }
+
+        VBox dimensiSection = new VBox(8);
+        dimensiSection.getChildren().addAll(dimensiLabel, dimensiGrid);
+
+        // Weight section
+        VBox beratSection = createFormGroup("Berat Parsel", fieldBerat, "Berat dalam satuan gram (1-50000 gram)");
+
+        // Type section
+        VBox jenisSection = createFormGroup("Jenis Barang", fieldJenis, "Kategorikan jenis barang yang akan dikirim");
+
+        // Info box
+        HBox infoBox = new HBox(10);
+        infoBox.getStyleClass().add("info-box");
+        infoBox.setAlignment(Pos.CENTER_LEFT);
+        
+        Label infoText = new Label("Pastikan semua informasi Anda sudah benar");
+        infoText.getStyleClass().add("info-text");
+        infoBox.getChildren().add(infoText);
+
+        formSection.getChildren().addAll(
+            idSection,
+            dimensiSection, 
+            beratSection,
+            jenisSection,
+            infoBox
         );
 
-        dialog.getDialogPane().setContent(content);
+        mainContainer.getChildren().addAll(headerSection, formSection);
+
+        ScrollPane scrollPane = new ScrollPane(mainContainer);
+        scrollPane.setFitToWidth(true);
+        scrollPane.getStyleClass().add("dialog-scroll");
+        scrollPane.setPrefSize(500, 600);
+
+        dialog.getDialogPane().setContent(scrollPane);
 
         dialog.setResultConverter(button -> {
             if (button == btnSimpan) {
@@ -370,38 +641,209 @@ public class ManajemenParselController implements Initializable {
         return dialog;
     }
 
+    private VBox createFormGroup(String labelText, TextField field, String helpText) {
+        VBox group = new VBox(8);
+        group.getStyleClass().add("form-group");
+
+        Label label = new Label(labelText);
+        label.getStyleClass().add("form-label");
+
+        if (helpText != null && !helpText.isEmpty()) {
+            Label help = new Label(helpText);
+            help.getStyleClass().add("form-help-text");
+            group.getChildren().addAll(label, field, help);
+        } else {
+            group.getChildren().addAll(label, field);
+        }
+
+        return group;
+    }
+
+    private VBox createDimensionField(String labelText, TextField field) {
+        VBox container = new VBox(5);
+        
+        Label label = new Label(labelText);
+        label.getStyleClass().add("dimension-label");
+        
+        field.getStyleClass().add("dimension-field");
+        field.setPrefWidth(80);
+        
+        container.getChildren().addAll(label, field);
+        return container;
+    }
+
     // Untuk menunjukan detail informasi parsel ke pengguna
     private void tampilkanDetail(Parsel parsel) {
-        Alert detail = new Alert(Alert.AlertType.INFORMATION);
-        detail.setTitle("Detail Parsel");
-        detail.setHeaderText("Informasi Parsel " + parsel.getId());
+        Dialog<Void> dialog = new Dialog<>();
+        dialog.setTitle("Detail Parsel");
+        dialog.getDialogPane().getStylesheets().add(getClass().getResource("/css/styles.css").toExternalForm());
+        dialog.getDialogPane().getStyleClass().add("dialog-pane");
+
+        ButtonType closeButton = new ButtonType("Tutup", ButtonBar.ButtonData.OK_DONE);
+        dialog.getDialogPane().getButtonTypes().add(closeButton);
+
+        Button closeBtn = (Button) dialog.getDialogPane().lookupButton(closeButton);
+        closeBtn.getStyleClass().addAll("button-primary", "dialog-button");
+
+        // Main container
+        VBox mainContainer = new VBox();
+        mainContainer.getStyleClass().add("detail-container");
+        mainContainer.setSpacing(20);
+        mainContainer.setPadding(new Insets(25));
+
+        // Header
+        VBox headerSection = new VBox(10);
+        headerSection.getStyleClass().add("detail-header");
         
-        String info = String.format(
-            "ID: %s\nDimensi: %s\nBerat: %d gram\nJenis: %s\nStatus: %s\nVolume: %.2f cm³",
-            parsel.getId(),
-            parsel.getDimensiFormatted(),
-            parsel.getBeratGram(),
-            parsel.getJenisBarang(),
-            ParselStatusHelper.getStatusDisplay(parsel.getStatus()),
-            (double) parsel.getPanjangCm() * parsel.getLebarCm() * parsel.getTinggiCm()
-        );
+        Label titleLabel = new Label("Informasi Parsel");
+        titleLabel.getStyleClass().add("detail-title");
         
-        detail.setContentText(info);
-        detail.showAndWait();
+        Label idLabel = new Label(parsel.getId());
+        idLabel.getStyleClass().add("detail-id");
+        
+        headerSection.getChildren().addAll(titleLabel, idLabel);
+
+        // Info cards container
+        VBox cardsContainer = new VBox(15);
+        cardsContainer.getStyleClass().add("detail-cards");
+
+        // Basic info card
+        VBox basicCard = createDetailCard("Informasi Dasar", 
+            new String[]{"ID Parsel", "Jenis Barang", "Status"},
+            new String[]{parsel.getId(), parsel.getJenisBarang(), 
+                        ParselStatusHelper.getStatusDisplay(parsel.getStatus())});
+
+        // Dimensions card
+        VBox dimensionsCard = createDetailCard("Dimensi & Berat",
+            new String[]{"Panjang", "Lebar", "Tinggi", "Berat", "Volume"},
+            new String[]{parsel.getPanjangCm() + " cm", parsel.getLebarCm() + " cm", 
+                        parsel.getTinggiCm() + " cm", parsel.getBeratGram() + " gram",
+                        String.format("%.2f cm3", (double) parsel.getPanjangCm() * parsel.getLebarCm() * parsel.getTinggiCm())});
+
+        // Status card
+        VBox statusCard = createStatusCard(parsel);
+
+        cardsContainer.getChildren().addAll(basicCard, dimensionsCard, statusCard);
+
+        mainContainer.getChildren().addAll(headerSection, cardsContainer);
+
+        ScrollPane scrollPane = new ScrollPane(mainContainer);
+        scrollPane.setFitToWidth(true);
+        scrollPane.getStyleClass().add("detail-scroll");
+        scrollPane.setPrefSize(450, 500);
+
+        dialog.getDialogPane().setContent(scrollPane);
+        dialog.showAndWait();
+    }
+
+    private VBox createDetailCard(String title, String[] labels, String[] values) {
+        VBox card = new VBox(15);
+        card.getStyleClass().add("detail-card");
+
+        Label cardTitle = new Label(title);
+        cardTitle.getStyleClass().add("card-title");
+
+        VBox content = new VBox(10);
+        content.getStyleClass().add("card-content");
+
+        for (int i = 0; i < labels.length && i < values.length; i++) {
+            HBox row = new HBox();
+            row.getStyleClass().add("detail-row");
+            row.setAlignment(Pos.CENTER_LEFT);
+
+            Label label = new Label(labels[i]);
+            label.getStyleClass().add("detail-label");
+            label.setMinWidth(100);
+
+            Label value = new Label(values[i]);
+            value.getStyleClass().add("detail-value");
+
+            Region spacer = new Region();
+            HBox.setHgrow(spacer, Priority.ALWAYS);
+
+            row.getChildren().addAll(label, spacer, value);
+            content.getChildren().add(row);
+        }
+
+        card.getChildren().addAll(cardTitle, content);
+        return card;
+    }
+
+    private VBox createStatusCard(Parsel parsel) {
+        VBox card = new VBox(15);
+        card.getStyleClass().add("status-card");
+
+        Label cardTitle = new Label("Status Parsel");
+        cardTitle.getStyleClass().add("card-title");
+
+        HBox statusContainer = new HBox(10);
+        statusContainer.setAlignment(Pos.CENTER_LEFT);
+        statusContainer.getStyleClass().add("status-container");
+
+        Label statusLabel = new Label(ParselStatusHelper.getStatusDisplay(parsel.getStatus()));
+        statusLabel.getStyleClass().addAll("status-badge", getStatusClass(parsel.getStatus()));
+
+        String statusDescription = getStatusDescription(parsel.getStatus());
+        Label descLabel = new Label(statusDescription);
+        descLabel.getStyleClass().add("status-description");
+
+        statusContainer.getChildren().add(statusLabel);
+
+        VBox statusInfo = new VBox(5);
+        statusInfo.getChildren().addAll(statusContainer, descLabel);
+
+        card.getChildren().addAll(cardTitle, statusInfo);
+        return card;
+    }
+
+    private String getStatusClass(String status) {
+        switch (status.toLowerCase()) {
+            case "registered": return "status-registered";
+            case "in_shipment": return "status-shipping";
+            case "delivered": return "status-delivered";
+            default: return "status-default";
+        }
+    }
+
+    private String getStatusDescription(String status) {
+        switch (status.toLowerCase()) {
+            case "registered": return "Parsel telah terdaftar dan siap untuk diproses";
+            case "in_shipment": return "Parsel sedang dalam perjalanan pengiriman";
+            case "delivered": return "Parsel telah sampai di tujuan";
+            default: return "Status tidak diketahui";
+        }
+    }
+
+    private Alert createStyledAlert(Alert.AlertType type, String title, String header, String content) {
+        Alert alert = new Alert(type);
+        alert.setTitle(title);
+        alert.setHeaderText(header);
+        alert.setContentText(content);
+        
+        alert.getDialogPane().getStylesheets().add(getClass().getResource("/css/styles.css").toExternalForm());
+        alert.getDialogPane().getStyleClass().add("alert-pane");
+        
+        alert.getDialogPane().getButtonTypes().forEach(buttonType -> {
+            Button button = (Button) alert.getDialogPane().lookupButton(buttonType);
+            if (buttonType.getButtonData() == ButtonBar.ButtonData.OK_DONE) {
+                button.getStyleClass().add("button-primary");
+            } else {
+                button.getStyleClass().add("button-secondary");
+            }
+            button.getStyleClass().add("alert-button");
+        });
+
+        return alert;
     }
 
     private void tampilkanAlert(Alert.AlertType tipe, String judul, String pesan) {
-        Alert alert = new Alert(tipe);
-        alert.setTitle(judul);
-        alert.setHeaderText(null);
-        alert.setContentText(pesan);
+        Alert alert = createStyledAlert(tipe, judul, null, pesan);
         alert.showAndWait();
     }
 
     public void refreshData() {
         muatData();
     }
-
 
     // Method untuk mendapatkan parsel yang tersedia untuk pengiriman
     public List<Parsel> getParselTersedia() {
@@ -438,4 +880,9 @@ public class ManajemenParselController implements Initializable {
             System.err.println("Error selesaikan pengiriman parsel: " + e.getMessage());
         }
     }
-}
+
+    // Getter untuk pagination container
+    public HBox getPaginationContainer() {
+        return paginationContainer;
+    }
+}   

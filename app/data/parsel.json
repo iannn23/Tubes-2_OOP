@@ -1,1 +1,100 @@
-[ ]
+[ {
+  "id" : "22",
+  "panjangCm" : 22,
+  "lebarCm" : 22,
+  "tinggiCm" : 22,
+  "beratGram" : 242,
+  "jenisBarang" : "22",
+  "status" : "registered",
+  "dimensiFormatted" : "22x22x22 cm"
+}, {
+  "id" : "222",
+  "panjangCm" : 22,
+  "lebarCm" : 22,
+  "tinggiCm" : 22,
+  "beratGram" : 22,
+  "jenisBarang" : "22",
+  "status" : "registered",
+  "dimensiFormatted" : "22x22x22 cm"
+}, {
+  "id" : "2",
+  "panjangCm" : 2,
+  "lebarCm" : 2,
+  "tinggiCm" : 2,
+  "beratGram" : 2,
+  "jenisBarang" : "2",
+  "status" : "registered",
+  "dimensiFormatted" : "2x2x2 cm"
+}, {
+  "id" : "1",
+  "panjangCm" : 1,
+  "lebarCm" : 1,
+  "tinggiCm" : 1,
+  "beratGram" : 1,
+  "jenisBarang" : "1",
+  "status" : "registered",
+  "dimensiFormatted" : "1x1x1 cm"
+}, {
+  "id" : "11",
+  "panjangCm" : 11,
+  "lebarCm" : 11,
+  "tinggiCm" : 11,
+  "beratGram" : 11,
+  "jenisBarang" : "11",
+  "status" : "registered",
+  "dimensiFormatted" : "11x11x11 cm"
+}, {
+  "id" : "111",
+  "panjangCm" : 11,
+  "lebarCm" : 11,
+  "tinggiCm" : 11,
+  "beratGram" : 11,
+  "jenisBarang" : "11",
+  "status" : "registered",
+  "dimensiFormatted" : "11x11x11 cm"
+}, {
+  "id" : "1111",
+  "panjangCm" : 11,
+  "lebarCm" : 11,
+  "tinggiCm" : 11,
+  "beratGram" : 11,
+  "jenisBarang" : "11",
+  "status" : "registered",
+  "dimensiFormatted" : "11x11x11 cm"
+}, {
+  "id" : "3",
+  "panjangCm" : 3,
+  "lebarCm" : 3,
+  "tinggiCm" : 3,
+  "beratGram" : 3,
+  "jenisBarang" : "3",
+  "status" : "registered",
+  "dimensiFormatted" : "3x3x3 cm"
+}, {
+  "id" : "33",
+  "panjangCm" : 3,
+  "lebarCm" : 3,
+  "tinggiCm" : 3,
+  "beratGram" : 3,
+  "jenisBarang" : "3",
+  "status" : "registered",
+  "dimensiFormatted" : "3x3x3 cm"
+}, {
+  "id" : "333",
+  "panjangCm" : 33,
+  "lebarCm" : 33,
+  "tinggiCm" : 33,
+  "beratGram" : 33,
+  "jenisBarang" : "33",
+  "status" : "registered",
+  "dimensiFormatted" : "33x33x33 cm"
+}, {
+  "id" : "3333",
+  "panjangCm" : 3,
+  "lebarCm" : 3,
+  "tinggiCm" : 3,
+  "beratGram" : 3,
+  "jenisBarang" : "3",
+  "status" : "registered",
+  "dimensiFormatted" : "3x3x3 cm"
+} ]

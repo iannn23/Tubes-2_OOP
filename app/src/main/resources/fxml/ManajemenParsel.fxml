@@ -103,6 +103,13 @@
                      <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                   </columnResizePolicy>
             </TableView>
+
+            <!-- Pagination -->
+            <HBox fx:id="paginationContainer" alignment="CENTER" spacing="8.0" styleClass="pagination-container">
+               <VBox.margin>
+                  <Insets top="15.0" />
+               </VBox.margin>
+            </HBox>
          </children>
       </VBox>
 

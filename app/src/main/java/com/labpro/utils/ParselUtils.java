@@ -57,7 +57,7 @@ public class ParselUtils {
     }
 
     /**
-     * Hitung volume parsel dalam cm³
+     * Hitung volume parsel dalam cm3
      */
     public static double hitungVolume(Parsel parsel) {
         if (parsel == null) return 0;
@@ -68,7 +68,7 @@ public class ParselUtils {
      * Hitung volume dalam liter
      */
     public static double hitungVolumeLiter(Parsel parsel) {
-        return hitungVolume(parsel) / 1000.0; // 1 liter = 1000 cm³
+        return hitungVolume(parsel) / 1000.0; 
     }
 
     /**
@@ -88,7 +88,7 @@ public class ParselUtils {
         return String.format(
             "ID: %s\n" +
             "Dimensi: %s\n" +
-            "Volume: %.2f cm³ (%.3f L)\n" +
+            "Volume: %.2f cm3 (%.3f L)\n" +
             "Berat: %d gram (%.3f kg)\n" +
             "Jenis: %s\n" +
             "Status: %s",
