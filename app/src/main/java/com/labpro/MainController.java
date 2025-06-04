@@ -35,8 +35,10 @@ public class MainController implements Initializable {
     private final DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
     private final DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("EEEE, dd MMMM yyyy", new Locale("id", "ID"));
 
+    // Controllers untuk setiap halaman
     private Object dashboardController;
     private ManajemenParselController manajemenParselController;
+    private SettingsController settingsController;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -80,6 +82,10 @@ public class MainController implements Initializable {
             dashboardClockLabel = null;
             dashboardDateLabel = null;
         }
+
+        settingsController = null;
+        
+        System.out.println("Dashboard loaded successfully");
     }
 
     @FXML
@@ -95,6 +101,9 @@ public class MainController implements Initializable {
 
         dashboardClockLabel = null;
         dashboardDateLabel = null;
+        settingsController = null;
+        
+        System.out.println("Transaksi page loaded successfully");
     }
 
     @FXML
@@ -110,6 +119,9 @@ public class MainController implements Initializable {
 
         dashboardClockLabel = null;
         dashboardDateLabel = null;
+        settingsController = null;
+        
+        System.out.println("Kurir page loaded successfully");
     }
 
     @FXML
@@ -128,23 +140,49 @@ public class MainController implements Initializable {
         // Simpan reference ke controller untuk keperluan refresh data
         manajemenParselController = loader.getController();
 
+        // Reset clock labels dan settings controller
         dashboardClockLabel = null;
         dashboardDateLabel = null;
+        settingsController = null;
+        
+        System.out.println("Manajemen Parsel page loaded successfully");
     }
 
     @FXML
     private void loadSetting() throws Exception {
-        AnchorPane pane = FXMLLoader.load(getClass().getResource("/fxml/Settings.fxml"));
-        contentPane.getChildren().removeIf(node -> node != userButton);
-        AnchorPane.setTopAnchor(pane, 0.0);
-        AnchorPane.setBottomAnchor(pane, 0.0);
-        AnchorPane.setLeftAnchor(pane, 0.0);
-        AnchorPane.setRightAnchor(pane, 0.0);
-        contentPane.getChildren().add(pane);
-        userButton.toFront();
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/Settings.fxml"));
+            AnchorPane pane = loader.load();
+            contentPane.getChildren().removeIf(node -> node != userButton);
+            AnchorPane.setTopAnchor(pane, 0.0);
+            AnchorPane.setBottomAnchor(pane, 0.0);
+            AnchorPane.setLeftAnchor(pane, 0.0);
+            AnchorPane.setRightAnchor(pane, 0.0);
+            contentPane.getChildren().add(pane);
+            userButton.toFront();
 
-        dashboardClockLabel = null;
-        dashboardDateLabel = null;
+            // Simpan reference ke settings controller
+            settingsController = loader.getController();
+
+            dashboardClockLabel = null;
+            dashboardDateLabel = null;
+            
+            try {
+                dashboardClockLabel = (Label) pane.lookup("#dashboardClockLabel");
+                dashboardDateLabel = (Label) pane.lookup("#dashboardDateLabel");
+            } catch (Exception e) {
+                dashboardClockLabel = null;
+                dashboardDateLabel = null;
+            }
+            
+            System.out.println("Settings page loaded successfully");
+            System.out.println("Settings controller initialized: " + (settingsController != null));
+            
+        } catch (Exception e) {
+            System.err.println("Error loading Settings page: " + e.getMessage());
+            e.printStackTrace();
+            throw e;
+        }
     }
 
     private void startDigitalClockThread() {
@@ -176,6 +214,8 @@ public class MainController implements Initializable {
         digitalClockThread.setName("DigitalClockThread-OWCA");
         digitalClockThread.setPriority(Thread.NORM_PRIORITY);
         digitalClockThread.start();
+        
+        System.out.println("Digital clock thread started: " + digitalClockThread.getName());
     }
 
     private void updateDigitalClock(String timeText, String dateText) {
@@ -208,13 +248,18 @@ public class MainController implements Initializable {
      * Stop digital clock thread saat aplikasi ditutup
      */
     public void stopDigitalClock() {
+        System.out.println("Stopping digital clock threads...");
+        
+        // Stop main digital clock thread
         isClockRunning = false;
         if (digitalClockThread != null && digitalClockThread.isAlive()) {
             digitalClockThread.interrupt();
             try {
                 digitalClockThread.join(2000);
+                System.out.println("Main digital clock thread stopped");
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
+                System.err.println("Error stopping main digital clock thread");
             }
         }
     }
@@ -240,6 +285,7 @@ public class MainController implements Initializable {
         return isClockRunning && digitalClockThread != null && digitalClockThread.isAlive();
     }
 
+
     public String getThreadInfo() {
         if (digitalClockThread != null) {
             return String.format("Thread: %s, State: %s, Alive: %s",
@@ -259,7 +305,37 @@ public class MainController implements Initializable {
         }
     }
 
+
     public ManajemenParselController getManajemenParselController() {
         return manajemenParselController;
+    }
+
+    public SettingsController getSettingsController() {
+        return settingsController;
+    }
+
+    public Object getDashboardController() {
+        return dashboardController;
+    }
+
+    public String getControllersStatus() {
+        return String.format("Dashboard: %s, ManajemenParsel: %s, Settings: %s",
+                dashboardController != null ? "Active" : "Null",
+                manajemenParselController != null ? "Active" : "Null",
+                settingsController != null ? "Active" : "Null");
+    }
+
+    public void cleanupControllers() {
+        try {
+            dashboardController = null;
+            manajemenParselController = null;
+            settingsController = null;
+            dashboardClockLabel = null;
+            dashboardDateLabel = null;
+            
+            System.out.println("All controller references cleaned up");
+        } catch (Exception e) {
+            System.err.println("Error during controller cleanup: " + e.getMessage());
+        }
     }
 }

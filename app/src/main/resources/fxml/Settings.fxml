@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane fx:id="settingsPane" prefHeight="720.0" prefWidth="1030.0" style="-fx-background-color: #ECECEC;" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.labpro.SettingsController">
+   <children>
+      <HBox alignment="CENTER_LEFT" layoutX="30.0" layoutY="20.0" prefHeight="80.0" prefWidth="970.0" spacing="20">
+         <children>
+            <VBox alignment="CENTER_LEFT" prefHeight="80.0" prefWidth="400.0">
+               <children>
+                  <Label style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #072138;" text="Pengaturan Sistem" />
+                  <Label style="-fx-font-size: 16px; -fx-text-fill: #6c757d;" text="Halaman konfigurasi untuk data store, plugin, dan preferensi aplikasi" />
+               </children>
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS" />
+            
+            <!-- Digital Clock -->
+            <VBox alignment="TOP_RIGHT" spacing="5">
+               <children>
+                  <!--Untuk display waktu pada digital clock -->
+                  <Label fx:id="dashboardClockLabel" alignment="CENTER" prefHeight="45.0" prefWidth="250.0" 
+                         style="-fx-background-color: linear-gradient(to right, #1a237e, #3949ab); -fx-background-radius: 15; -fx-text-fill: #00ff41; -fx-font-family: 'Courier New', 'Lucida Console', monospace; -fx-font-size: 24px; -fx-font-weight: bold; -fx-padding: 12 20 12 20; -fx-border-color: #00ff41; -fx-border-width: 2; -fx-border-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,255,65,0.5), 10, 0, 0, 0);"
+                         text="00:00:00" />
+                  
+                  <!-- Untuk display tanggal pada digital clock -->
+                  <Label fx:id="dashboardDateLabel" alignment="CENTER" prefHeight="30.0" prefWidth="250.0"
+                         style="-fx-background-color: linear-gradient(to right, #072138, #1976d2); -fx-background-radius: 12; -fx-text-fill: #ffffff; -fx-font-family: 'Arial', sans-serif; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 8 20 8 20; -fx-border-color: #1976d2; -fx-border-width: 1; -fx-border-radius: 12;"
+                         text="Senin, 01 Januari 2025" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+
+      <ScrollPane fitToWidth="true" layoutX="30.0" layoutY="120.0" prefHeight="580.0" prefWidth="970.0" style="-fx-background: transparent; -fx-background-color: transparent;" styleClass="dialog-scroll">
+         <content>
+            <VBox spacing="25" style="-fx-padding: 10;">
+               <children>
+                  
+                  <!-- Section Data Store Configuration -->
+                  <VBox spacing="15" styleClass="filter-section">
+                     <children>
+                        <VBox spacing="2">
+                           <children>
+                              <Label styleClass="section-title" text="Konfigurasi Data Store" />
+                              <Label styleClass="section-subtitle" text="Pengaturan lokasi penyimpanan dan format data" />
+                           </children>
+                        </VBox>
+                        
+                        <!-- Storage Location -->
+                        <VBox spacing="10">
+                           <children>
+                              <Label styleClass="form-label" text="Lokasi Penyimpanan Data:" />
+                              <HBox alignment="CENTER_LEFT" spacing="15">
+                                 <children>
+                                    <TextField fx:id="dataLocationField" editable="false" prefWidth="500.0" promptText="Pilih folder untuk menyimpan data..." styleClass="styled-text-field" />
+                                    <Button fx:id="btnBrowseDataLocation" onAction="#browseDataLocation" prefHeight="40.0" prefWidth="120.0" styleClass="button-navy" text="Browse Folder" 
+                                            onMouseEntered="#buttonHoverEnter" onMouseExited="#buttonHoverExit" />
+                                 </children>
+                              </HBox>
+                              <Label styleClass="form-help-text" text="Semua file data (kurir, parsel, pengiriman) akan disimpan di folder ini" />
+                           </children>
+                        </VBox>
+                        
+                        <!-- Data Format -->
+                        <VBox spacing="10">
+                           <children>
+                              <Label styleClass="form-label" text="Format Penyimpanan Data:" />
+                              <ComboBox fx:id="dataFormatComboBox" prefHeight="40.0" prefWidth="200.0" promptText="Pilih format data" />
+                              <Label styleClass="form-help-text" text="Format file yang digunakan untuk menyimpan data aplikasi" />
+                           </children>
+                        </VBox>
+                        
+                        <HBox spacing="15">
+                           <children>
+                              <Button fx:id="btnSaveDataConfig" onAction="#saveDataConfiguration" prefHeight="40.0" prefWidth="150.0" styleClass="button-navy" text="Simpan Konfigurasi" 
+                                      onMouseEntered="#buttonHoverEnter" onMouseExited="#buttonHoverExit" />
+                              <Button fx:id="btnResetDataConfig" onAction="#resetDataConfiguration" prefHeight="40.0" prefWidth="160.0" styleClass="danger-button" text="Reset to Default" 
+                                      onMouseEntered="#buttonHoverEnter" onMouseExited="#buttonHoverExit" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  
+                  <!-- Section Plugin Management -->
+                  <VBox spacing="15" styleClass="filter-section">
+                     <children>
+                        <VBox spacing="2">
+                           <children>
+                              <Label styleClass="section-title" text="Manajemen Plugin" />
+                              <Label styleClass="section-subtitle" text="Load dan unload plugin untuk menambah fitur" />
+                           </children>
+                        </VBox>
+                        
+                        <!-- Load Plugin -->
+                        <VBox spacing="10">
+                           <children>
+                              <Label styleClass="form-label" text="Load Plugin Baru:" />
+                              <HBox alignment="CENTER_LEFT" spacing="15">
+                                 <children>
+                                    <TextField fx:id="pluginFileField" editable="false" prefWidth="500.0" promptText="Pilih file JAR plugin..." styleClass="styled-text-field" />
+                                    <Button fx:id="btnBrowsePlugin" onAction="#browsePluginFile" prefHeight="40.0" prefWidth="100.0" styleClass="button-navy" text="Browse JAR" 
+                                            onMouseEntered="#buttonHoverEnter" onMouseExited="#buttonHoverExit" />
+                                    <Button fx:id="btnLoadPlugin" onAction="#loadPlugin" prefHeight="40.0" prefWidth="100.0" styleClass="button-navy" text="Load Plugin" 
+                                            onMouseEntered="#buttonHoverEnter" onMouseExited="#buttonHoverExit" />
+                                 </children>
+                              </HBox>
+                              <Label styleClass="form-help-text" text="Plugin harus berformat .jar dan mengikuti spesifikasi sistem OWCA" />
+                           </children>
+                        </VBox>
+                        
+                        <!-- Active Plugins List -->
+                        <VBox spacing="10">
+                           <children>
+                              <Label styleClass="form-label" text="Plugin Yang Aktif:" />
+                              <VBox fx:id="activePluginsContainer" spacing="8" style="-fx-border-color: #e0e0e0; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 15;">
+                                 <children>
+                                    <!-- Dummy Plugin -->
+                                    <HBox alignment="CENTER_LEFT" spacing="15" style="-fx-background-color: #f8f9fa; -fx-padding: 10; -fx-background-radius: 6;">
+                                       <children>
+                                          <ImageView fitHeight="24.0" fitWidth="24.0">
+                                             <image>
+                                                <Image url="@../image/icon.png" />
+                                             </image>
+                                          </ImageView>
+                                          <VBox spacing="2">
+                                             <children>
+                                                <Label style="-fx-font-weight: bold; -fx-text-fill: #072138;" text="Analytics Plugin" />
+                                                <Label style="-fx-font-size: 12px; -fx-text-fill: #6c757d;" text="Plugin untuk analytics dan chart pengiriman" />
+                                             </children>
+                                          </VBox>
+                                          <Region HBox.hgrow="ALWAYS" />
+                                          <Label style="-fx-background-color: #d4edda; -fx-text-fill: #155724; -fx-padding: 4 8; -fx-background-radius: 4; -fx-font-size: 10px; -fx-font-weight: bold;" text="AKTIF" />
+                                          <Button onAction="#unloadPlugin" prefHeight="40.0" prefWidth="80.0" styleClass="button-navy" text="Unload" userData="analytics" 
+                                                  onMouseEntered="#buttonHoverEnter" onMouseExited="#buttonHoverExit" />
+                                       </children>
+                                    </HBox>
+                                    
+                                    <HBox alignment="CENTER_LEFT" spacing="15" style="-fx-background-color: #f8f9fa; -fx-padding: 10; -fx-background-radius: 6;">
+                                       <children>
+                                          <ImageView fitHeight="24.0" fitWidth="24.0">
+                                             <image>
+                                                <Image url="@../image/tests.png" />
+                                             </image>
+                                          </ImageView>
+                                          <VBox spacing="2">
+                                             <children>
+                                                <Label style="-fx-font-weight: bold; -fx-text-fill: #072138;" text="Driver Simulator" />
+                                                <Label style="-fx-font-size: 12px; -fx-text-fill: #6c757d;" text="Simulasi otomatis untuk pengiriman dan kurir" />
+                                             </children>
+                                          </VBox>
+                                          <Region HBox.hgrow="ALWAYS" />
+                                          <Label style="-fx-background-color: #d4edda; -fx-text-fill: #155724; -fx-padding: 4 8; -fx-background-radius: 4; -fx-font-size: 10px; -fx-font-weight: bold;" text="AKTIF" />
+                                          <Button onAction="#unloadPlugin" prefHeight="40.0" prefWidth="80.0" styleClass="button-navy" text="Unload" userData="driver-simulator" 
+                                                  onMouseEntered="#buttonHoverEnter" onMouseExited="#buttonHoverExit" />
+                                       </children>
+                                    </HBox>
+                                    
+                                    <HBox alignment="CENTER_LEFT" spacing="15" style="-fx-background-color: #f8f9fa; -fx-padding: 10; -fx-background-radius: 6;">
+                                       <children>
+                                          <ImageView fitHeight="24.0" fitWidth="24.0">
+                                             <image>
+                                                <Image url="@../image/icon - Copy (3).png" />
+                                             </image>
+                                          </ImageView>
+                                          <VBox spacing="2">
+                                             <children>
+                                                <Label style="-fx-font-weight: bold; -fx-text-fill: #072138;" text="Report Generator" />
+                                                <Label style="-fx-font-size: 12px; -fx-text-fill: #6c757d;" text="Generate laporan PDF untuk kurir dan pengiriman" />
+                                             </children>
+                                          </VBox>
+                                          <Region HBox.hgrow="ALWAYS" />
+                                          <Label style="-fx-background-color: #d4edda; -fx-text-fill: #155724; -fx-padding: 4 8; -fx-background-radius: 4; -fx-font-size: 10px; -fx-font-weight: bold;" text="AKTIF" />
+                                          <Button onAction="#unloadPlugin" prefHeight="40.0" prefWidth="80.0" styleClass="button-navy" text="Unload" userData="report-generator" 
+                                                  onMouseEntered="#buttonHoverEnter" onMouseExited="#buttonHoverExit" />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+                              <Label styleClass="form-help-text" text="Plugin yang aktif akan menyediakan fitur tambahan pada aplikasi" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+                  
+                  <!-- Section Application Preferences -->
+                  <VBox spacing="15" styleClass="filter-section">
+                     <children>
+                        <VBox spacing="2">
+                           <children>
+                              <Label styleClass="section-title" text="Preferensi Aplikasi" />
+                              <Label styleClass="section-subtitle" text="Pengaturan umum aplikasi" />
+                           </children>
+                        </VBox>
+                        
+                        <!-- Auto Save -->
+                        <HBox alignment="CENTER_LEFT" spacing="15">
+                           <children>
+                              <CheckBox fx:id="autoSaveCheckBox" selected="true" />
+                              <Label styleClass="form-help-text" text="Simpan data secara otomatis setiap kali ada perubahan" />
+                           </children>
+                        </HBox>
+                        
+                        <!-- Notification Settings -->
+                        <HBox alignment="CENTER_LEFT" spacing="15">
+                           <children>
+                              <CheckBox fx:id="notificationCheckBox" selected="true" />
+                              <Label styleClass="form-help-text" text="Tampilkan notifikasi untuk update status pengiriman" />
+                           </children>
+                        </HBox>
+                        
+                        <!-- Auto Backup -->
+                        <VBox spacing="10">
+                           <children>
+                              <Label styleClass="form-label" text="Auto Backup:" />
+                              <HBox alignment="CENTER_LEFT" spacing="15">
+                                 <children>
+                                    <CheckBox fx:id="autoBackupCheckBox" />
+                                    <ComboBox fx:id="backupIntervalComboBox" prefHeight="40.0" prefWidth="150.0" promptText="Interval" />
+                                 </children>
+                              </HBox>
+                              <Label styleClass="form-help-text" text="Backup otomatis data ke folder backup secara berkala" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+                  
+                  <!-- Section Informasi Sistem -->
+                  <VBox spacing="15" styleClass="filter-section">
+                     <children>
+                        <VBox spacing="2">
+                           <children>
+                              <Label styleClass="section-title" text="Informasi Sistem" />
+                              <Label styleClass="section-subtitle" text="Detail versi dan status sistem" />
+                           </children>
+                        </VBox>
+                        
+                        <GridPane hgap="15" vgap="10">
+                           <columnConstraints>
+                              <ColumnConstraints hgrow="NEVER" minWidth="150.0" />
+                              <ColumnConstraints hgrow="ALWAYS" />
+                           </columnConstraints>
+                           <children>
+                              <Label styleClass="form-label" text="Versi Aplikasi:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                              <Label style="-fx-text-fill: #072138; -fx-font-size: 14px;" text="O.W.C.A Logistics v2.0.1" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                              
+                              <Label styleClass="form-label" text="Java Version:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                              <Label fx:id="javaVersionLabel" style="-fx-text-fill: #072138; -fx-font-size: 14px;" text="Loading..." GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              
+                              <Label styleClass="form-label" text="Data Store:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                              <Label fx:id="dataStoreStatusLabel" style="-fx-text-fill: #072138; -fx-font-size: 14px;" text="Loading..." GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                              
+                              <Label styleClass="form-label" text="Plugin Manager:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                              <Label fx:id="pluginManagerStatusLabel" style="-fx-text-fill: #072138; -fx-font-size: 14px;" text="Loading..." GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                              
+                              <Label styleClass="form-label" text="Threads Active:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                              <Label fx:id="threadsStatusLabel" style="-fx-text-fill: #072138;" text="Loading..." GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                           </children>
+                        </GridPane>
+                     </children>
+                  </VBox>
+                  
+                  <!-- Section Aksi -->
+                  <VBox spacing="15" styleClass="filter-section">
+                     <children>
+                        <VBox spacing="2">
+                           <children>
+                              <Label styleClass="section-title" text="Aksi Sistem" />
+                              <Label styleClass="section-subtitle" text="Reset, backup, dan maintenance" />
+                           </children>
+                        </VBox>
+                        
+                        <HBox spacing="15">
+                           <children>
+                              <Button fx:id="btnBackupData" onAction="#backupData" prefHeight="40.0" prefWidth="150.0" styleClass="button-navy" text="Backup Data" 
+                                      onMouseEntered="#buttonHoverEnter" onMouseExited="#buttonHoverExit" />
+                              <Button fx:id="btnRestoreData" onAction="#restoreData" prefHeight="40.0" prefWidth="150.0" styleClass="button-navy" text="Restore Data" 
+                                      onMouseEntered="#buttonHoverEnter" onMouseExited="#buttonHoverExit" />
+                              <Button fx:id="btnClearCache" onAction="#clearCache" prefHeight="40.0" prefWidth="120.0" styleClass="button-navy" text="Clear Cache" 
+                                      onMouseEntered="#buttonHoverEnter" onMouseExited="#buttonHoverExit" />
+                              <Button fx:id="btnResetSettings" onAction="#resetSettings" prefHeight="40.0" prefWidth="120.0" styleClass="danger-button" text="Reset All" 
+                                      onMouseEntered="#buttonHoverEnter" onMouseExited="#buttonHoverExit" />
+                           </children>
+                        </HBox>
+                        
+                        <VBox spacing="8" styleClass="warning-box">
+                           <children>
+                              <Label style="-fx-font-weight: bold; -fx-text-fill:rgb(221, 0, 0);" text="Peringatan!" />
+                              <Label styleClass="info-text" text="Reset All akan menghapus semua konfigurasi dan mengembalikan aplikasi Anda ke pengaturan default." />
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+                  
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </children>
+</AnchorPane>
