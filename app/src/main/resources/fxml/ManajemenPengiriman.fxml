@@ -16,10 +16,15 @@
         <HBox alignment="CENTER_LEFT" layoutX="27.0" layoutY="94.0" prefHeight="96.0" prefWidth="954.0" spacing="15.0" style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 15;">
             <children>
                 <!-- Search Field -->
-                <VBox spacing="5.0">
+                <VBox prefHeight="66.0" prefWidth="327.0" spacing="5.0">
                     <children>
                         <Label style="-fx-font-weight: bold; -fx-text-fill: #4a4a4a;" text="Pencarian:" />
-                        <TextField fx:id="fieldPencarian" prefWidth="200.0" promptText="Cari ID, jenis barang, atau dimensi..." style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-border-color: #ddd;" />
+                  <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                     <children>
+                              <TextField fx:id="fieldPencarian" prefHeight="36.0" prefWidth="200.0" promptText="Cari ID, jenis barang, atau dimensi..." style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-border-color: #ddd;" />
+                        <Button fx:id="SearchButton" mnemonicParsing="false" prefHeight="34.0" prefWidth="86.0" styleClass="button-navy" text="Search" />
+                     </children>
+                  </HBox>
                     </children>
                 </VBox>
 
@@ -41,7 +46,7 @@
                 <VBox spacing="5.0">
                     <children>
                         <Label style="-fx-font-weight: bold; -fx-text-fill: #4a4a4a;" text="Filter Status:" />
-                        <ComboBox fx:id="filterStatus" prefWidth="150.0" style="-fx-background-radius: 5; -fx-border-radius: 5;" promptText="semua" />
+                        <ComboBox fx:id="filterStatus" prefHeight="37.0" prefWidth="126.0" promptText="semua" style="-fx-background-radius: 5; -fx-border-radius: 5;" />
                     </children>
                 </VBox>
 
@@ -49,9 +54,12 @@
                 <Region HBox.hgrow="ALWAYS" />
 
                 <!-- Action Buttons -->
-                <HBox alignment="CENTER" prefHeight="34.0" prefWidth="246.0" spacing="8.0">
+                <HBox alignment="CENTER" prefHeight="66.0" prefWidth="139.0" spacing="8.0">
                     <children>
-                        <Button fx:id="tombolTambahParsel" onAction="#createPengiriman" prefWidth="120.0" styleClass="button-navy" text="Tambah +" />
+                        <Button fx:id="tombolTambahParsel" alignment="CENTER" onAction="#createPengiriman" prefHeight="35.0" prefWidth="104.0" styleClass="button-navy" text="Tambah +">
+                     <font>
+                        <Font size="14.0" />
+                     </font></Button>
                     </children>
                 </HBox>
             </children>

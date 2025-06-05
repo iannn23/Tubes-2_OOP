@@ -230,6 +230,7 @@ public class FormPengirimanController {
                     pengiriman.setNamaPenerima(fieldNamaPenerima.getText());
                     pengiriman.setNoTelpPenerima(fieldNoTelpPenerima.getText());
                     pengiriman.setTanggalDiperbarui(LocalDateTime.now());
+                    pengiriman.setKurir(comboKurir.getValue());
                     if (pengiriman.getStatus() != comboStatus.getValue()) {
                         pengiriman.setStatus(comboStatus.getValue());
                         pengiriman.addLogStatus(comboStatus.getValue());
@@ -262,11 +263,12 @@ public class FormPengirimanController {
                     }
                     pengiriman = null;
                     ParselRepository parselRepo = new ParselRepository(new JSONAdapter<>(new TypeReference<List<Parsel>>() {}));
+
                     for (Map.Entry<Parsel, BooleanProperty> entry : selectedMap.entrySet()) {
                         Parsel p = entry.getKey();
                         parselRepo.update(p);
                     }
-                    ((Stage) btnSimpan.getScene().getWindow()).close();  
+                    ((Stage) btnSimpan.getScene().getWindow()).close();
                 }
                 catch (Exception e) {
                     Alert alert = new Alert(Alert.AlertType.ERROR);

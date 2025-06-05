@@ -12,3 +12,21 @@
     -fx-text-fill: white;
     -fx-font-weight: bold;
 }
+
+.button-navy {
+    -fx-background-color: #0a1d37;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-padding: 8 12;
+    -fx-transition: 0.3s ease;
+}
+
+/* Efek hover */
+.button-navy:hover {
+    -fx-background-color: #142d4c; /* warna navy sedikit lebih terang */
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 6, 0.3, 0, 2);
+}

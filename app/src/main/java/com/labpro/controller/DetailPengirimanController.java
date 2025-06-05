@@ -102,7 +102,9 @@ public class DetailPengirimanController {
             return new javafx.beans.property.SimpleStringProperty(entry.getStatus().toString());
         });
 
-        tableLogStatus.getItems().setAll(pengiriman.getLogStatus());
+        tableLogStatus.getItems().setAll(pengiriman.getLogStatus().stream()
+            .sorted((a, b) -> b.getTimestamp().compareTo(a.getTimestamp()))
+            .collect(java.util.stream.Collectors.toList()));
     }
 
     public void setParentController(PengirimanController controller) {

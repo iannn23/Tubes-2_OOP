@@ -1,9 +1,7 @@
 package com.labpro.controller;
 
-import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.ResourceBundle;
 import java.io.IOException;
 import java.net.URL;
@@ -41,7 +39,6 @@ import com.labpro.model.SearchSystem.KeywordSpecification;
 import com.labpro.model.SearchSystem.MainSearcher;
 import com.labpro.model.SearchSystem.StatusSpecification;
 import com.labpro.model.SearchSystem.TipeSpecification;
-import com.labpro.model.SearchSystem.MainSearcher;
 
 
 
@@ -49,6 +46,8 @@ public class PengirimanController implements Initializable {
     private List<Pengiriman> listPengiriman;
     @FXML
     private Button nextButton;
+    @FXML
+    private Button SearchButton;
 
     @FXML
     private ToggleButton btnDomestik;
@@ -85,9 +84,11 @@ public class PengirimanController implements Initializable {
         listPengiriman = pengirimanRepo.findAll();
         pengirimanSearcher = new MainSearcher(listPengiriman);
         loadPage(currentPage);
+        SearchButton.setOnAction(e -> handleSearch());
 
         filterStatus.getItems().setAll(com.labpro.model.Status.values());
         filterStatus.getItems().add(0, null); // Tambahkan opsi "Semua"
+        filterStatus.setOnAction(e -> handleSearch());
 
         nextButton.setOnAction(e -> {
             if ((currentPage + 1) * itemsPerPage < listPengiriman.size()) {
@@ -134,6 +135,7 @@ public class PengirimanController implements Initializable {
         if (keyword != null && !keyword.isBlank()) {
             spec = spec.and(new KeywordSpecification(keyword));
         }
+
 
         Status selectedStatus = filterStatus.getValue();
         if (selectedStatus != null) {
@@ -236,8 +238,8 @@ public class PengirimanController implements Initializable {
 
         btnDetail.getStyleClass().add("icon-button");
         btnEdit.getStyleClass().add("icon-button");
+        btnEdit.setDisable(p.getStatus().toString()==Status.Tiba_Di_Tujuan.toString() || p.getStatus().toString()==Status.Gagal.toString() || p.getStatus().toString()==Status.Dikirim.toString());
         btnDelete.getStyleClass().add("icon-button");
-
         HBox buttonBar = new HBox(btnDetail, btnEdit, btnDelete);
         buttonBar.setStyle("-fx-alignment: center; -fx-spacing: 15; -fx-padding: 0 0 0 30;");
 
