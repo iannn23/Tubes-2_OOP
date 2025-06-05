@@ -7,7 +7,7 @@
 <AnchorPane prefHeight="720.0" prefWidth="1030.0" style="-fx-background-color: #ECECEC;" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
     <children>
 
-          <!-- Kartu Pengiriman Internasional -->
+          <!--Pengiriman Internasional -->
           <VBox alignment="CENTER_LEFT" layoutX="1.0" layoutY="10.0" prefHeight="98.0" prefWidth="742.0" spacing="5.0" style="-fx-background-color: white; -fx-background-radius: 0 30 30 0; -fx-padding: 15;                      -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 15, 0, 0, 4);">
          <children>
       
@@ -37,13 +37,10 @@
         <!-- Tanggal Digital -->
         <Label fx:id="dashboardDateLabel" alignment="CENTER" layoutX="41.0" layoutY="205.0" prefHeight="32.0" prefWidth="947.0" style="-fx-background-color: #0b3d71; -fx-background-radius: 12; -fx-text-fill: #ffffff;                       -fx-font-family: 'Arial'; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 8 20; -fx-border-radius: 12;" text="Senin, 01 Januari 2025" />
 
-        <!-- Statistik Total Pengiriman -->
         <VBox alignment="TOP_CENTER" layoutX="40.0" layoutY="248.0" prefHeight="296.0" prefWidth="947.0" spacing="20.0" style="-fx-background-color: white; -fx-background-radius: 20; -fx-padding: 20;              -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 3);">
 
-            <!-- Judul -->
             <Label style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="Live Dashboard Statistics" />
 
-            <!-- Baris 1 -->
             <HBox alignment="CENTER" spacing="20.0">
                 <!-- Kartu Pengiriman Domestik -->
                 <VBox alignment="CENTER" prefHeight="120.0" prefWidth="440.0" spacing="5.0" style="-fx-background-color: white; -fx-background-radius: 20; -fx-padding: 15;                      -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 15, 0, 0, 4);">
@@ -58,15 +55,15 @@
             </VBox>
             </HBox>
 
-            <!-- Baris 2 -->
+
             <HBox alignment="CENTER" spacing="20.0">
-                <!-- Kartu Kurir Aktif -->
+                <!-- Kurir Aktif -->
                 <VBox alignment="CENTER" prefHeight="120.0" prefWidth="440.0" spacing="5.0" style="-fx-background-color: white; -fx-background-radius: 20; -fx-padding: 15;                      -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 15, 0, 0, 4);">
                     <Label fx:id="kurirAktif" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="24" />
                     <Label style="-fx-font-size: 13px; -fx-text-fill: #7f8c8d;" text="KURIR AKTIF" />
                 </VBox>
 
-                <!-- Kartu Total Pengiriman -->
+                <!-- Total Pengiriman -->
                 <VBox alignment="CENTER" prefHeight="120.0" prefWidth="440.0" spacing="5.0" style="-fx-background-color: white; -fx-background-radius: 20; -fx-padding: 15;                      -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 15, 0, 0, 4);">
                     <Label fx:id="totalPengiriman" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="1,234" />
                     <Label style="-fx-font-size: 13px; -fx-text-fill: #7f8c8d;" text="TOTAL PENGIRIMAN" />
@@ -80,25 +77,25 @@
         <VBox alignment="CENTER" layoutX="37.0" layoutY="559.0" prefHeight="146.0" prefWidth="947.0" spacing="5.0" style="-fx-background-color: white; -fx-background-radius: 20; -fx-padding: 15;                      -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 3);">
            <HBox alignment="CENTER" spacing="20.0">
 
-               <!-- Kartu 1: Berhasil Dikirim -->
+               <!-- Berhasil Dikirim -->
                <VBox alignment="CENTER" prefHeight="120.0" prefWidth="200.0" spacing="8.0" style="-fx-background-color: #2ecc71; -fx-background-radius: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 2);">
                    <Label fx:id="jumlahBerhasilLabel" style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: white;" text="156" />
                    <Label style="-fx-font-size: 12px; -fx-text-fill: white;" text="✔ BERHASIL DIKIRIM" />
                </VBox>
 
-               <!-- Kartu 2: Sedang Diproses -->
+               <!--Sedang Diproses -->
                <VBox alignment="CENTER" prefHeight="120.0" prefWidth="200.0" spacing="8.0" style="-fx-background-color: #f1c40f; -fx-background-radius: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 2);">
                    <Label fx:id="jumlahDiprosesLabel" style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #e67e22;" text="23" />
                    <Label style="-fx-font-size: 12px; -fx-text-fill: #555;" text="⚡ SEDANG DIPROSES" />
                </VBox>
 
-               <!-- Kartu 3: Menunggu Kurir -->
+               <!-- Menunggu Kurir -->
                <VBox alignment="CENTER" prefHeight="120.0" prefWidth="200.0" spacing="8.0" style="-fx-background-color: #f9e79f; -fx-background-radius: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 2);">
                    <Label fx:id="jumlahMenungguLabel" style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #f1c40f;" text="8" />
                    <Label style="-fx-font-size: 12px; -fx-text-fill: #555;" text="⏳ MENUNGGU KURIR" />
                </VBox>
 
-               <!-- Kartu 4: Gagal -->
+               <!--Gagal -->
                <VBox alignment="CENTER" prefHeight="120.0" prefWidth="200.0" spacing="8.0" style="-fx-background-color: #e74c3c; -fx-background-radius: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 2);">
                    <Label fx:id="jumlahGagalLabel" style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: white;" text="3" />
                    <Label style="-fx-font-size: 12px; -fx-text-fill: white;" text="❌ GAGAL" />
