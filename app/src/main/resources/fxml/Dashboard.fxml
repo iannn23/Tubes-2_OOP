@@ -12,5 +12,20 @@
                 <Image url="@../image/owca-logo.png" />
             </image>
         </ImageView>
+        
+        <!-- Digital clock di tampilkan pada dashboard  -->
+        <VBox alignment="TOP_RIGHT" layoutX="750.0" layoutY="30.0" spacing="5">
+            <children>
+                <!-- Display waktu pada digital clock -->
+                <Label fx:id="dashboardClockLabel" alignment="CENTER" prefHeight="45.0" prefWidth="250.0" 
+                       style="-fx-background-color: linear-gradient(to right, #1a237e, #3949ab); -fx-background-radius: 15; -fx-text-fill: #00ff41; -fx-font-family: 'Courier New', 'Lucida Console', monospace; -fx-font-size: 24px; -fx-font-weight: bold; -fx-padding: 12 20 12 20; -fx-border-color: #00ff41; -fx-border-width: 2; -fx-border-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,255,65,0.5), 10, 0, 0, 0);"
+                       text="00:00:00" />
+                
+                <!-- Digital tanggal pada digital clock -->
+                <Label fx:id="dashboardDateLabel" alignment="CENTER" prefHeight="30.0" prefWidth="250.0"
+                       style="-fx-background-color: linear-gradient(to right, #072138, #1976d2); -fx-background-radius: 12; -fx-text-fill: #ffffff; -fx-font-family: 'Arial', sans-serif; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 8 20 8 20; -fx-border-color: #1976d2; -fx-border-width: 1; -fx-border-radius: 12;"
+                       text="Senin, 01 Januari 2025" />
+            </children>
+        </VBox>
     </children>
 </AnchorPane>
