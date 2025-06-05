@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
@@ -10,7 +11,7 @@
       <!-- Sidebar Navbar -->
       <VBox alignment="TOP_CENTER" layoutX="16.0" layoutY="122.0" prefHeight="598.0" prefWidth="260.0" spacing="20" style="-fx-background-color: #072138; -fx-background-radius: 40 40 0 0; -fx-padding: 15 10 0 10;">
          <children>
-            <Button fx:id="btnDashboard" onAction="#loadDashboard" prefHeight="68.0" prefWidth="239.0" styleClass="button-navbar" text="Dashboard"></Button>
+            <Button fx:id="btnDashboard" onAction="#loadDashboard" prefHeight="68.0" prefWidth="239.0" styleClass="button-navbar" text="Dashboard" />
             <Button fx:id="btnManajemenPnegiriman" onAction="#loadManajemenPengiriman" prefHeight="68.0" prefWidth="253.0" styleClass="button-navbar" text="Manajemen&#10;Pengiriman">
                <graphic>
                   <ImageView fitHeight="40.0" fitWidth="52.0" pickOnBounds="true" preserveRatio="true">
@@ -46,6 +47,9 @@
                      </image>
                   </ImageView>
                </graphic>
+               <padding>
+                  <Insets left="1.0" />
+               </padding>
             </Button>
          </children>
       </VBox>
@@ -72,13 +76,13 @@
             <Label prefHeight="30.0" prefWidth="122.0" style="-fx-font-size: 25px; -fx-letter-spacing: 50px ; -fx-text-fill: #072138; -fx-font-weight: bold;" text="O.W.C.A" />
          </HBox>
       </StackPane>
-      <Button fx:id="userButton" alignment="CENTER" contentDisplay="TOP" layoutX="1236.0" layoutY="20.0" mnemonicParsing="false" prefHeight="87.0" prefWidth="95.0" styleClass="user-button" text="User">
+      <Button fx:id="userButton" alignment="CENTER" contentDisplay="TOP" layoutX="1236.0" layoutY="20.0" mnemonicParsing="false" prefHeight="36.0" prefWidth="95.0" styleClass="user-button" text="User">
          <graphic>
             <ImageView fitHeight="42.0" fitWidth="53.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../image/user.png" />
                </image></ImageView>
          </graphic></Button>
-      <AnchorPane fx:id="contentPane" layoutX="310.0" prefHeight="720.0" prefWidth="1021.0" />
+      <AnchorPane fx:id="contentPane" layoutX="291.0" prefHeight="720.0" prefWidth="1041.0" />
    </children>
 </AnchorPane>

@@ -1,0 +1,14 @@
+.table-view .column-header-background {
+    -fx-background-color: transparent; /* jangan gunakan warna di sini */
+}
+
+.table-view .table-column-header {
+    -fx-background-color: #1E3A8A; /* biru tua di setiap kolom header */
+    -fx-border-color: #ddd;
+    -fx-border-width: 0 1 1 0;
+}
+
+.table-view .table-column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}

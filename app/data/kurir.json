@@ -6,4 +6,22 @@
   "tanggalLahir" : "1992-08-20",
   "jenisKendaraan" : "Mobil",
   "umur" : 32
-} ]
+},
+{
+  "id" : "K003",
+  "nama" : "Budi Santoso",
+  "jenisKelamin":"Male",
+  "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
+  "tanggalLahir" : "1990-05-15",
+  "jenisKendaraan" : "Motor",
+  "umur" : 34
+},
+{
+  "id" : "K004",
+  "nama" : "Dewi Lestari",
+  "jenisKelamin":"Female",
+  "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
+  "tanggalLahir" : "1995-12-01",
+  "jenisKendaraan" : "Sepeda",
+  "umur" : 28
+}]

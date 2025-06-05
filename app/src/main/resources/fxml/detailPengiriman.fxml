@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="TOP_LEFT" prefHeight="753.0" prefWidth="800" spacing="20" style="-fx-padding: 30;" stylesheets="@../css/detail-form.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.labpro.controller.DetailPengirimanController">
+    <!-- Judul Tracking -->
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label styleClass="label-title" text="Tracking Pengiriman:" />
+        <Label fx:id="pengirimanID" prefHeight="24.0" prefWidth="346.0" styleClass="label-title" />
+    </HBox>
+
+    <!-- Informasi Pengiriman -->
+    <VBox spacing="10" style="-fx-background-color: white; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0.2, 0, 2); -fx-background-radius: 20;">
+        <HBox spacing="10">
+            <Label prefWidth="156.0" style="-fx-font-weight: Bold;" styleClass="label" text="Status" />
+            <Label fx:id="pengirimanStatus" />
+        </HBox>
+        <HBox spacing="10">
+            <Label prefWidth="156.0" style="-fx-font-weight: bold;" styleClass="label" text="Kurir" />
+            <Label fx:id="pengirimanKurir" />
+        </HBox>
+        <HBox spacing="10">
+            <Label prefWidth="156.0" style="-fx-font-weight: bold;" styleClass="label" text="Pengirim" />
+            <Label fx:id="pengirimanPengirim" />
+        </HBox>
+        <HBox spacing="10">
+            <Label prefWidth="156.0" style="-fx-font-weight: bold;" styleClass="label" text="Penerima" />
+            <Label fx:id="pengirimanPenerima" />
+        </HBox>
+        <HBox spacing="10">
+            <Label prefWidth="156.0" style="-fx-font-weight: bold;" styleClass="label" text="No Resi" />
+            <Label fx:id="pengirimanResi" />
+        </HBox>
+        <HBox spacing="10">
+            <Label prefHeight="18.0" prefWidth="156.0" style="-fx-font-weight: bold;" styleClass="label" text="Tanggal Dibuat" />
+            <Label fx:id="pengirimanTanggalBuat" prefHeight="18.0" prefWidth="145.0" />
+        </HBox>
+        <HBox spacing="10">
+            <Label prefHeight="18.0" prefWidth="156.0" style="-fx-font-weight: bold;" styleClass="label" text="Tanggal Diperbarui" />
+            <Label fx:id="pengirimanTanggalUpdate" />
+         <VBox.margin>
+            <Insets />
+         </VBox.margin>
+        </HBox>
+      <HBox layoutX="30.0" layoutY="30.0" spacing="10">
+         <children>
+            <Label prefWidth="156.0" style="-fx-font-weight: Bold;" styleClass="label" text="Kode-Pajak" />
+            <Label fx:id="pengirimanKodePajak" prefHeight="18.0" prefWidth="254.0" />
+         </children>
+      </HBox>
+      <HBox layoutX="30.0" layoutY="243.0" spacing="10">
+         <children>
+            <Label prefWidth="156.0" style="-fx-font-weight: Bold;" styleClass="label" text="Dokumen Pajak" />
+            <Label fx:id="dokumenPajak" prefHeight="18.0" prefWidth="254.0" />
+         </children>
+      </HBox>
+      <padding>
+         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+      </padding>
+    </VBox>
+
+    <!-- Tabel Parsel -->
+    <VBox spacing="5">
+        <Label styleClass="label-section" text="List Parsel" />
+        <TableView fx:id="tableParsel" prefHeight="150">
+            <columns>
+                <TableColumn fx:id="colIdParsel" prefWidth="120" text="ID Parsel" />
+                <TableColumn fx:id="colDimensi" prefWidth="150" text="Dimensi" />
+                <TableColumn fx:id="colBerat" prefWidth="120" text="Berat" />
+                <TableColumn fx:id="colJenisBarang" prefWidth="327.9999694824219" text="Jenis Barang" />
+            </columns>
+        </TableView>
+    </VBox>
+
+    <!-- Tabel Log Status -->
+    <VBox spacing="5">
+        <Label styleClass="label-section" text="Log Status" />
+        <TableView fx:id="tableLogStatus" prefHeight="150">
+            <columns>
+                <TableColumn fx:id="colDatetime" prefWidth="250" text="Datetime" />
+                <TableColumn fx:id="colStatus" prefWidth="500" text="Status" />
+            </columns>
+        </TableView>
+    </VBox>
+
+</VBox>

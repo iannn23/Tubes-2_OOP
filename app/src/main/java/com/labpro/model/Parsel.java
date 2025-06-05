@@ -19,9 +19,13 @@ public class Parsel {
         this.tinggiCm = tinggiCm;
         this.beratGram = beratGram;
         this.jenisBarang = jenisBarang;
-        this.status = "registered";
+        this.status = "Unregistered";
     }
     public Parsel() { }
+
+    public boolean isRegistered() {
+        return !status.equals("Unregistered");
+    }
 
     public String getId() {
         return id;
