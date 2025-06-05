@@ -2,7 +2,6 @@ package com.labpro.controller;
 
 import com.labpro.model.Pengiriman;
 import com.labpro.model.Pengiriman.LogEntry;
-import com.labpro.model.CustomInformation;
 import com.labpro.model.Parsel;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
