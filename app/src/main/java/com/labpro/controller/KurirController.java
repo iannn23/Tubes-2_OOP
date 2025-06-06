@@ -1,9 +1,9 @@
 package com.labpro.controller;
 
-import com.labpro.model.Akun;
 import com.labpro.model.Kurir;
 import com.labpro.model.Pengiriman;
 import com.labpro.model.Status;
+import com.labpro.utils.SceneManager;
 import com.labpro.datastore.PengirimanRepository;
 import com.labpro.datastore.DataAdapter;
 import com.labpro.datastore.JSONAdapter;
@@ -22,6 +22,7 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.TextAlignment;
+import javafx.stage.Stage;
 
 
 import java.net.URL;
@@ -48,6 +49,7 @@ public class KurirController implements Initializable {
     @FXML private Button nextButton;
     @FXML private AnchorPane contentPane;
     @FXML private Button userButton;
+    @FXML private MenuItem btnLogout;
 
     // Komponen digital clock untuk interface utama
     @FXML private Label digitalClockLabel;
@@ -58,15 +60,16 @@ public class KurirController implements Initializable {
     @FXML private Label dashboardDateLabel;
 
     // Threading untuk digital clock
-    private Thread digitalClockThread;
+    // private Thread digitalClockThread;
 
     private Kurir currentCourier;
-    private Akun akunKurir;
+    // private Akun akunKurir;
     private PengirimanRepository pengirimanRepo;
 
     private ObservableList<Pengiriman> allShipments = FXCollections.observableArrayList();
     private static final int PAGE_SIZE = 5;
     private int currentPage = 0;
+    // private Stage primaryStage;
 
     private static final List<Status> SUPPORTED_STATUSES = Arrays.asList(
         Status.Menunggu_Kurir,
@@ -434,6 +437,18 @@ public class KurirController implements Initializable {
                 return Collections.emptyList(); 
             default:
                 return Collections.emptyList();
+        }
+    }
+
+    @FXML
+    public void logoutHandler() {
+        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
+        confirm.setTitle("Konfirmasi Keluar dari Akun");
+        confirm.setHeaderText("Apakah Anda yakin ingin keluar dari akun anda?");
+        if (confirm.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
+            Stage stage = (Stage) pengirimanContainer.getScene().getWindow();
+            SceneManager sceneManager = new SceneManager(stage);
+            sceneManager.showLoginPage();
         }
     }
 }

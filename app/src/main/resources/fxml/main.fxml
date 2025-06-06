@@ -21,7 +21,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Button fx:id="btnKurir" onAction="#loadKurirDashboard" prefHeight="68.0" prefWidth="253.0" styleClass="button-navbar" text="Manajemen&#10;Kurir">
+            <Button prefHeight="68.0" prefWidth="253.0" styleClass="button-navbar" text="Manajemen&#10;Kurir">
                <graphic>
                   <ImageView fitHeight="40.0" fitWidth="52.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -76,13 +76,18 @@
             <Label prefHeight="30.0" prefWidth="122.0" style="-fx-font-size: 25px; -fx-letter-spacing: 50px ; -fx-text-fill: #072138; -fx-font-weight: bold;" text="O.W.C.A" />
          </HBox>
       </StackPane>
-      <Button fx:id="userButton" layoutX="1209.0" layoutY="20.0" mnemonicParsing="false" prefHeight="46.0" prefWidth="122.0" styleClass="user-button" text="User">
+      <MenuButton fx:id="userDropDown" layoutX="1212.0" layoutY="20.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="120.0" styleClass="user-button" stylesheets="@../css/styles.css" text="Admin">
+         <items>
+            <MenuItem fx:id="btnLogout" mnemonicParsing="false" onAction="#logoutHandler" text="Ganti Akun" />
+         </items>
          <graphic>
-            <ImageView fitHeight="22.0" fitWidth="37.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="27.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../image/user.png" />
-               </image></ImageView>
-         </graphic></Button>
+                  <Image url="@../image/icon%20-%20Copy%20(2).png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </MenuButton>
       <AnchorPane fx:id="contentPane" layoutX="291.0" prefHeight="720.0" prefWidth="1041.0" />
    </children>
 </AnchorPane>
