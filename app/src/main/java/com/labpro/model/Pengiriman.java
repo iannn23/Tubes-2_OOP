@@ -54,9 +54,7 @@ public class Pengiriman {
             return Objects.hash(status);
         }
     }
-
-
-
+  
     private TipePengiriman tipe;
     private CustomInformation customInfo;
     private HashSet<LogEntry> logStatus = new HashSet<>();
@@ -81,6 +79,7 @@ public class Pengiriman {
             LocalDateTime tanggalDiperbarui,
             Kurir kurir,
             HashSet<LogEntry> logStatus,
+
             String namaPengirim,
             String noTelpPengirim,
             String namaPenerima,
