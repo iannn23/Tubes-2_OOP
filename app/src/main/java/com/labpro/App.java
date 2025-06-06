@@ -5,11 +5,10 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import com.labpro.controller.LoginController;
+import javafx.scene.Parent;
 
 
 public class App extends Application {
-    
-    private MainController mainController;
 
 //    @Override
 //    public void start(Stage primaryStage) throws Exception {

@@ -4,6 +4,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.control.PasswordField;
 import javafx.event.ActionEvent;
 import javafx.scene.control.Alert;
@@ -13,8 +14,18 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import com.labpro.model.Akun;
+import com.labpro.model.Kurir;
 import com.labpro.exception.LoginException;
+
+import java.util.List;
+
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.labpro.MainController;
+import com.labpro.controller.KurirController;
+import com.labpro.datastore.DataAdapter;
+import com.labpro.datastore.JSONAdapter;
+import com.labpro.datastore.KurirRepository;
+
 import lombok.Getter;
 import lombok.Setter;
 
@@ -60,7 +71,6 @@ public class LoginController {
         System.out.println("Attempting login...");
         String username = usernameField.getText().trim();
         String password = passwordField.getText().trim();
-        String id;
         if (username.isEmpty()) {
             new Alert(AlertType.WARNING, "Username tidak boleh kosong!").showAndWait();
             return;
@@ -69,35 +79,30 @@ public class LoginController {
         try {
             Akun target = new Akun(); // construct akun untuk menyimpan info akun apabila ditemukan
             target = target.validateLogin(username, password);
-            System.out.println("Login Berhasil!");
             this.currentAccountID = target.getId();
             System.out.println(this.currentAccountID);
-            if (username.equals("admin")) {
-                // direct to manager dashboard
-                changeScene("/fxml/main.fxml", "Dashboard Admin");
-            }
-            else {
-                // direct to halaman kurir
-                changeScene("/fxml/main.fxml", "Dashboard Kurir");
-            }
+
+            navigateToDashboard(target);
 
         }
         catch (LoginException e) {
             new Alert(AlertType.ERROR, e.getMessage()).showAndWait();
         }
-        return;
     }
 
     public void navigateToDashboard(Akun user) {
         if (user.isAdmin()) {
-            loadAdminDashboard();
+            
+            loadAdminDashboard(user);
         }
         else {
-            loadCourierDashboard();
+            System.out.println(user.getId());
+            loadCourierDashboard(user);
+            System.out.println("Login Berhasil!");
         }
     }
 
-    private void loadAdminDashboard() {
+    private void loadAdminDashboard(Akun user) {
         try {
             // membuat loader
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/main.fxml"));
@@ -105,6 +110,7 @@ public class LoginController {
 
             // Logika pembuatan mainController
             MainController mainController = loader.getController();
+            mainController.setCurrentUser(user);
             mainController.loadDashboard();
             primaryStage.setOnCloseRequest(event -> {
                 System.out.println("Application closing - Cleaning up threads...");
@@ -122,16 +128,33 @@ public class LoginController {
         }
     }
 
-    private void loadCourierDashboard() {
+    private void loadCourierDashboard(Akun user) {
         // Untuk sementara, kita arahkan ke main.fxml juga tapi dengan judul berbeda.
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/main.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/HalamanKurir.fxml"));
             Parent root = loader.load();
+            KurirController kurirCtrl = loader.getController();
+
+            DataAdapter<List<Kurir>> adapter =new JSONAdapter<>(new TypeReference<List<Kurir>>() {});
+            KurirRepository kurirRepo = new KurirRepository(adapter);
+            List<Kurir> kurirs = kurirRepo.findAll();
+            Kurir loggedKurir = null;
+            for (Kurir k : kurirs) {
+                if (k.getId().equals(user.getId())) {
+
+                    loggedKurir = k;
+                    break;
+                }
+            }
+            kurirCtrl.setCurrentCourier(loggedKurir); 
+
 
             Scene newScene = new Scene(root);
             primaryStage.setTitle("Halaman Kurir - O.W.C.A");
             primaryStage.setScene(newScene);
             primaryStage.centerOnScreen();
+            
+            System.out.println("Kurir page loaded successfully");
 
         } catch (Exception e) {
             e.printStackTrace();

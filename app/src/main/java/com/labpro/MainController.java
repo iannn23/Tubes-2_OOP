@@ -20,6 +20,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import java.util.ResourceBundle;
+import com.labpro.model.Akun;
 
 public class MainController implements Initializable {
 
@@ -46,6 +47,9 @@ public class MainController implements Initializable {
     private Object dashboardController;
     private ManajemenParselController manajemenParselController;
     private SettingsController settingsController;
+
+    // Menyimpan informasi akun
+    private Akun akunPengguna;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -115,7 +119,7 @@ public class MainController implements Initializable {
 
     @FXML
 
-    private void loadKurir() throws IOException {
+    public void loadKurir() throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/HalamanKurir.fxml"));
         Parent pane = loader.load();
         KurirController kurirCtrl = loader.getController();
@@ -125,7 +129,7 @@ public class MainController implements Initializable {
         List<Kurir> kurirs = kurirRepo.findAll();
         Kurir loggedKurir = null;
         for (Kurir k : kurirs) {
-            if (k.getId().equals("K004")) {
+            if (k.getId().equals(akunPengguna.getId())) {
 
                 loggedKurir = k;
                 break;
@@ -373,5 +377,9 @@ public class MainController implements Initializable {
         } catch (Exception e) {
             System.err.println("Error during controller cleanup: " + e.getMessage());
         }
+    }
+
+    public void setCurrentUser(Akun pengguna) {
+        akunPengguna = pengguna;
     }
 }

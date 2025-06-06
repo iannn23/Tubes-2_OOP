@@ -1,5 +1,6 @@
 package com.labpro.controller;
 
+import com.labpro.model.Akun;
 import com.labpro.model.Kurir;
 import com.labpro.model.Pengiriman;
 import com.labpro.model.Status;
@@ -13,12 +14,15 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
+
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.TextAlignment;
+
 
 import java.net.URL;
 import java.time.LocalDateTime;
@@ -27,6 +31,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.ResourceBundle;
 import java.util.stream.Collectors;
+
 
 public class KurirController implements Initializable {
 
@@ -41,8 +46,22 @@ public class KurirController implements Initializable {
     @FXML private Button btnLaporan;
     @FXML private Button prevButton;
     @FXML private Button nextButton;
+    @FXML private AnchorPane contentPane;
+    @FXML private Button userButton;
+
+    // Komponen digital clock untuk interface utama
+    @FXML private Label digitalClockLabel;
+    @FXML private Label digitalDateLabel;
+
+    // Komponen digital clock untuk dashboard
+    @FXML private Label dashboardClockLabel;
+    @FXML private Label dashboardDateLabel;
+
+    // Threading untuk digital clock
+    private Thread digitalClockThread;
 
     private Kurir currentCourier;
+    private Akun akunKurir;
     private PengirimanRepository pengirimanRepo;
 
     private ObservableList<Pengiriman> allShipments = FXCollections.observableArrayList();
