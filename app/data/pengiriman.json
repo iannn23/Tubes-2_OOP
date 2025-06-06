@@ -1,27 +1,57 @@
 [ {
   "id" : "PENG-2025-01",
-  "noResi" : "RESI-123456",
-  "tujuan" : "Bandung, Jawa Barat",
+  "noResi" : "RESI-001-04062025",
+  "tujuan" : "Zimbabwe",
   "tipe" : "Internasional",
   "customInfo" : {
-    "kodePajak" : "mama",
-    "pathDokumenPajak" : "meme"
+    "kodePajak" : "DJP-001",
+    "pathDokumenPajak" : "www.zimbabwe.com"
   },
-  "status" : "Menunggu",
-  "tanggalPembuatan" : "2025-06-02T21:41:36.972258",
-  "tanggalDiperbarui" : "2025-06-02T21:41:36.972278",
-  "namaPengirim" : "Agus Santoso",
-  "noTelpPengirim" : "081234567890",
-  "namaPenerima" : "Siti Aminah",
-  "noTelpPenerima" : "082987654321",
+  "logStatus" : [ {
+    "status" : "Diproses",
+    "timestamp" : "2025-06-04T17:23:10.096253715"
+  }, {
+    "status" : "Dikirim",
+    "timestamp" : "2025-06-06T00:26:17.23906275"
+  }, {
+    "status" : "Menunggu",
+    "timestamp" : "2025-06-04T17:09:10.631555422"
+  } ],
+  "kurir" : {
+    "id" : "K003",
+    "nama" : "Budi Santoso",
+    "jenisKelamin" : "Male",
+    "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
+    "tanggalLahir" : "1990-05-15",
+    "jenisKendaraan" : "Motor",
+    "umur" : 35
+  },
+  "status" : "Dikirim",
+  "tanggalPembuatan" : "2025-06-04T17:09:10.63151929",
+  "tanggalDiperbarui" : "2025-06-06T00:26:17.23902609",
+  "namaPengirim" : "Mahesa",
+  "noTelpPengirim" : "102930903993",
+  "namaPenerima" : "Fadhillah",
+  "noTelpPenerima" : "123093093939",
   "listParsel" : [ {
+    "id" : "P002",
+    "panjangCm" : 50,
+    "lebarCm" : 30,
+    "tinggiCm" : 20,
+    "beratGram" : 2500,
+    "jenisBarang" : "Pakaian",
+    "status" : "Registered",
+    "dimensiFormatted" : "50x30x20 cm",
+    "registered" : true
+  }, {
     "id" : "P001",
     "panjangCm" : 30,
     "lebarCm" : 20,
     "tinggiCm" : 10,
     "beratGram" : 1500,
     "jenisBarang" : "Elektronik",
-    "status" : "registered",
-    "dimensiFormatted" : "30x20x10 cm"
+    "status" : "Registered",
+    "dimensiFormatted" : "30x20x10 cm",
+    "registered" : true
   } ]
 } ]

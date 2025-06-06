@@ -24,9 +24,29 @@ public class Parsel {
         this.tinggiCm = tinggiCm;
         this.beratGram = beratGram;
         this.jenisBarang = jenisBarang;
-        this.status = "registered";
+        this.status = "Unregistered";
     }
     public Parsel() { }
+
+    public boolean isRegistered() {
+        return !status.equals("Unregistered");
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public int getPanjangCm() {
+        return panjangCm;
+    }
+
+    public int getLebarCm() {
+        return lebarCm;
+    }
+
+    public int getTinggiCm() {
+        return tinggiCm;
+    }
 
     public String getDimensiFormatted() {
         return String.format("%dx%dx%d cm", panjangCm, lebarCm, tinggiCm);

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--<Scene stylesheets="@form-style.css">-->
+
+<VBox alignment="TOP_LEFT" prefHeight="679.0" prefWidth="606.0" spacing="15.0" stylesheets="@../css/form-style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.labpro.controller.FormPengirimanController">
+    <padding>
+        <Insets bottom="30.0" left="60.0" right="60.0" top="40.0" />
+    </padding>
+    <children>
+
+        <!-- Tujuan -->
+        <VBox spacing="5">
+            <Label style="-fx-font-weight: bold;" text="Tujuan" />
+            <TextField fx:id="fieldTujuan" promptText="Contoh: Bandung, Jawa Barat" />
+        </VBox>
+      <HBox alignment="BASELINE_CENTER" prefHeight="64.0" prefWidth="290.0" spacing="40.0">
+         <children>
+      
+                 <!-- Tipe Pengiriman -->
+              <VBox prefHeight="64.0" prefWidth="135.0" spacing="5">
+                  <Label style="-fx-font-weight: bold;" text="Tipe Pengiriman" />
+                  <ComboBox fx:id="comboTipe" promptText="Pilih Tipe" />
+              </VBox>
+            <VBox spacing="5">
+               <children>
+                  <Label style="-fx-font-weight: bold;" text="Kurir yang ditugaskan" />
+                  <ComboBox fx:id="comboKurir" prefWidth="191.0" promptText="Kurir" />
+               </children>
+            </VBox>
+      
+              <!-- Status -->
+              <VBox prefHeight="54.0" prefWidth="139.0" spacing="5">
+                  <Label style="-fx-font-weight: bold;" text="Status Pengiriman" />
+                  <ComboBox fx:id="comboStatus" prefWidth="139.0" promptText="Pilih Status" />
+              </VBox>
+         </children>
+      </HBox>
+      <HBox prefHeight="64.0" prefWidth="290.0" spacing="20.0">
+         <children>
+              <VBox spacing="5">
+                  <Label style="-fx-font-weight: bold;" text="No. Telepon Pengirim" />
+                  <TextField fx:id="fieldNoTelpPengirim" prefWidth="204.0" promptText="08XXXXXXXXXX" />
+              </VBox>
+      
+              <!-- Nama & Telp Pengirim -->
+              <VBox spacing="5">
+                  <Label style="-fx-font-weight: bold;" text="Nama Pengirim" />
+                  <TextField fx:id="fieldNamaPengirim" prefWidth="263.0" promptText="Nama lengkap pengirim" />
+              </VBox>
+         </children>
+      </HBox>
+      <HBox prefHeight="65.0" prefWidth="290.0" spacing="20.0">
+         <children>
+              <VBox spacing="5">
+                  <Label style="-fx-font-weight: bold;" text="No. Telepon Penerima" />
+                  <TextField fx:id="fieldNoTelpPenerima" prefWidth="209.0" promptText="08XXXXXXXXXX" />
+              </VBox>
+      
+              <!-- Nama & Telp Penerima -->
+              <VBox spacing="5">
+                  <Label style="-fx-font-weight: bold;" text="Nama Penerima" />
+                  <TextField fx:id="fieldNamaPenerima" prefWidth="263.0" promptText="Nama lengkap penerima" />
+              </VBox>
+         </children>
+      </HBox>
+
+        <!-- Pajak -->
+        <VBox spacing="5">
+            <Label style="-fx-font-weight: bold;" text="Path Dokumen Pajak (Opsional)" />
+            <TextField fx:id="fieldPathDokumenPajak" promptText="Path dokumen pajak (jika ada)" />
+        </VBox>
+
+        <!-- List Parsel -->
+        <Label style="-fx-text-fill: #6b7280;" text="(Input daftar parsel akan dimasukkan terpisah)" />
+        <TableView fx:id="tableParcel" prefHeight="100.0" prefWidth="312.0">
+            <columns>
+                <TableColumn fx:id="colSelect" prefWidth="40" text="✔" />
+                <TableColumn fx:id="colNama" prefWidth="105.4000244140625" text="ID" />
+                <TableColumn fx:id="colBerat" prefWidth="197.00003051757812" text="Berat (kg)" />
+                <TableColumn fx:id="colJenis" prefWidth="146.199951171875" text="Jenis" />
+            </columns>
+        </TableView>
+
+        <!-- Tombol Aksi -->
+        <HBox alignment="CENTER_RIGHT" spacing="15">
+            <Button fx:id="btnSimpan" onAction="#onSimpanClicked" styleClass="button-navy" text="Simpan" />
+            <Button fx:id="btnBatal" onAction="#onBatalClicked" styleClass="button-navy" text="Batal" />
+        </HBox>
+
+
+    </children>
+
+   <opaqueInsets>
+      <Insets />
+   </opaqueInsets>
+</VBox>
