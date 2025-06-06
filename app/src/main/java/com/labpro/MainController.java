@@ -1,9 +1,8 @@
 package com.labpro;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.control.Button;
 import javafx.scene.layout.AnchorPane;
 
 public class MainController{
@@ -34,6 +33,20 @@ public class MainController{
         AnchorPane pane = FXMLLoader.load(getClass().getResource("/fxml/Kurir.fxml"));
         contentPane.getChildren().setAll(pane);
     }
+
+    @FXML
+    private void loadManajemenKurir() throws Exception {
+        AnchorPane pane = FXMLLoader.load(getClass().getResource("/fxml/ManajemenKurir.fxml"));
+        contentPane.getChildren().removeIf(node -> node != userButton);
+        AnchorPane.setTopAnchor(pane, 0.0);
+        AnchorPane.setBottomAnchor(pane, 0.0);
+        AnchorPane.setLeftAnchor(pane, 0.0);
+        AnchorPane.setRightAnchor(pane, 0.0);
+        contentPane.getChildren().add(pane);
+        userButton.toFront();
+    }
+
+
 
     @FXML
     private void loadLaporan() throws Exception {

@@ -122,6 +122,16 @@ public class Kurir {
         this.jenisKendaraan = jenisKendaraan;
     }
 
+    private boolean isDeleted = false;
+
+    public boolean isDeleted() {
+        return isDeleted;
+    }      
+
+    public void setDeleted(boolean deleted) {
+        this.isDeleted = deleted;
+    }
+
     /**
      * Hitung umur kurir berdasarkan tanggal lahir hingga hari ini (tahun penuh).
      */

@@ -8,11 +8,11 @@
     "pathDokumenPajak" : "www.zimbabwe.com"
   },
   "logStatus" : [ {
-    "status" : "Diproses",
-    "timestamp" : "2025-06-04T17:23:10.096253715"
-  }, {
     "status" : "Menunggu",
     "timestamp" : "2025-06-04T17:09:10.631555422"
+  }, {
+    "status" : "Diproses",
+    "timestamp" : "2025-06-04T17:23:10.096253715"
   } ],
   "kurir" : {
     "id" : "K004",
@@ -21,6 +21,7 @@
     "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
     "tanggalLahir" : "1995-12-01",
     "jenisKendaraan" : "Sepeda",
+    "deleted" : false,
     "umur" : 29
   },
   "status" : "Diproses",
@@ -49,6 +50,44 @@
     "jenisBarang" : "Elektronik",
     "status" : "Registered",
     "dimensiFormatted" : "30x20x10 cm",
+    "registered" : true
+  } ]
+}, {
+  "id" : "PENG-2025-02",
+  "noResi" : "RESI-002-06062025",
+  "tujuan" : "jatinangor",
+  "tipe" : "Domestik",
+  "customInfo" : null,
+  "logStatus" : [ {
+    "status" : "Menunggu",
+    "timestamp" : "2025-06-06T19:05:24.861520057"
+  } ],
+  "kurir" : {
+    "id" : "K004",
+    "nama" : "Dewi Lestari",
+    "jenisKelamin" : "Female",
+    "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
+    "tanggalLahir" : "1995-12-01",
+    "jenisKendaraan" : "Sepeda",
+    "deleted" : false,
+    "umur" : 29
+  },
+  "status" : "Menunggu",
+  "tanggalPembuatan" : "2025-06-06T19:05:24.861435252",
+  "tanggalDiperbarui" : "2025-06-06T19:05:24.861494806",
+  "namaPengirim" : "Yanto",
+  "noTelpPengirim" : "085755377318",
+  "namaPenerima" : "Kentot",
+  "noTelpPenerima" : "082134928883",
+  "listParsel" : [ {
+    "id" : "P003",
+    "panjangCm" : 40,
+    "lebarCm" : 25,
+    "tinggiCm" : 15,
+    "beratGram" : 2000,
+    "jenisBarang" : "Buku",
+    "status" : "Registered",
+    "dimensiFormatted" : "40x25x15 cm",
     "registered" : true
   } ]
 } ]

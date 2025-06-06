@@ -90,4 +90,13 @@ public abstract class GenericRepository<T> implements Repository<T> {
     }
 
     protected abstract String getId(T entity);
+
+    public void saveAll(List<T> entities) {
+    assert entities != null : "List entities tidak boleh null";
+    try {
+        adapter.write(entities, filePath);
+    } catch (IOException e) {
+        throw new RuntimeException(e);
+    }
+}
 }

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="TOP_LEFT" prefHeight="520.0" prefWidth="550.0" spacing="15.0" stylesheets="@../css/form-style.css"
+      xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.labpro.controller.CreateKurirController">
+
+    <padding>
+        <Insets top="40.0" bottom="30.0" left="60.0" right="60.0"/>
+    </padding>
+
+    <children>
+
+        <!-- Nama Kurir -->
+        <VBox spacing="5">
+            <Label style="-fx-font-weight: bold;" text="Nama Kurir"/>
+            <TextField fx:id="inputNama" promptText="Contoh: Agus Salim"/>
+        </VBox>
+
+        <!-- Jenis Kelamin -->
+        <VBox spacing="5">
+            <Label style="-fx-font-weight: bold;" text="Jenis Kelamin"/>
+            <ComboBox fx:id="inputGender" promptText="Pilih jenis kelamin"/>
+        </VBox>
+
+        <!-- Tanggal Lahir -->
+        <VBox spacing="5">
+            <Label style="-fx-font-weight: bold;" text="Tanggal Lahir"/>
+            <DatePicker fx:id="inputTanggalLahir"/>
+        </VBox>
+
+        <!-- Kendaraan -->
+        <VBox spacing="5">
+            <Label style="-fx-font-weight: bold;" text="Jenis Kendaraan"/>
+            <TextField fx:id="inputKendaraan" promptText="Contoh: Motor, Mobil"/>
+        </VBox>
+
+        <!-- Path Foto (Opsional) -->
+        <VBox spacing="5">
+            <Label style="-fx-font-weight: bold;" text="Path Foto Profil (opsional)"/>
+            <TextField fx:id="inputFotoPath" promptText="Path file gambar (opsional)"/>
+        </VBox>
+
+        <!-- Tombol Aksi -->
+        <HBox alignment="CENTER_RIGHT" spacing="15">
+            <Button fx:id="btnSimpan" onAction="#onSimpanClicked" styleClass="button-navy" text="Simpan"/>
+            <Button fx:id="btnBatal" onAction="#onBatalClicked" text="Batal"/>
+        </HBox>
+
+    </children>
+
+</VBox>
