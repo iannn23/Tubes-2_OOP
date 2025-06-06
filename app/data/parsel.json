@@ -6,8 +6,8 @@
   "beratGram" : 1500,
   "jenisBarang" : "Elektronik",
   "status" : "Registered",
-  "dimensiFormatted" : "30x20x10 cm",
-  "registered" : true
+  "registered" : true,
+  "dimensiFormatted" : "30x20x10 cm"
 }, {
   "id" : "P002",
   "panjangCm" : 50,
@@ -16,18 +16,8 @@
   "beratGram" : 2500,
   "jenisBarang" : "Pakaian",
   "status" : "Registered",
-  "dimensiFormatted" : "50x30x20 cm",
-  "registered" : true
-}, {
-  "id" : "P003",
-  "panjangCm" : 40,
-  "lebarCm" : 25,
-  "tinggiCm" : 15,
-  "beratGram" : 2000,
-  "jenisBarang" : "Buku",
-  "status" : "Unregistered",
-  "dimensiFormatted" : "40x25x15 cm",
-  "registered" : false
+  "registered" : true,
+  "dimensiFormatted" : "50x30x20 cm"
 }, {
   "id" : "P004",
   "panjangCm" : 60,
@@ -35,9 +25,9 @@
   "tinggiCm" : 30,
   "beratGram" : 5000,
   "jenisBarang" : "Furniture",
-  "status" : "Unregistered",
-  "dimensiFormatted" : "60x40x30 cm",
-  "registered" : false
+  "status" : "Registered",
+  "registered" : true,
+  "dimensiFormatted" : "60x40x30 cm"
 }, {
   "id" : "P005",
   "panjangCm" : 20,
@@ -46,6 +36,26 @@
   "beratGram" : 800,
   "jenisBarang" : "Mainan",
   "status" : "Unregistered",
-  "dimensiFormatted" : "20x15x10 cm",
-  "registered" : false
+  "registered" : false,
+  "dimensiFormatted" : "20x15x10 cm"
+}, {
+  "id" : "2",
+  "panjangCm" : 22,
+  "lebarCm" : 22,
+  "tinggiCm" : 22,
+  "beratGram" : 2,
+  "jenisBarang" : "2",
+  "status" : "not_registered",
+  "registered" : true,
+  "dimensiFormatted" : "22x22x22 cm"
+}, {
+  "id" : "22",
+  "panjangCm" : 22,
+  "lebarCm" : 22,
+  "tinggiCm" : 22,
+  "beratGram" : 22,
+  "jenisBarang" : "22",
+  "status" : "not_registered",
+  "registered" : true,
+  "dimensiFormatted" : "22x22x22 cm"
 } ]
