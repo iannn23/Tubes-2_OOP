@@ -14,12 +14,18 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import com.labpro.model.Akun;
 import com.labpro.exception.LoginException;
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
 
 public class LoginController {
 
     @FXML private TextField usernameField;
     @FXML private PasswordField passwordField;
     @FXML private Button btnLogin;
+    private String currentAccountID;
 
     private Stage primaryStage; // simpan stage untuk diganti
 
@@ -53,16 +59,19 @@ public class LoginController {
         System.out.println("Attempting login...");
         String username = usernameField.getText().trim();
         String password = passwordField.getText().trim();
+        String id;
         if (username.isEmpty()) {
             new Alert(AlertType.WARNING, "Username tidak boleh kosong!").showAndWait();
             return;
         }
 
         try {
-            Akun akunValidator = new Akun(); // construct akun untuk memanggil metode
-            akunValidator.validateLogin(username, password);
+            Akun target = new Akun(); // construct akun untuk menyimpan info akun apabila ditemukan
+            target = target.validateLogin(username, password);
             System.out.println("Login Berhasil!");
-            if (username.equals("admin")) {
+            this.currentAccountID = target.getId();
+            System.out.println(this.currentAccountID);
+            if (username == "admin") {
                 // direct to manager dashboard
                 changeScene("/fxml/main.fxml", "Dashboard Admin");
             }

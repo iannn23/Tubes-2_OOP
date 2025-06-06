@@ -49,18 +49,19 @@ public class Akun {
                 '}';
     }
 
-    public void validateLogin(String username, String password) throws LoginException {
+    public Akun validateLogin(String username, String password) throws LoginException {
         DataAdapter<List<Akun>> AkunAdapter =
             new JSONAdapter<>(new TypeReference<List<Akun>>() {});
         AkunRepository AkunRepo = new AkunRepository(AkunAdapter);
         boolean usernameFound = false;
         boolean passwordFound = false;
+        Akun target = null;
         for (Akun akun : AkunRepo.findAll()) {
-            System.out.println(akun);
             if (akun.getUsername().equals(username)) {
                 usernameFound = true;
                 if (akun.getPassword().equals(password)) {
                     passwordFound = true;
+                    target = akun;
                     break;
                 }
             }
@@ -70,8 +71,10 @@ public class Akun {
             throw new LoginException("Username atau password tidak valid.");
         }
 
-        else if (!usernameFound && !passwordFound){
+        else if (!usernameFound && !passwordFound || target == null){
             throw new LoginException("username tidak ditemukan.");
         }
+
+        return target;
     }
 }
