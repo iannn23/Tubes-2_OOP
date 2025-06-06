@@ -128,3 +128,29 @@ body {
     -fx-background-radius: 20px;
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.12), 16.1, 0, 7, 7);
 }
+
+/*.logo-box:hover{*/
+/*    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.4), 10, 0.5, 0, 6);*/
+/*}*/
+
+.label {
+    -fx-font-size: 16px;
+    -fx-text-fill: #333;
+}
+
+.rounded-pane {
+    /* background fill (optional) */
+    -fx-background-color: white;
+    /* radius for both the border and background,
+       e.g. 10px rounded corners */
+    -fx-background-radius: 10
+    ;
+}
+
+.login-button {
+    -fx-background-color: #1c2739;  /* contoh biru tua */
+    -fx-text-fill: white;           /* teks putih supaya kontras */
+    -fx-font-size: 14px;            /* sesuaikan ukuran font */
+    -fx-background-radius: 5px;     /* sudut membulat opsional */
+}
+
