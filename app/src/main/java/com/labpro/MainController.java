@@ -1,14 +1,20 @@
 package com.labpro;
-
+import java.io.IOException;
+import java.util.List;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.labpro.controller.KurirController;
+import com.labpro.datastore.DataAdapter;
+import com.labpro.datastore.JSONAdapter;
+import com.labpro.datastore.KurirRepository;
+import com.labpro.model.Kurir;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.layout.AnchorPane;
-
 import java.net.URL;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -108,8 +114,26 @@ public class MainController implements Initializable {
     }
 
     @FXML
-    private void loadKurir() throws Exception {
-        AnchorPane pane = FXMLLoader.load(getClass().getResource("/fxml/Kurir.fxml"));
+
+    private void loadKurir() throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/HalamanKurir.fxml"));
+        Parent pane = loader.load();
+        KurirController kurirCtrl = loader.getController();
+
+        DataAdapter<List<Kurir>> adapter =new JSONAdapter<>(new TypeReference<List<Kurir>>() {});
+        KurirRepository kurirRepo = new KurirRepository(adapter);
+        List<Kurir> kurirs = kurirRepo.findAll();
+        Kurir loggedKurir = null;
+        for (Kurir k : kurirs) {
+            if (k.getId().equals("K004")) {
+
+                loggedKurir = k;
+                break;
+            }
+        }
+        kurirCtrl.setCurrentCourier(loggedKurir); 
+
+
         contentPane.getChildren().removeIf(node -> node != userButton);
         AnchorPane.setTopAnchor(pane, 0.0);
         AnchorPane.setBottomAnchor(pane, 0.0);
@@ -117,7 +141,6 @@ public class MainController implements Initializable {
         AnchorPane.setRightAnchor(pane, 0.0);
         contentPane.getChildren().add(pane);
         userButton.toFront();
-
         dashboardClockLabel = null;
         dashboardDateLabel = null;
         settingsController = null;
