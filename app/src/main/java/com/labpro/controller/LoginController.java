@@ -14,6 +14,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import com.labpro.model.Akun;
 import com.labpro.exception.LoginException;
+import com.labpro.MainController;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -71,7 +72,7 @@ public class LoginController {
             System.out.println("Login Berhasil!");
             this.currentAccountID = target.getId();
             System.out.println(this.currentAccountID);
-            if (username == "admin") {
+            if (username.equals("admin")) {
                 // direct to manager dashboard
                 changeScene("/fxml/main.fxml", "Dashboard Admin");
             }
@@ -85,5 +86,56 @@ public class LoginController {
             new Alert(AlertType.ERROR, e.getMessage()).showAndWait();
         }
         return;
+    }
+
+    public void navigateToDashboard(Akun user) {
+        if (user.isAdmin()) {
+            loadAdminDashboard();
+        }
+        else {
+            loadCourierDashboard();
+        }
+    }
+
+    private void loadAdminDashboard() {
+        try {
+            // membuat loader
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/main.fxml"));
+            Parent root = loader.load();
+
+            // Logika pembuatan mainController
+            MainController mainController = loader.getController();
+            mainController.loadDashboard();
+            primaryStage.setOnCloseRequest(event -> {
+                System.out.println("Application closing - Cleaning up threads...");
+                mainController.stopDigitalClock();
+            });
+
+            // membuat scene baru
+            Scene newScene = new Scene(root);
+            primaryStage.setTitle("Admin Dashboard - O.W.C.A");
+            primaryStage.setScene(newScene);
+            primaryStage.centerOnScreen();
+        } catch (Exception e) {
+            e.printStackTrace();
+            new Alert(AlertType.ERROR, "Gagal memuat halaman Admin.").showAndWait();
+        }
+    }
+
+    private void loadCourierDashboard() {
+        // Untuk sementara, kita arahkan ke main.fxml juga tapi dengan judul berbeda.
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/main.fxml"));
+            Parent root = loader.load();
+
+            Scene newScene = new Scene(root);
+            primaryStage.setTitle("Halaman Kurir - O.W.C.A");
+            primaryStage.setScene(newScene);
+            primaryStage.centerOnScreen();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            new Alert(AlertType.ERROR, "Gagal memuat halaman Kurir.").showAndWait();
+        }
     }
 }
