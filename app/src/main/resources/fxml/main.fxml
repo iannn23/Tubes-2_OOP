@@ -21,7 +21,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Button fx:id="btnKurir" onAction="#loadKurirDashboard" prefHeight="68.0" prefWidth="253.0" styleClass="button-navbar" text="Manajemen&#10;Kurir">
+            <Button prefHeight="68.0" prefWidth="253.0" styleClass="button-navbar" text="Manajemen&#10;Kurir">
                <graphic>
                   <ImageView fitHeight="40.0" fitWidth="52.0" pickOnBounds="true" preserveRatio="true">
                      <image>
