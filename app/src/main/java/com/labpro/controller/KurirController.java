@@ -49,7 +49,6 @@ public class KurirController implements Initializable {
     private static final int PAGE_SIZE = 5;
     private int currentPage = 0;
 
-    // Define the 4 supported statuses
     private static final List<Status> SUPPORTED_STATUSES = Arrays.asList(
         Status.Menunggu_Kurir,
         Status.Dikirim,
@@ -132,7 +131,6 @@ public class KurirController implements Initializable {
             report.append("Nama Kurir: ").append(currentCourier.getNama()).append("\n");
             report.append("Total Pengiriman: ").append(getFilteredShipments().size()).append("\n\n");
             
-            // Only count the 4 supported statuses
             long menunggu = getFilteredShipments().stream().filter(p -> p.getStatus() == Status.Menunggu_Kurir).count();
             long dikirim = getFilteredShipments().stream().filter(p -> p.getStatus() == Status.Dikirim).count();
             long selesai = getFilteredShipments().stream().filter(p -> p.getStatus() == Status.Tiba_Di_Tujuan).count();
@@ -179,7 +177,6 @@ public class KurirController implements Initializable {
             lblTotalPengiriman.setText(String.valueOf(filteredShipments.size()));
         }
         
-        // Only count the 4 supported statuses
         long menunggu = filteredShipments.stream().filter(p -> p.getStatus() == Status.Menunggu_Kurir).count();
         long dikirim = filteredShipments.stream().filter(p -> p.getStatus() == Status.Dikirim).count();
         long selesai = filteredShipments.stream().filter(p -> p.getStatus() == Status.Tiba_Di_Tujuan).count();
@@ -195,7 +192,6 @@ public class KurirController implements Initializable {
         }
     }
 
-    // Helper method to get shipments with only supported statuses
     private List<Pengiriman> getFilteredShipments() {
         return pengirimanRepo.findAll().stream()
             .filter(p -> p.getKurir() != null 
@@ -211,7 +207,6 @@ public class KurirController implements Initializable {
             pengirimanContainer.getChildren().clear();
         }
 
-        // Use filtered shipments (only 4 supported statuses)
         List<Pengiriman> filteredShipments = getFilteredShipments();
         allShipments.setAll(filteredShipments);
 
@@ -244,7 +239,6 @@ public class KurirController implements Initializable {
         }
     }
 
-    // Method untuk mengkonversi status ke display text (hanya 4 status)
     private String getStatusDisplayText(Status status) {
         if (status == null || !SUPPORTED_STATUSES.contains(status)) {
             return "Status Tidak Valid";
@@ -264,7 +258,6 @@ public class KurirController implements Initializable {
         }
     }
 
-    // Method untuk mengkonversi display text kembali ke Status (hanya 4 status)
     private Status getStatusFromDisplayText(String displayText) {
         if (displayText == null) return null;
         
@@ -292,7 +285,7 @@ public class KurirController implements Initializable {
             case "selesai":
                 return "#4CAF50"; 
             case "gagal":
-                return "#F44336"; // Red color for failed status
+                return "#F44336"; 
             default:
                 return "#666666"; 
         }
@@ -327,7 +320,6 @@ public class KurirController implements Initializable {
         alamat.setStyle("-fx-font-size: 12px; -fx-alignment: center;");
         alamat.setWrapText(true);
 
-        // Display user-friendly status text (only for supported statuses)
         String statusText = getStatusDisplayText(p.getStatus());
         Label status = createStatusLabel(statusText);
         status.setWrapText(true);
@@ -348,7 +340,6 @@ public class KurirController implements Initializable {
         
         Status currentStatus = p.getStatus();
         
-        // Only proceed if current status is supported
         if (!SUPPORTED_STATUSES.contains(currentStatus)) {
             Label invalidLabel = new Label("Status Tidak Valid");
             invalidLabel.setStyle("-fx-text-fill: red;");
@@ -359,15 +350,15 @@ public class KurirController implements Initializable {
         List<Status> validNext = getValidNextStatuses(currentStatus);
         
         cmbStatus.getItems().clear();
-        // Add current status with user-friendly display text
+
         cmbStatus.getItems().add(getStatusDisplayText(currentStatus));
-        // Add valid next statuses with user-friendly display text
+
         for (Status status : validNext) {
             cmbStatus.getItems().add(getStatusDisplayText(status));
         }
         cmbStatus.setValue(getStatusDisplayText(currentStatus));
     
-        // Create button sama seperti di PengirimanController
+
         ImageView iconEdit = new ImageView(new Image(getClass().getResource("/image/Edit.png").toExternalForm()));
         iconEdit.setFitHeight(20);
         iconEdit.setFitWidth(20);
@@ -378,23 +369,19 @@ public class KurirController implements Initializable {
                 Status newStatus = getStatusFromDisplayText(selectedDisplayText);
                 
                 if (newStatus != null && !newStatus.equals(currentStatus)) {
-                    // Update the pengiriman object
                     p.setStatus(newStatus);
                     p.setTanggalDiperbarui(LocalDateTime.now());
                     
-                    // Save to repository using the correct method
-                    pengirimanRepo.update(p);  // or pengirimanRepo.update(p); depending on your repository
+                    pengirimanRepo.update(p);  
                     
-                    // Show success message
                     Alert alert = new Alert(Alert.AlertType.INFORMATION);
                     alert.setTitle("Berhasil");
                     alert.setHeaderText("Status Berhasil Diperbarui");
                     alert.setContentText("Status pengiriman berhasil diubah menjadi: " + selectedDisplayText);
                     alert.showAndWait();
                     
-                    // Refresh the page to show updated data
                     loadShipments(currentPage);
-                    updateStatistics(); // Changed from updateStatusCounts() to updateStatistics()
+                    updateStatistics();
                     
                 }
             } catch (Exception e) {
@@ -407,14 +394,12 @@ public class KurirController implements Initializable {
             }
         });
         
-        // Gunakan styleClass yang sama seperti di PengirimanController
         btnEdit.getStyleClass().add("icon-button");
         
         container.getChildren().addAll(cmbStatus, btnEdit);
         return container;
     }
 
-    // Method untuk mendapatkan status selanjutnya yang valid (hanya 4 status)
     private List<Status> getValidNextStatuses(Status currentStatus) {
         if (!SUPPORTED_STATUSES.contains(currentStatus)) {
             return Collections.emptyList();
@@ -427,7 +412,7 @@ public class KurirController implements Initializable {
                 return Arrays.asList(Status.Tiba_Di_Tujuan, Status.Gagal);
             case Tiba_Di_Tujuan:
             case Gagal:
-                return Collections.emptyList(); // Final states
+                return Collections.emptyList(); 
             default:
                 return Collections.emptyList();
         }

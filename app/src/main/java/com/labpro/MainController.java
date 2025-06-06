@@ -66,7 +66,6 @@ public class MainController{
         contentPane.getChildren().add(pane);
         userButton.toFront();
     }
-    
 
     @FXML
     private void loadLaporan() throws Exception {

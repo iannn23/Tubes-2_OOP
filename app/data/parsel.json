@@ -15,9 +15,9 @@
   "tinggiCm" : 20,
   "beratGram" : 2500,
   "jenisBarang" : "Pakaian",
-  "status" : "Registered",
+  "status" : "Unregistered",
   "dimensiFormatted" : "50x30x20 cm",
-  "registered" : true
+  "registered" : false
 }, {
   "id" : "P003",
   "panjangCm" : 40,
