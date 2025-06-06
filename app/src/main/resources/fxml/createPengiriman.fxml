@@ -88,7 +88,7 @@
         <!-- Tombol Aksi -->
         <HBox alignment="CENTER_RIGHT" spacing="15">
             <Button fx:id="btnSimpan" onAction="#onSimpanClicked" styleClass="button-navy" text="Simpan" />
-            <Button fx:id="btnBatal" onAction="#onBatalClicked" text="Batal" />
+            <Button fx:id="btnBatal" onAction="#onBatalClicked" styleClass="button-navy" text="Batal" />
         </HBox>
 
 

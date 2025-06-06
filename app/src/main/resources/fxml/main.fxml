@@ -76,9 +76,9 @@
             <Label prefHeight="30.0" prefWidth="122.0" style="-fx-font-size: 25px; -fx-letter-spacing: 50px ; -fx-text-fill: #072138; -fx-font-weight: bold;" text="O.W.C.A" />
          </HBox>
       </StackPane>
-      <Button fx:id="userButton" alignment="CENTER" contentDisplay="TOP" layoutX="1236.0" layoutY="20.0" mnemonicParsing="false" prefHeight="36.0" prefWidth="95.0" styleClass="user-button" text="User">
+      <Button fx:id="userButton" layoutX="1209.0" layoutY="20.0" mnemonicParsing="false" prefHeight="46.0" prefWidth="122.0" styleClass="user-button" text="User">
          <graphic>
-            <ImageView fitHeight="42.0" fitWidth="53.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="22.0" fitWidth="37.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../image/user.png" />
                </image></ImageView>

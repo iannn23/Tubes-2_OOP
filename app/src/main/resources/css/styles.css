@@ -1,4 +1,5 @@
 body {
+    background-color: #f0f0f0;
     -fx-background-color: #f0f0f0;
 }
 
@@ -68,32 +69,43 @@ body {
 
 .user-button{
     -fx-background-color: #ffffff;
+    color: #4C4C4C;
     -fx-text-fill: #4C4C4C;
+    font-size: 14px;
     -fx-font-size: 14px;
+    border-radius: 5px;
     -fx-border-radius: 5px;
-    -fx-background-radius: 30 0 0 30;
+    -fx-background-radius: 30px 0 0 30px;
+    cursor: pointer;
     -fx-cursor: hand;
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.12), 16.1, 0, 7, 7);
 }
 
 .user-button:hover {
+    background-color: #d9dce4;
     -fx-background-color: #d9dce4;
     -fx-scale-x: 1.05;
     -fx-scale-y: 1.05;
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 5, 0.5, 0, 2);
 }
 
-
 .button-navbar {
+    background-color: white;
     -fx-background-color: white;
+    color: #4C4C4C;
     -fx-text-fill: #4C4C4C;
+    font-size: 14px;
     -fx-font-size: 14px;
+    font-weight: bold;
     -fx-font-weight: bold;
+    cursor: pointer;
     -fx-cursor: hand;
-    -fx-background-radius: 30;
+    border-radius: 30px;
+    -fx-background-radius: 30px;
 }
 
 .button-navbar:hover {
+    background-color: #d9dce4;
     -fx-background-color: #d9dce4;
     -fx-scale-x: 1.05;
     -fx-scale-y: 1.05;
@@ -102,6 +114,33 @@ body {
 
 .logo-box{
     -fx-background-color: white;
-    -fx-background-radius: 20;
+    border-radius: 20px;
+    -fx-background-radius: 20px;
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.12), 16.1, 0, 7, 7);
+
+}
+
+/*.logo-box:hover{*/
+/*    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.4), 10, 0.5, 0, 6);*/
+/*}*/
+
+.label {
+    -fx-font-size: 16px;
+    -fx-text-fill: #333;
+}
+
+.rounded-pane {
+    /* background fill (optional) */
+    -fx-background-color: white;
+    /* radius for both the border and background,
+       e.g. 10px rounded corners */
+    -fx-background-radius: 10
+    ;
+}
+
+.login-button {
+    -fx-background-color: #1c2739;  /* contoh biru tua */
+    -fx-text-fill: white;           /* teks putih supaya kontras */
+    -fx-font-size: 14px;            /* sesuaikan ukuran font */
+    -fx-background-radius: 5px;     /* sudut membulat opsional */
 }

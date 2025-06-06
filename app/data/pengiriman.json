@@ -11,24 +11,26 @@
     "status" : "Diproses",
     "timestamp" : "2025-06-04T17:23:10.096253715"
   }, {
-    "status" : "Menunggu_Kurir",
-    "timestamp" : "2025-06-06T15:26:03.916037"
+
+    "status" : "Dikirim",
+    "timestamp" : "2025-06-06T00:26:17.23906275"
   }, {
     "status" : "Menunggu",
     "timestamp" : "2025-06-04T17:09:10.631555422"
   } ],
   "kurir" : {
-    "id" : "K004",
-    "nama" : "Dewi Lestari",
-    "jenisKelamin" : "Female",
+    "id" : "K003",
+    "nama" : "Budi Santoso",
+    "jenisKelamin" : "Male",
     "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
-    "tanggalLahir" : "1995-12-01",
-    "jenisKendaraan" : "Sepeda",
-    "umur" : 29
+    "tanggalLahir" : "1990-05-15",
+    "jenisKendaraan" : "Motor",
+    "umur" : 35
   },
-  "status" : "Menunggu",
+
+  "status" : "Dikirim",
   "tanggalPembuatan" : "2025-06-04T17:09:10.63151929",
-  "tanggalDiperbarui" : "2025-06-06T15:43:08.970999",
+  "tanggalDiperbarui" : "2025-06-06T00:26:17.23902609",
   "namaPengirim" : "Mahesa",
   "noTelpPengirim" : "102930903993",
   "namaPenerima" : "Fadhillah",

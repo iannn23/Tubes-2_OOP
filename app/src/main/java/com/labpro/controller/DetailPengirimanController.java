@@ -2,7 +2,6 @@ package com.labpro.controller;
 
 import com.labpro.model.Pengiriman;
 import com.labpro.model.Pengiriman.LogEntry;
-import com.labpro.model.CustomInformation;
 import com.labpro.model.Parsel;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
@@ -102,7 +101,9 @@ public class DetailPengirimanController {
             return new javafx.beans.property.SimpleStringProperty(entry.getStatus().toString());
         });
 
-        tableLogStatus.getItems().setAll(pengiriman.getLogStatus());
+        tableLogStatus.getItems().setAll(pengiriman.getLogStatus().stream()
+            .sorted((a, b) -> b.getTimestamp().compareTo(a.getTimestamp()))
+            .collect(java.util.stream.Collectors.toList()));
     }
 
     public void setParentController(PengirimanController controller) {
