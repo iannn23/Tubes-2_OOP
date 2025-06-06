@@ -15,6 +15,11 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.Parent;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.ButtonType;
+import javafx.stage.Stage;
+import javafx.scene.control.MenuButton;
 import java.net.URL;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -22,10 +27,11 @@ import java.util.Locale;
 import java.util.ResourceBundle;
 import com.labpro.model.Akun;
 
+
 public class MainController implements Initializable {
 
     @FXML private AnchorPane contentPane;
-    @FXML private Button userButton;
+    @FXML private MenuButton userDropDown;
 
     // Komponen digital clock untuk interface utama
     @FXML private Label digitalClockLabel;
@@ -76,13 +82,13 @@ public class MainController implements Initializable {
     public void loadDashboard() throws Exception {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/Dashboard.fxml"));
         AnchorPane pane = loader.load();
-        contentPane.getChildren().removeIf(node -> node != userButton);
+        contentPane.getChildren().removeIf(node -> node != userDropDown);
         AnchorPane.setTopAnchor(pane, 0.0);
         AnchorPane.setBottomAnchor(pane, 0.0);
         AnchorPane.setLeftAnchor(pane, 0.0);
         AnchorPane.setRightAnchor(pane, 0.0);
         contentPane.getChildren().add(pane);
-        userButton.toFront();
+        userDropDown.toFront();
 
         dashboardController = loader.getController();
 
@@ -102,13 +108,13 @@ public class MainController implements Initializable {
     @FXML
     private void loadTransaksi() throws Exception {
         AnchorPane pane = FXMLLoader.load(getClass().getResource("/fxml/Transaksi.fxml"));
-        contentPane.getChildren().removeIf(node -> node != userButton);
+        contentPane.getChildren().removeIf(node -> node != userDropDown);
         AnchorPane.setTopAnchor(pane, 0.0);
         AnchorPane.setBottomAnchor(pane, 0.0);
         AnchorPane.setLeftAnchor(pane, 0.0);
         AnchorPane.setRightAnchor(pane, 0.0);
         contentPane.getChildren().add(pane);
-        userButton.toFront();
+        userDropDown.toFront();
 
         dashboardClockLabel = null;
         dashboardDateLabel = null;
@@ -138,13 +144,13 @@ public class MainController implements Initializable {
         kurirCtrl.setCurrentCourier(loggedKurir); 
 
 
-        contentPane.getChildren().removeIf(node -> node != userButton);
+        contentPane.getChildren().removeIf(node -> node != userDropDown);
         AnchorPane.setTopAnchor(pane, 0.0);
         AnchorPane.setBottomAnchor(pane, 0.0);
         AnchorPane.setLeftAnchor(pane, 0.0);
         AnchorPane.setRightAnchor(pane, 0.0);
         contentPane.getChildren().add(pane);
-        userButton.toFront();
+        userDropDown.toFront();
         dashboardClockLabel = null;
         dashboardDateLabel = null;
         settingsController = null;
@@ -157,13 +163,13 @@ public class MainController implements Initializable {
         // Load halaman Manajemen Parsel yang sudah dibuat
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/ManajemenParsel.fxml"));
         AnchorPane pane = loader.load();
-        contentPane.getChildren().removeIf(node -> node != userButton);
+        contentPane.getChildren().removeIf(node -> node != userDropDown);
         AnchorPane.setTopAnchor(pane, 0.0);
         AnchorPane.setBottomAnchor(pane, 0.0);
         AnchorPane.setLeftAnchor(pane, 0.0);
         AnchorPane.setRightAnchor(pane, 0.0);
         contentPane.getChildren().add(pane);
-        userButton.toFront();
+        userDropDown.toFront();
 
         // Simpan reference ke controller untuk keperluan refresh data
         manajemenParselController = loader.getController();
@@ -179,13 +185,13 @@ public class MainController implements Initializable {
     @FXML
     private void loadManajemenPengiriman() throws Exception {
         AnchorPane pane = FXMLLoader.load(getClass().getResource("/fxml/ManajemenPengiriman.fxml"));
-        contentPane.getChildren().removeIf(node -> node != userButton); // hapus semua kecuali userButton
+        contentPane.getChildren().removeIf(node -> node != userDropDown); // hapus semua kecuali userDropDown
         AnchorPane.setTopAnchor(pane, 0.0);
         AnchorPane.setBottomAnchor(pane, 0.0);
         AnchorPane.setLeftAnchor(pane, 0.0);
         AnchorPane.setRightAnchor(pane, 0.0);
         contentPane.getChildren().add(pane);
-        userButton.toFront(); // pastikan tombol tetap di atas
+        userDropDown.toFront(); // pastikan tombol tetap di atas
     }
 
     @FXML
@@ -193,13 +199,13 @@ public class MainController implements Initializable {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/Settings.fxml"));
             AnchorPane pane = loader.load();
-            contentPane.getChildren().removeIf(node -> node != userButton);
+            contentPane.getChildren().removeIf(node -> node != userDropDown);
             AnchorPane.setTopAnchor(pane, 0.0);
             AnchorPane.setBottomAnchor(pane, 0.0);
             AnchorPane.setLeftAnchor(pane, 0.0);
             AnchorPane.setRightAnchor(pane, 0.0);
             contentPane.getChildren().add(pane);
-            userButton.toFront();
+            userDropDown.toFront();
 
             // Simpan reference ke settings controller
             settingsController = loader.getController();
@@ -382,4 +388,17 @@ public class MainController implements Initializable {
     public void setCurrentUser(Akun pengguna) {
         akunPengguna = pengguna;
     }
+
+    @FXML
+    public void logoutHandler() {
+        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
+        confirm.setTitle("Konfirmasi Keluar dari Akun");
+        confirm.setHeaderText("Apakah Anda yakin ingin keluar dari akun anda?");
+        if (confirm.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
+            Stage stage = (Stage) dashboardClockLabel.getScene().getWindow();
+            com.labpro.utils.SceneManager sceneManager = new com.labpro.utils.SceneManager(stage);
+            sceneManager.showLoginPage();
+        }
+    }
 }
+
