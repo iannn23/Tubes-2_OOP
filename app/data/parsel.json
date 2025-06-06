@@ -25,9 +25,9 @@
   "tinggiCm" : 15,
   "beratGram" : 2000,
   "jenisBarang" : "Buku",
-  "status" : "Unregistered",
+  "status" : "Registered",
   "dimensiFormatted" : "40x25x15 cm",
-  "registered" : false
+  "registered" : true
 }, {
   "id" : "P004",
   "panjangCm" : 60,
@@ -35,9 +35,9 @@
   "tinggiCm" : 30,
   "beratGram" : 5000,
   "jenisBarang" : "Furniture",
-  "status" : "Unregistered",
+  "status" : "Registered",
   "dimensiFormatted" : "60x40x30 cm",
-  "registered" : false
+  "registered" : true
 }, {
   "id" : "P005",
   "panjangCm" : 20,
@@ -45,7 +45,7 @@
   "tinggiCm" : 10,
   "beratGram" : 800,
   "jenisBarang" : "Mainan",
-  "status" : "Unregistered",
+  "status" : "Registered",
   "dimensiFormatted" : "20x15x10 cm",
-  "registered" : false
+  "registered" : true
 } ]

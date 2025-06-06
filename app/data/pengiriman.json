@@ -8,11 +8,14 @@
     "pathDokumenPajak" : "www.zimbabwe.com"
   },
   "logStatus" : [ {
+    "status" : "Menunggu",
+    "timestamp" : "2025-06-04T17:09:10.631555422"
+  }, {
     "status" : "Diproses",
     "timestamp" : "2025-06-04T17:23:10.096253715"
   }, {
-    "status" : "Menunggu",
-    "timestamp" : "2025-06-04T17:09:10.631555422"
+    "status" : "Menunggu_Kurir",
+    "timestamp" : "2025-06-06T15:26:03.916037"
   } ],
   "kurir" : {
     "id" : "K004",
@@ -23,9 +26,9 @@
     "jenisKendaraan" : "Sepeda",
     "umur" : 29
   },
-  "status" : "Diproses",
+  "status" : "Tiba_Di_Tujuan",
   "tanggalPembuatan" : "2025-06-04T17:09:10.63151929",
-  "tanggalDiperbarui" : "2025-06-04T17:23:10.096226338",
+  "tanggalDiperbarui" : "2025-06-06T15:33:42.817059",
   "namaPengirim" : "Mahesa",
   "noTelpPengirim" : "102930903993",
   "namaPenerima" : "Fadhillah",
@@ -49,6 +52,46 @@
     "jenisBarang" : "Elektronik",
     "status" : "Registered",
     "dimensiFormatted" : "30x20x10 cm",
+    "registered" : true
+  } ]
+}, {
+  "id" : "PENG-2025-03",
+  "noResi" : "RESI-003-06062025",
+  "tujuan" : "louvin",
+  "tipe" : "Domestik",
+  "customInfo" : null,
+  "logStatus" : [ {
+    "status" : "Diproses",
+    "timestamp" : "2025-06-06T15:09:43.319852"
+  }, {
+    "status" : "Menunggu_Kurir",
+    "timestamp" : "2025-06-06T15:10:06.598985"
+  } ],
+  "kurir" : {
+    "id" : "K004",
+    "nama" : "Dewi Lestari",
+    "jenisKelamin" : "Female",
+    "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
+    "tanggalLahir" : "1995-12-01",
+    "jenisKendaraan" : "Sepeda",
+    "umur" : 29
+  },
+  "status" : "Tiba_Di_Tujuan",
+  "tanggalPembuatan" : "2025-06-06T15:09:43.319711",
+  "tanggalDiperbarui" : "2025-06-06T15:10:18.308033",
+  "namaPengirim" : "mahesa",
+  "noTelpPengirim" : "087878473288",
+  "namaPenerima" : "ara",
+  "noTelpPenerima" : "087729472999",
+  "listParsel" : [ {
+    "id" : "P005",
+    "panjangCm" : 20,
+    "lebarCm" : 15,
+    "tinggiCm" : 10,
+    "beratGram" : 800,
+    "jenisBarang" : "Mainan",
+    "status" : "Registered",
+    "dimensiFormatted" : "20x15x10 cm",
     "registered" : true
   } ]
 } ]
