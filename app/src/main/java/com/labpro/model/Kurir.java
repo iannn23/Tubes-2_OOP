@@ -128,6 +128,7 @@ public class Kurir {
             "  jenisKendaraan='" + jenisKendaraan + "'\n" +
             "}";
     }
+    
 
     @Override
     public boolean equals(Object o) {

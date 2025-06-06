@@ -1,12 +1,15 @@
 package com.labpro;
+
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import com.labpro.controller.LoginController;
 
+
 public class App extends Application {
+    
+    private MainController mainController;
 
 //    @Override
 //    public void start(Stage primaryStage) throws Exception {
@@ -35,8 +38,6 @@ public class App extends Application {
 
         LoginController loginController = loginLoader.getController();
         loginController.setPrimaryStage(primaryStage);
-
-
     }
 
     public static void main(String[] args) {

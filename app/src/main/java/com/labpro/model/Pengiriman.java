@@ -2,10 +2,12 @@ package com.labpro.model;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.labpro.model.Kurir;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Pengiriman {
@@ -17,9 +19,47 @@ public class Pengiriman {
         Domestik, Internasional
     }
 
+    public static class LogEntry{
+        private Status status;
+        private LocalDateTime timestamp;
+
+        public LogEntry() {}
+        public LogEntry(Status status, LocalDateTime timestamp) {
+            this.status = status;
+            this.timestamp = timestamp;
+        }
+
+        public Status getStatus() {
+            return this.status;
+        }
+        public LocalDateTime getTimestamp() {
+            return this.timestamp;
+        }
+        @Override
+        public String toString() {
+            return "LogEntry{" +
+                    "status=" + status +
+                    ", timestamp=" + timestamp +
+                    '}';
+        }
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) return true;
+            if (!(o instanceof LogEntry)) return false;
+            LogEntry logEntry = (LogEntry) o;
+            return status.toString() == logEntry.status.toString();
+        }
+        @Override
+        public int hashCode() {
+            return Objects.hash(status);
+        }
+    }
+  
     private TipePengiriman tipe;
     private CustomInformation customInfo;
+    private HashSet<LogEntry> logStatus = new HashSet<>();
 
+    private Kurir kurir;
     private Status status;
     private LocalDateTime tanggalPembuatan;
     private LocalDateTime tanggalDiperbarui;
@@ -37,6 +77,9 @@ public class Pengiriman {
             Status status,
             LocalDateTime tanggalPembuatan,
             LocalDateTime tanggalDiperbarui,
+            Kurir kurir,
+            HashSet<LogEntry> logStatus,
+
             String namaPengirim,
             String noTelpPengirim,
             String namaPenerima,
@@ -70,6 +113,9 @@ public class Pengiriman {
         this.status = status;
         this.tanggalPembuatan = tanggalPembuatan;
         this.tanggalDiperbarui = tanggalDiperbarui;
+        this.kurir = kurir;
+        this.logStatus = (logStatus != null) ? logStatus : new HashSet<>();
+        this.logStatus.add(new LogEntry(status, tanggalPembuatan));
         this.namaPengirim = namaPengirim;
         this.noTelpPengirim = noTelpPengirim;
         this.namaPenerima = namaPenerima;
@@ -93,6 +139,40 @@ public class Pengiriman {
 
     public String getId() {
         return id;
+    }
+
+    public Kurir getKurir() {
+        return kurir;
+    }
+
+    public void setKurir(Kurir kurir) {
+        if (kurir == null) {
+            throw new IllegalArgumentException("Kurir tidak boleh null");
+        }
+        this.kurir = kurir;
+    }
+
+    public HashSet<LogEntry> getLogStatus() {
+        return logStatus;
+    }
+
+    public void setLogStatus(HashSet<LogEntry> logStatus) {
+        if (logStatus == null) {
+            throw new IllegalArgumentException("Log status tidak boleh null");
+        }
+        this.logStatus = logStatus;
+    }
+
+    public void addLogStatus(Status status) {
+        if (status == null) {
+            throw new IllegalArgumentException("Status tidak boleh null");
+        }
+        LocalDateTime now = LocalDateTime.now();
+        boolean able = this.logStatus.add(new LogEntry(status, now));
+        if (!able) {
+            throw new IllegalStateException("Log status sudah ada untuk status " + status);
+        }
+        this.status = status; 
     }
 
     public String getNoResi() {

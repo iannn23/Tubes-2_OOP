@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="720" prefWidth="1030" style="-fx-background-color: #ECECEC;" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.labpro.controller.PengirimanController">
+    <children>
+        <ImageView fitHeight="509.0" fitWidth="509.0" layoutX="261.0" layoutY="106.0" opacity="0.28" pickOnBounds="true" preserveRatio="true">
+            <image>
+                <Image url="@../image/owca-logo.png" />
+            </image>
+        </ImageView>
+        <HBox alignment="CENTER_LEFT" layoutX="27.0" layoutY="94.0" prefHeight="96.0" prefWidth="954.0" spacing="15.0" style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 15;">
+            <children>
+                <!-- Search Field -->
+                <VBox prefHeight="66.0" prefWidth="327.0" spacing="5.0">
+                    <children>
+                        <Label style="-fx-font-weight: bold; -fx-text-fill: #4a4a4a;" text="Pencarian:" />
+                  <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                     <children>
+                              <TextField fx:id="fieldPencarian" prefHeight="36.0" prefWidth="200.0" promptText="Cari ID, jenis barang, atau dimensi..." style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-border-color: #ddd;" />
+                        <Button fx:id="SearchButton" mnemonicParsing="false" prefHeight="34.0" prefWidth="86.0" styleClass="button-navy" text="Search" />
+                     </children>
+                  </HBox>
+                    </children>
+                </VBox>
+
+                <!-- Status Filter -->
+                <VBox prefHeight="63.0" prefWidth="273.0" spacing="5.0">
+                    <children>
+                        <Label style="-fx-font-weight: bold; -fx-text-fill: #4a4a4a;" text="Filter Tipe:" />
+                        <HBox alignment="CENTER_LEFT" spacing="5" style="-fx-background-color: #f1f5f9; -fx-background-radius: 8; -fx-padding: 6;">
+                            <children>
+                                <ToggleButton fx:id="btnSemua" text="Semua" />
+                                <ToggleButton fx:id="btnDomestik" text="Domestik" />
+                                <ToggleButton fx:id="btnInternasional" text="Internasional" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <!-- Jenis Barang Filter -->
+                <VBox spacing="5.0">
+                    <children>
+                        <Label style="-fx-font-weight: bold; -fx-text-fill: #4a4a4a;" text="Filter Status:" />
+                        <ComboBox fx:id="filterStatus" prefHeight="37.0" prefWidth="126.0" promptText="semua" style="-fx-background-radius: 5; -fx-border-radius: 5;" />
+                    </children>
+                </VBox>
+
+                <!-- Spacer -->
+                <Region HBox.hgrow="ALWAYS" />
+
+                <!-- Action Buttons -->
+                <HBox alignment="CENTER" prefHeight="66.0" prefWidth="139.0" spacing="8.0">
+                    <children>
+                        <Button fx:id="tombolTambahParsel" alignment="CENTER" onAction="#createPengiriman" prefHeight="35.0" prefWidth="104.0" styleClass="button-navy" text="Tambah +">
+                     <font>
+                        <Font size="14.0" />
+                     </font></Button>
+                    </children>
+                </HBox>
+            </children>
+        </HBox>
+        <Label layoutX="14.0" layoutY="26.0" prefHeight="68.0" prefWidth="536.0" styleClass="title" text="Manajemen Pengiriman">
+         <font>
+            <Font name="System Bold" size="20.0" />
+         </font>
+        </Label>
+
+                <VBox fx:id="pengirimanContainer" layoutX="27.0" layoutY="247.0" prefHeight="412.0" prefWidth="954.0" spacing="10">
+                </VBox>
+        <HBox alignment="CENTER_LEFT" layoutX="27.0" layoutY="199.0" prefHeight="42.0" prefWidth="954.0" spacing="10.0" style="-fx-background-color: #072138; -fx-padding: 0 0 0 20; -fx-background-radius: 15 15 0 0">
+            <children>
+                <Label prefHeight="18.0" prefWidth="131.0" style="-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold;" text="ID" textAlignment="CENTER">
+               <padding>
+                  <Insets left="20.0" />
+               </padding></Label>
+                <Label prefHeight="18.0" prefWidth="150.0" style="-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold;" text="Tujuan" textAlignment="CENTER" />
+                <Label prefHeight="18.0" prefWidth="114.0" style="-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold;" text="Tipe" />
+                <Label prefHeight="18.0" prefWidth="120.0" style="-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold;" text="Status" />
+                <Label prefHeight="18.0" prefWidth="128.0" style="-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold;" text="Tgl Pembuatan" />
+                <Label prefWidth="180.0" style="-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold;" text="Tgl Diperbarui" />
+            </children>
+        </HBox>
+      <Button fx:id="prevButton" layoutX="789.0" layoutY="667.0" mnemonicParsing="false" prefHeight="34.0" prefWidth="89.0" styleClass="button-navy" text="Previous" />
+      <Button fx:id="nextButton" layoutX="890.0" layoutY="667.0" mnemonicParsing="false" prefHeight="34.0" prefWidth="90.0" styleClass="button-navy" text="Next" />
+
+
+    </children>
+</AnchorPane>
