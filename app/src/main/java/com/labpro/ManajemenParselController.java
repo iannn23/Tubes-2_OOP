@@ -74,8 +74,8 @@ public class ManajemenParselController implements Initializable {
     private void setupStatusComboBox() {
         comboFilterStatus.getItems().setAll(
             "Semua Status",
-            "Belum Terdaftar",
-            "Terdaftar"
+            "Unregistered",
+            "Registered"
         );
         comboFilterStatus.setValue("Semua Status");
         comboFilterStatus.setOnAction(e -> {
@@ -169,7 +169,7 @@ public class ManajemenParselController implements Initializable {
         viewBtn.setTooltip(new Tooltip("Lihat Detail"));
         viewBtn.setOnAction(e -> tampilkanDetail(parsel));
         
-        // Edit button (hanya untuk "Belum Terdaftar")
+        // Edit button (hanya untuk "Unregistered")
         Button editBtn = new Button();
         editBtn.setGraphic(new ImageView(new Image(getClass().getResourceAsStream("/image/edit.png"), 20, 20, true, true)));
         editBtn.getStyleClass().add("icon-button");
@@ -179,12 +179,12 @@ public class ManajemenParselController implements Initializable {
             if (ParselStatusHelper.bisaDiedit(parsel.getStatus())) {
                 editParsel(parsel);
             } else {
-                tampilkanAlert(Alert.AlertType.WARNING, "Tidak Bisa Hapus", 
-            "Hanya parsel dengan status 'Belum Terdaftar' yang bisa dihapus!");
+                tampilkanAlert(Alert.AlertType.WARNING, "Tidak Bisa Edit", 
+            "Hanya parsel dengan status 'Unregistered' yang bisa diedit!");
             }
         });
         
-        // Delete button (hanya untuk status "Belum Terdaftar") 
+        // Delete button (hanya untuk status "Unregistered") 
         Button deleteBtn = new Button();
         deleteBtn.setGraphic(new ImageView(new Image(getClass().getResourceAsStream("/image/bin.png"), 20, 20, true, true)));
         deleteBtn.getStyleClass().add("icon-button");
@@ -195,7 +195,7 @@ public class ManajemenParselController implements Initializable {
                 hapusParsel(parsel);
             } else {
                 tampilkanAlert(Alert.AlertType.WARNING, "Tidak Bisa Hapus", 
-            "Hanya parsel dengan status 'Belum Terdaftar' yang bisa dihapus!");
+            "Hanya parsel dengan status 'Unregistered' yang bisa dihapus!");
             }
         });
         
@@ -319,7 +319,7 @@ public class ManajemenParselController implements Initializable {
     private void editParsel(Parsel parsel) {
         if (!ParselStatusHelper.bisaDiedit(parsel.getStatus())) {
             tampilkanAlert(Alert.AlertType.WARNING, "Error", 
-                "Hanya parsel dengan status 'Belum Terdaftar' yang bisa diedit!");
+                "Hanya parsel dengan status 'Unregistered' yang bisa diedit!");
             return;
         }
 
@@ -341,7 +341,7 @@ public class ManajemenParselController implements Initializable {
     private void hapusParsel(Parsel parsel) {
         if (!ParselStatusHelper.bisaDihapus(parsel.getStatus())) {
             tampilkanAlert(Alert.AlertType.WARNING, "Error", 
-                "Hanya parsel dengan status 'Belum Terdaftar' yang bisa dihapus!");
+                "Hanya parsel dengan status 'Unregistered' yang bisa dihapus!");
             return;
         }
 
@@ -556,8 +556,8 @@ public class ManajemenParselController implements Initializable {
                         return existing;
                     } else {
                         Parsel newParsel = new Parsel(id, panjang, lebar, tinggi, berat, jenis);
-                        // Set status default untuk parsel baru sebagai belum terdaftar
-                        newParsel.setStatus(ParselStatusHelper.STATUS_NOT_REGISTERED);
+                        // Set status default untuk parsel baru sebagai unregistered
+                        newParsel.setStatus(ParselStatusHelper.STATUS_UNREGISTERED);
                         return newParsel;
                     }
                 } catch (NumberFormatException e) {
@@ -726,7 +726,6 @@ public class ManajemenParselController implements Initializable {
 
     private String getStatusClass(String status) {
         switch (status.toLowerCase()) {
-            case "not_registered":
             case "unregistered":
                 return "status-default";
             case "registered":
@@ -738,7 +737,7 @@ public class ManajemenParselController implements Initializable {
 
     private String getStatusDescription(String status) {
         switch (status.toLowerCase()) {
-            case "not_registered":
+            case "unregistered":
                 return "Parsel belum terdaftar dalam sistem";
             case "registered":
                 return "Parsel telah terdaftar dan siap untuk diproses";
@@ -781,7 +780,7 @@ public class ManajemenParselController implements Initializable {
     // Method untuk mendapatkan parsel yang tersedia untuk pengiriman
     public List<Parsel> getParselTersedia() {
         return daftarParsel.stream()
-            .filter(p -> "registered".equalsIgnoreCase(p.getStatus()))
+            .filter(p -> "Registered".equalsIgnoreCase(p.getStatus()))
             .collect(Collectors.toList());
     }
 }

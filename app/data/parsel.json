@@ -38,24 +38,4 @@
   "status" : "Unregistered",
   "registered" : false,
   "dimensiFormatted" : "20x15x10 cm"
-}, {
-  "id" : "2",
-  "panjangCm" : 22,
-  "lebarCm" : 22,
-  "tinggiCm" : 22,
-  "beratGram" : 2,
-  "jenisBarang" : "2",
-  "status" : "not_registered",
-  "registered" : true,
-  "dimensiFormatted" : "22x22x22 cm"
-}, {
-  "id" : "22",
-  "panjangCm" : 22,
-  "lebarCm" : 22,
-  "tinggiCm" : 22,
-  "beratGram" : 22,
-  "jenisBarang" : "22",
-  "status" : "not_registered",
-  "registered" : true,
-  "dimensiFormatted" : "22x22x22 cm"
 } ]
