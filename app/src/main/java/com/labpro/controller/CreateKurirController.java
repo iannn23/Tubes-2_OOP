@@ -13,6 +13,7 @@ import com.labpro.model.Kurir.JenisKelamin;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.PasswordField;
@@ -28,12 +29,24 @@ public class CreateKurirController {
    @FXML private Button btnSimpan;
    @FXML private TextField inputUsername;
    @FXML private PasswordField inputPassword;
+   @FXML private CheckBox showPasswordCheck;
+   @FXML private TextField textPassword; 
 
     private Kurir kurirToUpdate = null;
     private ManajemenKurirController parentController;
 
     public void initialize() {
         inputGender.getItems().addAll(JenisKelamin.values());
+
+        inputPassword.textProperty().bindBidirectional(textPassword.textProperty());
+
+        showPasswordCheck.selectedProperty().addListener((obs, wasSelected, isSelected) -> {
+        textPassword.setVisible(isSelected);
+        textPassword.setManaged(isSelected);
+
+        inputPassword.setVisible(!isSelected);
+        inputPassword.setManaged(!isSelected);
+    });
     }
 
     @FXML
