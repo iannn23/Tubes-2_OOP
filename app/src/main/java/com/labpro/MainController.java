@@ -395,7 +395,7 @@ public class MainController implements Initializable {
         confirm.setTitle("Konfirmasi Keluar dari Akun");
         confirm.setHeaderText("Apakah Anda yakin ingin keluar dari akun anda?");
         if (confirm.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
-            Stage stage = (Stage) dashboardClockLabel.getScene().getWindow();
+            Stage stage = (Stage) userDropDown.getScene().getWindow();
             com.labpro.utils.SceneManager sceneManager = new com.labpro.utils.SceneManager(stage);
             sceneManager.showLoginPage();
         }
