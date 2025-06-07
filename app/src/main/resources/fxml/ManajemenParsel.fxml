@@ -63,10 +63,7 @@
         </HBox>
         
         <!-- Title -->
-        <Label layoutX="14.0" layoutY="26.0" prefHeight="68.0" prefWidth="536.0"
-            styleClass="title"
-            style="-fx-font-size: 32px; -fx-font-weight: bold;"
-            text="Manajemen Parsel 📦">
+        <Label layoutX="14.0" layoutY="26.0" prefHeight="68.0" prefWidth="536.0" style="-fx-font-size: 32px; -fx-font-weight: bold;" styleClass="title" text="Manajemen Parsel ">
             <font>
                 <Font name="System Bold" size="20.0" />
             </font>
@@ -75,7 +72,7 @@
         <!-- Table Container -->
         <VBox fx:id="parselContainer" layoutX="27.0" layoutY="247.0" prefHeight="412.0" prefWidth="954.0" spacing="10">
         </VBox>
-        
+
         <!-- Table Header -->
         <HBox alignment="CENTER_LEFT" layoutX="27.0" layoutY="199.0" prefHeight="42.0" prefWidth="954.0" spacing="10.0" style="-fx-background-color: #072138; -fx-padding: 0 0 0 20; -fx-background-radius: 15 15 0 0">
             <children>
@@ -91,7 +88,7 @@
                 <Label prefWidth="180.0" style="-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold;" text="Aksi" />
             </children>
         </HBox>
-        
+
         <!-- Pagination -->
         <Button fx:id="prevButton" layoutX="789.0" layoutY="667.0" mnemonicParsing="false" prefHeight="34.0" prefWidth="89.0" styleClass="button-navy" text="Previous" />
         <Button fx:id="nextButton" layoutX="890.0" layoutY="667.0" mnemonicParsing="false" prefHeight="34.0" prefWidth="90.0" styleClass="button-navy" text="Next" />
