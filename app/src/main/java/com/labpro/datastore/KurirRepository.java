@@ -17,16 +17,16 @@ public class KurirRepository extends GenericRepository<Kurir> {
         return entity.getId();
     }
 
-    public void softDelete(String id) {
-        List<Kurir> all = findAll();
-        for (Kurir k : all) {
-            if (k.getId().equals(id)) {
-                k.setDeleted(true);
-                break;
-            }
-        }
-        saveAll(all);
-    }
+    // public void softDelete(String id) {
+    //     List<Kurir> all = findAll();
+    //     for (Kurir k : all) {
+    //         if (k.getId().equals(id)) {
+    //             k.setDeleted(true);
+    //             break;
+    //         }
+    //     }
+    //     saveAll(all);
+    // }
 
     public List<Kurir> findAllActive() {
         return findAll().stream()

@@ -1,28 +1,208 @@
 [ {
-  "id" : "K002",
+  "id" : "K001",
   "nama" : "Siti Nurhaliza",
   "jenisKelamin" : "Female",
-  "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
+  "fotoPath" : "sdasdasdasdas",
   "tanggalLahir" : "1992-08-20",
   "jenisKendaraan" : "Mobil",
   "deleted" : true,
   "umur" : 32
 }, {
-  "id" : "K003",
-  "nama" : "Budi Santoso",
+  "id" : "K004",
+  "nama" : "Agus Haryanto",
   "jenisKelamin" : "Male",
-  "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
-  "tanggalLahir" : "1990-05-15",
+  "fotoPath" : "/path/to/image.png",
+  "tanggalLahir" : "1988-03-10",
+  "jenisKendaraan" : "Mobil",
+  "deleted" : false,
+  "umur" : 37
+}, {
+  "id" : "K005",
+  "nama" : "Rina Amelia",
+  "jenisKelamin" : "Female",
+  "fotoPath" : "/path/to/image.png",
+  "tanggalLahir" : "1991-07-22",
+  "jenisKendaraan" : "Motor",
+  "deleted" : false,
+  "umur" : 33
+}, {
+  "id" : "K006",
+  "nama" : "Dian Prasetyo",
+  "jenisKelamin" : "Male",
+  "fotoPath" : "/path/to/image.png",
+  "tanggalLahir" : "1993-11-11",
+  "jenisKendaraan" : "Mobil",
+  "deleted" : false,
+  "umur" : 31
+}, {
+  "id" : "K007",
+  "nama" : "Lestari Ayu",
+  "jenisKelamin" : "Female",
+  "fotoPath" : "/path/to/image.png",
+  "tanggalLahir" : "1996-02-17",
+  "jenisKendaraan" : "Sepeda",
+  "deleted" : false,
+  "umur" : 29
+}, {
+  "id" : "K008",
+  "nama" : "Yusuf Maulana",
+  "jenisKelamin" : "Male",
+  "fotoPath" : "/path/to/image.png",
+  "tanggalLahir" : "1989-09-09",
   "jenisKendaraan" : "Motor",
   "deleted" : false,
   "umur" : 35
 }, {
-  "id" : "K004",
-  "nama" : "Dewi Lestari",
+  "id" : "K009",
+  "nama" : "Putri Salma",
   "jenisKelamin" : "Female",
-  "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
-  "tanggalLahir" : "1995-12-01",
+  "fotoPath" : "/path/to/image.png",
+  "tanggalLahir" : "1994-05-30",
+  "jenisKendaraan" : "Mobil",
+  "deleted" : false,
+  "umur" : 31
+}, {
+  "id" : "K010",
+  "nama" : "Hendra Wijaya",
+  "jenisKelamin" : "Male",
+  "fotoPath" : "/path/to/image.png",
+  "tanggalLahir" : "1987-01-25",
+  "jenisKendaraan" : "Motor",
+  "deleted" : false,
+  "umur" : 38
+}, {
+  "id" : "K011",
+  "nama" : "Nina Kartika",
+  "jenisKelamin" : "Female",
+  "fotoPath" : "/path/to/image.png",
+  "tanggalLahir" : "1992-04-18",
   "jenisKendaraan" : "Sepeda",
   "deleted" : false,
+  "umur" : 33
+}, {
+  "id" : "K012",
+  "nama" : "Andi Gunawan",
+  "jenisKelamin" : "Male",
+  "fotoPath" : "/path/to/image.png",
+  "tanggalLahir" : "1986-12-03",
+  "jenisKendaraan" : "Mobil",
+  "deleted" : false,
+  "umur" : 38
+}, {
+  "id" : "K013",
+  "nama" : "Mega Lestari",
+  "jenisKelamin" : "Female",
+  "fotoPath" : "/path/to/image.png",
+  "tanggalLahir" : "1998-08-14",
+  "jenisKendaraan" : "Motor",
+  "deleted" : false,
+  "umur" : 26
+}, {
+  "id" : "K014",
+  "nama" : "Rizky Hidayat",
+  "jenisKelamin" : "Male",
+  "fotoPath" : "/path/to/image.png",
+  "tanggalLahir" : "1990-10-10",
+  "jenisKendaraan" : "Mobil",
+  "deleted" : false,
+  "umur" : 34
+}, {
+  "id" : "K015",
+  "nama" : "Farah Fitriani",
+  "jenisKelamin" : "Female",
+  "fotoPath" : "/path/to/image.png",
+  "tanggalLahir" : "1993-06-12",
+  "jenisKendaraan" : "Sepeda",
+  "deleted" : false,
+  "umur" : 31
+}, {
+  "id" : "K016",
+  "nama" : "Dedi Saputra",
+  "jenisKelamin" : "Male",
+  "fotoPath" : "/path/to/image.png",
+  "tanggalLahir" : "1985-03-08",
+  "jenisKendaraan" : "Motor",
+  "deleted" : false,
+  "umur" : 40
+}, {
+  "id" : "K017",
+  "nama" : "Melati Indah",
+  "jenisKelamin" : "Female",
+  "fotoPath" : "/path/to/image.png",
+  "tanggalLahir" : "1997-09-27",
+  "jenisKendaraan" : "Mobil",
+  "deleted" : false,
+  "umur" : 27
+}, {
+  "id" : "K018",
+  "nama" : "Bayu Rachman",
+  "jenisKelamin" : "Male",
+  "fotoPath" : "/path/to/image.png",
+  "tanggalLahir" : "1991-11-15",
+  "jenisKendaraan" : "Sepeda",
+  "deleted" : false,
+  "umur" : 33
+}, {
+  "id" : "K019",
+  "nama" : "Yuni Astuti",
+  "jenisKelamin" : "Female",
+  "fotoPath" : "/path/to/image.png",
+  "tanggalLahir" : "1990-01-09",
+  "jenisKendaraan" : "Motor",
+  "deleted" : false,
+  "umur" : 35
+}, {
+  "id" : "K020",
+  "nama" : "Fajar Ridwan",
+  "jenisKelamin" : "Male",
+  "fotoPath" : "/path/to/image.png",
+  "tanggalLahir" : "1994-04-04",
+  "jenisKendaraan" : "Mobil",
+  "deleted" : false,
+  "umur" : 31
+}, {
+  "id" : "K021",
+  "nama" : "Wulan Ayuningtyas",
+  "jenisKelamin" : "Female",
+  "fotoPath" : "/path/to/image.png",
+  "tanggalLahir" : "1996-03-21",
+  "jenisKendaraan" : "Motor",
+  "deleted" : false,
   "umur" : 29
+}, {
+  "id" : "K022",
+  "nama" : "Gilang Ramadhan",
+  "jenisKelamin" : "Male",
+  "fotoPath" : "/path/to/image.png",
+  "tanggalLahir" : "1989-07-30",
+  "jenisKendaraan" : "Sepeda",
+  "deleted" : false,
+  "umur" : 35
+}, {
+  "id" : "K023",
+  "nama" : "Dina Puspita",
+  "jenisKelamin" : "Female",
+  "fotoPath" : "/path/to/image.png",
+  "tanggalLahir" : "1992-02-28",
+  "jenisKendaraan" : "Mobil",
+  "deleted" : false,
+  "umur" : 33
+}, {
+  "id" : "K024",
+  "nama" : "Ahmad Fadhil",
+  "jenisKelamin" : "Male",
+  "fotoPath" : "/path/to/image.png",
+  "tanggalLahir" : "1995-10-16",
+  "jenisKendaraan" : "Motor",
+  "deleted" : false,
+  "umur" : 29
+}, {
+  "id" : "K025",
+  "nama" : "sadas",
+  "jenisKelamin" : "Female",
+  "fotoPath" : "sd",
+  "tanggalLahir" : "2021-06-22",
+  "jenisKendaraan" : "ds",
+  "deleted" : false,
+  "umur" : 3
 } ]

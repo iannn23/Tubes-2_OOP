@@ -1,7 +1,6 @@
 package com.labpro.controller;
 
 import java.util.List;
-import java.util.UUID;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.labpro.datastore.JSONAdapter;
@@ -26,37 +25,58 @@ public class CreateKurirController {
     @FXML private Button btnSimpan;
 
     private Kurir kurirToUpdate = null;
-    private KurirController parentController;
+    private ManajemenKurirController parentController;
 
     public void initialize() {
         inputGender.getItems().addAll(JenisKelamin.values());
+    }
 
-        btnSimpan.setOnAction(e -> {
-            try {
-                KurirRepository repo = new KurirRepository(new JSONAdapter<>(new TypeReference<List<Kurir>>() {}));
-                if (kurirToUpdate == null) {
-                    Kurir baru = new Kurir(
-                        UUID.randomUUID().toString(),
-                        inputNama.getText(),
-                        inputGender.getValue(),
-                        inputFotoPath.getText(),
-                        inputTanggalLahir.getValue(),
-                        inputKendaraan.getText()
-                    );
-                    repo.save(baru);
-                } else {
-                    kurirToUpdate.setNama(inputNama.getText());
-                    kurirToUpdate.setJenisKelamin(inputGender.getValue());
-                    kurirToUpdate.setFotoPath(inputFotoPath.getText());
-                    kurirToUpdate.setTanggalLahir(inputTanggalLahir.getValue());
-                    kurirToUpdate.setJenisKendaraan(inputKendaraan.getText());
-                    repo.update(kurirToUpdate);
-                }
-                closeWindow();
-            } catch (Exception ex) {
-                new Alert(Alert.AlertType.ERROR, "Gagal menyimpan: " + ex.getMessage()).showAndWait();
+    @FXML
+    public void onSimpanClicked() {
+        try {
+            KurirRepository repo = new KurirRepository(new JSONAdapter<>(new TypeReference<List<Kurir>>() {}));
+            if (kurirToUpdate == null) {
+                List<Kurir> allKurir = repo.findAll();
+                String nextId = generateNextKurirId(allKurir);
+                Kurir baru = new Kurir(
+                    nextId,
+                    inputNama.getText(),
+                    inputGender.getValue(),
+                    inputFotoPath.getText(),
+                    inputTanggalLahir.getValue(),
+                    inputKendaraan.getText()
+                );
+                repo.save(baru);
+            } else {
+                kurirToUpdate.setNama(inputNama.getText());
+                kurirToUpdate.setJenisKelamin(inputGender.getValue());
+                kurirToUpdate.setFotoPath(inputFotoPath.getText());
+                kurirToUpdate.setTanggalLahir(inputTanggalLahir.getValue());
+                kurirToUpdate.setJenisKendaraan(inputKendaraan.getText());
+                repo.update(kurirToUpdate);
             }
-        });
+            closeWindow();
+        } catch (Exception ex) {
+            new Alert(Alert.AlertType.ERROR, "Gagal menyimpan: " + ex.getMessage()).showAndWait();
+        }
+    }
+
+    @FXML
+    public void onBatalClicked() {
+        Stage stage = (Stage) btnSimpan.getScene().getWindow();
+        stage.close();
+    }
+
+    private String generateNextKurirId(List<Kurir> existingKurir) {
+        int max = 0;
+        for (Kurir k : existingKurir) {
+            String id = k.getId(); // ex: "K007"
+            try {
+                int num = Integer.parseInt(id.substring(1)); // ambil 007 jadi 7
+                if (num > max) max = num;
+            } catch (NumberFormatException ignored) {}
+        }
+        return String.format("K%03d", max + 1);
     }
 
     public void setKurirToUpdate(Kurir k) {
@@ -68,7 +88,7 @@ public class CreateKurirController {
         inputFotoPath.setText(k.getFotoPath());
     }
 
-    public void setParentController(KurirController controller) {
+    public void setParentController(ManajemenKurirController controller) {
         this.parentController = controller;
     }
 
