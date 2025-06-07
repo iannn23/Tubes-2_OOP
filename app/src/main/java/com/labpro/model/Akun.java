@@ -2,12 +2,12 @@ package com.labpro.model;
 
 import java.util.List;
 
-
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.labpro.datastore.AkunRepository;
 import com.labpro.datastore.DataAdapter;
 import com.labpro.datastore.JSONAdapter;
 import com.labpro.exception.LoginException;
+
 import lombok.Getter;
 import lombok.Setter;
 
@@ -76,5 +76,9 @@ public class Akun {
         }
 
         return target;
+    }
+
+    public static Akun buatAkun(String id, String username, String password, boolean isAdmin) {
+        return new Akun(id, username, password, isAdmin);
     }
 }

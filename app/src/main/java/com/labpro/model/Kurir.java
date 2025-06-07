@@ -25,6 +25,10 @@ public class Kurir {
     private LocalDate tanggalLahir;
     private String jenisKendaraan;
 
+    private String username;
+    private String password;
+    private boolean isAdmin;
+
     // Constructor
     public Kurir(String id,
                  String nama,
@@ -153,5 +157,23 @@ public class Kurir {
     public void setDeleted(boolean deleted) {
         this.isDeleted = deleted;
     }
+
+    public String getUsername(){
+        return username;
+    }
+
+    public String getPassword(){
+        return password;
+    }
+
+    public boolean isAdmin(){
+        return isAdmin;
+    }
+
+    public void setAdmin(boolean admin){
+        this.isAdmin = admin;
+    }
+
+
 
 }

@@ -1,14 +1,16 @@
-[
-    {
-        "id" : "K000",
-        "username" : "admin",
-        "password" : "iloveoop",
-        "admin" : "true"
-    },
-    {
-        "id" : "K002",
-        "username" : "sititit",
-        "password" : "password",
-        "admin" : "false"
-    }
-]
+[ {
+  "id" : "K000",
+  "username" : "admin",
+  "password" : "iloveoop",
+  "admin" : true
+}, {
+  "id" : "K002",
+  "username" : "sititit",
+  "password" : "password",
+  "admin" : false
+}, {
+  "id" : "K005",
+  "username" : "agus",
+  "password" : "agusganteng",
+  "admin" : false
+} ]

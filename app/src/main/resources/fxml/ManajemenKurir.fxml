@@ -39,7 +39,7 @@
 
                 <!-- Spacer -->
                 <Region HBox.hgrow="ALWAYS" />
-                  <Button fx:id="btnTambahKurir" prefWidth="150.0" styleClass="button-navy" text="Tambah Kurir +" />
+                  <Button fx:id="btnTambahKurir" onAction="#onTambahKurir" prefWidth="150.0" styleClass="button-navy" text="Tambah Kurir +" />
 
                 <!-- Action Buttons -->
                 <HBox alignment="CENTER" prefHeight="34.0" prefWidth="246.0" spacing="8.0" />

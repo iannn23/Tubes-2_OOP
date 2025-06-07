@@ -161,7 +161,12 @@ public class ManajemenKurirController implements Initializable {
 
     private void showCreateForm() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/createKurir.fxml"));
+            URL fxmlUrl = getClass().getResource("/fxml/CreateKurir.fxml");
+            if (fxmlUrl == null) {
+                  throw new IOException("FXML not found: /fxml/CreateKurir.fxml");
+            }
+
+            FXMLLoader loader = new FXMLLoader(fxmlUrl);
             VBox pane = loader.load();
 
             Dialog<ButtonType> dialog = new Dialog<>();
@@ -181,7 +186,7 @@ public class ManajemenKurirController implements Initializable {
 
     private void showUpdateForm(Kurir kurir) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/createKurir.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/CreateKurir.fxml"));
             VBox pane = loader.load();
 
             CreateKurirController controller = loader.getController();

@@ -1,7 +1,5 @@
 package com.labpro.datastore;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-
 import java.util.List;
 
 import com.labpro.model.Akun;
@@ -16,5 +14,14 @@ public class AkunRepository extends GenericRepository<Akun>{
     @Override
     protected String getId(Akun entity) {
         return entity.getId();
+    }
+
+    public Akun findByUsername(String username) {
+    for (Akun a : findAll()) {
+        if (a.getUsername().equals(username)) {
+            return a;
+        }
+    }
+        return null;
     }
 }

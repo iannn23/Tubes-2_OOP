@@ -5,8 +5,11 @@
   "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
   "tanggalLahir" : "1990-05-15",
   "jenisKendaraan" : "Motor",
+  "username" : null,
+  "password" : null,
   "umur" : 35,
-  "deleted" : false
+  "deleted" : false,
+  "admin" : false
 }, {
   "id" : "K004",
   "nama" : "Dewi Lestari",
@@ -14,6 +17,21 @@
   "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
   "tanggalLahir" : "1995-12-01",
   "jenisKendaraan" : "Sepeda",
+  "username" : null,
+  "password" : null,
   "umur" : 29,
-  "deleted" : false
+  "deleted" : false,
+  "admin" : false
+}, {
+  "id" : "K005",
+  "nama" : "agus",
+  "jenisKelamin" : "Male",
+  "fotoPath" : "fsda",
+  "tanggalLahir" : "2018-06-05",
+  "jenisKendaraan" : "mobil",
+  "username" : "agus",
+  "password" : "agusganteng",
+  "umur" : 7,
+  "deleted" : false,
+  "admin" : false
 } ]
