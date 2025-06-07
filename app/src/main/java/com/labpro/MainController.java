@@ -13,13 +13,11 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.control.Alert;
-import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ButtonType;
 import javafx.stage.Stage;
 import javafx.util.Duration;
@@ -155,7 +153,7 @@ public class MainController implements Initializable {
     }
 
     @FXML
-    private void loadLaporan() throws Exception {
+    private void loadManajemenParsel() throws Exception {
         showLoading();
         new Thread(() -> {
             try {

@@ -30,7 +30,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Button fx:id="btnLaporan" onAction="#loadLaporan" prefHeight="68.0" prefWidth="253.0" styleClass="button-navbar" text="Manajemen&#10;Parsel">
+            <Button fx:id="btnLaporan" onAction="#loadManajemenParsel" prefHeight="68.0" prefWidth="253.0" styleClass="button-navbar" text="Manajemen&#10;Parsel">
                <graphic>
                   <ImageView fitHeight="40.0" fitWidth="52.0" pickOnBounds="true" preserveRatio="true">
                      <image>
