@@ -1301,3 +1301,45 @@ body {
     color: #222 !important;
     -fx-text-fill: #222 !important;
 }
+
+.icon-button {
+    background-color: transparent !important;
+    -fx-background-color: transparent !important;
+    border-radius: 8px;
+    -fx-background-radius: 8px;
+    border-color: transparent;
+    -fx-border-color: transparent;
+    border-width: 0;
+    -fx-border-width: 0;
+    padding: 6px 12px;
+    -fx-padding: 6 12;
+    cursor: pointer;
+    -fx-cursor: hand;
+    opacity: 1;
+    -fx-opacity: 1;
+    -fx-effect: none;
+}
+.icon-button:disabled {
+    opacity: 0.4;
+    -fx-opacity: 0.4;
+}
+
+#tombolTambahParsel, .tombol-tambah-parsel {
+    font-size: 14px !important;
+    -fx-font-size: 14px !important;
+    font-weight: bold;
+    -fx-font-weight: bold;
+}
+
+.parsel-card, .detail-row, .table-row-cell, .card-content, .detail-value, .detail-label {
+    font-size: 11px !important;
+    -fx-font-size: 11px !important;
+}
+
+.parsel-card .label,
+.parsel-card Label {
+    font-size: 11px !important;
+    -fx-font-size: 11px !important;
+    color: #374151 !important;
+    -fx-text-fill: #374151 !important;
+}

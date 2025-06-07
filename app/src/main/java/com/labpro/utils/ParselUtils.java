@@ -99,7 +99,7 @@ public class ParselUtils {
             parsel.getBeratGram(),
             hitungBeratKg(parsel),
             parsel.getJenisBarang(),
-            parsel.getStatus()
+            ParselStatusHelper.getStatusDisplay(parsel.getStatus())
         );
     }
 
@@ -121,7 +121,7 @@ public class ParselUtils {
                 parsel.getId().toLowerCase().contains(cari) ||
                 parsel.getJenisBarang().toLowerCase().contains(cari) ||
                 parsel.getDimensiFormatted().toLowerCase().contains(cari) ||
-                parsel.getStatus().toLowerCase().contains(cari)
+                ParselStatusHelper.getStatusDisplay(parsel.getStatus()).toLowerCase().contains(cari)
             )
             .collect(Collectors.toList());
     }
@@ -135,7 +135,7 @@ public class ParselUtils {
         }
         
         return daftarParsel.stream()
-            .filter(parsel -> status.equals(parsel.getStatus()))
+            .filter(parsel -> status.equals(ParselStatusHelper.getStatusDisplay(parsel.getStatus())))
             .collect(Collectors.toList());
     }
 
@@ -220,51 +220,38 @@ public class ParselUtils {
     }
 
     public static String formatStatus(String status) {
-        if (status == null) return "Tidak diketahui";
-        
-        switch (status.toLowerCase()) {
-            case "registered":
-                return "Terdaftar";
-            case "in_shipment":
-                return "Dalam Pengiriman";
-            case "delivered":
-                return "Terkirim";
-            case "cancelled":
-                return "Dibatalkan";
-            default:
-                return status;
-        }
+        return ParselStatusHelper.getStatusDisplay(status);
     }
 
     public static String getStatusCssClass(String status) {
         if (status == null) return "";
         
         switch (status.toLowerCase()) {
+            case "not_registered":
+                return "status-default";
             case "registered":
                 return "status-registered";
             case "in_shipment":
                 return "status-in-shipment";
             case "delivered":
                 return "status-delivered";
-            case "cancelled":
-                return "status-cancelled";
             default:
                 return "";
         }
     }
 
     /**
-     * Cek apakah parsel bisa dihapus (hanya jika status registered)
+     * Cek apakah parsel bisa dihapus (hanya jika status tidak terdaftar)
      */
     public static boolean bisaDihapus(Parsel parsel) {
-        return parsel != null && "registered".equals(parsel.getStatus());
+        return ParselStatusHelper.bisaDihapus(parsel.getStatus());
     }
 
     /**
-     * Cek apakah parsel bisa diedit (hanya jika status registered)
+     * Cek apakah parsel bisa diedit (hanya jika status tidak terdaftar)
      */
     public static boolean bisaDiedit(Parsel parsel) {
-        return parsel != null && "registered".equals(parsel.getStatus());
+        return ParselStatusHelper.bisaDiedit(parsel.getStatus());
     }
 
     public static String[] getJenisBarangUmum() {
@@ -310,7 +297,7 @@ public class ParselUtils {
         alert.setContentText(konten);
         
         alert.getDialogPane().getStylesheets().add(
-            ParselUtils.class.getResource("/css/styles.css").toExternalForm()
+            ParselUtils.class.getResource("/css/parsel-styles.css").toExternalForm()
         );
         
         Optional<ButtonType> result = alert.showAndWait();
@@ -327,7 +314,7 @@ public class ParselUtils {
         alert.setContentText(konten);
         
         alert.getDialogPane().getStylesheets().add(
-            ParselUtils.class.getResource("/css/styles.css").toExternalForm()
+            ParselUtils.class.getResource("/css/parsel-styles.css").toExternalForm()
         );
         
         alert.showAndWait();
@@ -343,7 +330,7 @@ public class ParselUtils {
         alert.setContentText(konten);
         
         alert.getDialogPane().getStylesheets().add(
-            ParselUtils.class.getResource("/css/styles.css").toExternalForm()
+            ParselUtils.class.getResource("/css/parsel-styles.css").toExternalForm()
         );
         
         alert.showAndWait();
@@ -354,11 +341,13 @@ public class ParselUtils {
         return input.trim().replaceAll("[<>\"'&]", "");
     }
 
+    /**
+     * Statistics untuk parsel
+     */
     public static class ParselStatistics {
         private int totalParsel;
+        private int parselTidakTerdaftar;
         private int parselTerdaftar;
-        private int parselDalamPengiriman;
-        private int parselTerkirim;
         private double totalBerat;
         private double totalVolume;
         
@@ -368,12 +357,12 @@ public class ParselUtils {
             }
             
             this.totalParsel = daftarParsel.size();
+            this.parselTidakTerdaftar = (int) daftarParsel.stream()
+                .filter(p -> ParselStatusHelper.STATUS_NOT_REGISTERED.equals(p.getStatus()) || "unregistered".equals(p.getStatus()))
+                .count();
             this.parselTerdaftar = (int) daftarParsel.stream()
-                .filter(p -> "registered".equals(p.getStatus())).count();
-            this.parselDalamPengiriman = (int) daftarParsel.stream()
-                .filter(p -> "in_shipment".equals(p.getStatus())).count();
-            this.parselTerkirim = (int) daftarParsel.stream()
-                .filter(p -> "delivered".equals(p.getStatus())).count();
+                .filter(p -> ParselStatusHelper.STATUS_REGISTERED.equals(p.getStatus()))
+                .count();
             this.totalBerat = daftarParsel.stream()
                 .mapToDouble(p -> p.getBeratGram()).sum();
             this.totalVolume = daftarParsel.stream()
@@ -381,19 +370,18 @@ public class ParselUtils {
         }
         
         public int getTotalParsel() { return totalParsel; }
+        public int getParselTidakTerdaftar() { return parselTidakTerdaftar; }
         public int getParselTerdaftar() { return parselTerdaftar; }
-        public int getParselDalamPengiriman() { return parselDalamPengiriman; }
-        public int getParselTerkirim() { return parselTerkirim; }
         public double getTotalBerat() { return totalBerat; }
         public double getTotalVolume() { return totalVolume; }
         
         public String getSummary() {
             return String.format(
                 "Total Parsel: %d\n" +
-                "Terdaftar: %d | Dalam Pengiriman: %d | Terkirim: %d\n" +
+                "Belum Terdaftar: %d | Terdaftar: %d\n" +
                 "Total Berat: %.2f kg\n" +
                 "Total Volume: %.2f L",
-                totalParsel, parselTerdaftar, parselDalamPengiriman, parselTerkirim,
+                totalParsel, parselTidakTerdaftar, parselTerdaftar,
                 totalBerat / 1000.0, totalVolume / 1000.0
             );
         }
@@ -423,7 +411,7 @@ public class ParselUtils {
                 parsel.getBeratGram(),
                 parsel.getJenisBarang().length() > 15 ? 
                     parsel.getJenisBarang().substring(0, 12) + "..." : parsel.getJenisBarang(),
-                formatStatus(parsel.getStatus())
+                ParselStatusHelper.getStatusDisplay(parsel.getStatus())
             ));
         }
         
