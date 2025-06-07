@@ -31,6 +31,7 @@ import javafx.fxml.FXMLLoader;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.labpro.datastore.DataAdapter;
 import com.labpro.datastore.JSONAdapter;
+import com.labpro.datastore.ParselRepository;
 import com.labpro.datastore.PengirimanRepository;
 import com.labpro.model.Parsel;
 import com.labpro.model.Pengiriman;
@@ -231,11 +232,17 @@ public class PengirimanController implements Initializable {
             if (alert.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
                 DataAdapter<List<Pengiriman>> pengirimanAdapter = new JSONAdapter<>(new TypeReference<List<Pengiriman>>() {});
                 PengirimanRepository pengirimanRepo = new PengirimanRepository(pengirimanAdapter);
-                pengirimanRepo.delete(p.getId());
                 List<Parsel> parselList = p.getListParsel();
+                DataAdapter<List<Parsel>> parselAdapter = new JSONAdapter<>(
+                        new TypeReference<List<Parsel>>() {
+                        });
+                ParselRepository parselRepo = new ParselRepository(parselAdapter);
                 for (Parsel parsel : parselList) {
                     parsel.setStatus("Unregistered");
+                    parselRepo.update(parsel);
                 }
+                
+                pengirimanRepo.delete(p.getId());
                 refreshList();
             }
         });
