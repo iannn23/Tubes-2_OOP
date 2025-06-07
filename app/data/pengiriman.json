@@ -11,6 +11,7 @@
     "status" : "Menunggu",
     "timestamp" : "2025-06-04T17:09:10.631555422"
   }, {
+
     "status" : "Dikirim",
     "timestamp" : "2025-06-06T00:26:17.23906275"
   }, {
@@ -26,6 +27,7 @@
     "jenisKendaraan" : "Motor",
     "umur" : 35
   },
+
   "status" : "Dikirim",
   "tanggalPembuatan" : "2025-06-04T17:09:10.63151929",
   "tanggalDiperbarui" : "2025-06-06T00:26:17.23902609",
@@ -33,6 +35,33 @@
   "noTelpPengirim" : "102930903993",
   "namaPenerima" : "Fadhillah",
   "noTelpPenerima" : "123093093939",
+  "listParsel" : [ ]
+}, {
+  "id" : "PENG-2025-02",
+  "noResi" : "RESI-002-06062025",
+  "tujuan" : "mama",
+  "tipe" : "Domestik",
+  "customInfo" : null,
+  "logStatus" : [ {
+    "status" : "Menunggu_Kurir",
+    "timestamp" : "2025-06-06T15:43:42.575141"
+  } ],
+  "kurir" : {
+    "id" : "K004",
+    "nama" : "Dewi Lestari",
+    "jenisKelamin" : "Female",
+    "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
+    "tanggalLahir" : "1995-12-01",
+    "jenisKendaraan" : "Sepeda",
+    "umur" : 29
+  },
+  "status" : "Gagal",
+  "tanggalPembuatan" : "2025-06-06T15:43:42.575105",
+  "tanggalDiperbarui" : "2025-06-06T15:43:54.66263",
+  "namaPengirim" : "farrel",
+  "noTelpPengirim" : "087878473288",
+  "namaPenerima" : "cookies gendut",
+  "noTelpPenerima" : "087637389928",
   "listParsel" : [ {
     "id" : "P002",
     "panjangCm" : 50,
@@ -44,6 +73,7 @@
     "registered" : true,
     "dimensiFormatted" : "50x30x20 cm"
   }, {
+
     "id" : "P001",
     "panjangCm" : 30,
     "lebarCm" : 20,

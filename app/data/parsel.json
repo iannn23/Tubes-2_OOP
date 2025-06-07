@@ -19,6 +19,16 @@
   "registered" : true,
   "dimensiFormatted" : "50x30x20 cm"
 }, {
+  "id" : "P003",
+  "panjangCm" : 40,
+  "lebarCm" : 25,
+  "tinggiCm" : 15,
+  "beratGram" : 2000,
+  "jenisBarang" : "Buku",
+  "status" : "Registered",
+  "dimensiFormatted" : "40x25x15 cm",
+  "registered" : true
+}, {
   "id" : "P004",
   "panjangCm" : 60,
   "lebarCm" : 40,

@@ -7,6 +7,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.labpro.datastore.AkunRepository;
 import com.labpro.datastore.DataAdapter;
 import com.labpro.datastore.JSONAdapter;
+import com.labpro.exception.LoginException;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -48,24 +49,32 @@ public class Akun {
                 '}';
     }
 
-    public boolean login(String username, String password) {
-        // Cek from json file.
-
-        return false;
-    }
-
-    public boolean validateLogin(String username, String password) {
+    public Akun validateLogin(String username, String password) throws LoginException {
         DataAdapter<List<Akun>> AkunAdapter =
             new JSONAdapter<>(new TypeReference<List<Akun>>() {});
         AkunRepository AkunRepo = new AkunRepository(AkunAdapter);
+        boolean usernameFound = false;
+        boolean passwordFound = false;
+        Akun target = null;
         for (Akun akun : AkunRepo.findAll()) {
-            if (akun.getUsername().equals(username) && akun.getPassword().equals(password)) {
-                return true; // Login valid
+            if (akun.getUsername().equals(username)) {
+                usernameFound = true;
+                if (akun.getPassword().equals(password)) {
+                    passwordFound = true;
+                    target = akun;
+                    break;
+                }
             }
         }
-        return false; // Login tidak valid
+        // throw exception
+        if (usernameFound && !passwordFound) {
+            throw new LoginException("Username atau password tidak valid.");
+        }
+
+        else if (!usernameFound && !passwordFound || target == null){
+            throw new LoginException("username tidak ditemukan.");
+        }
+
+        return target;
     }
-    
-
-
 }
