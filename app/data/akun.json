@@ -13,4 +13,14 @@
   "username" : "agus",
   "password" : "agusganteng",
   "admin" : false
+}, {
+  "id" : "K005",
+  "username" : "agus123",
+  "password" : "agusganteng",
+  "admin" : false
+}, {
+  "id" : "K006",
+  "username" : "agus123WERQW",
+  "password" : "DASADSADASDAS",
+  "admin" : false
 } ]

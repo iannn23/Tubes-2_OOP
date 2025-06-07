@@ -1,5 +1,6 @@
 package com.labpro.controller;
 
+import java.io.File;
 import java.util.List;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -18,6 +19,9 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 public class CreateKurirController {
@@ -31,12 +35,16 @@ public class CreateKurirController {
    @FXML private PasswordField inputPassword;
    @FXML private CheckBox showPasswordCheck;
    @FXML private TextField textPassword; 
+   @FXML private ImageView fotoPreview;
+
+   private final String DEFAULT_FOTO_PATH = "src/main/resources/image/icon - Copy (2).png";
 
     private Kurir kurirToUpdate = null;
     private ManajemenKurirController parentController;
 
     public void initialize() {
         inputGender.getItems().addAll(JenisKelamin.values());
+        fotoPreview.setImage(new Image(new File(DEFAULT_FOTO_PATH).toURI().toString()));
 
         inputPassword.textProperty().bindBidirectional(textPassword.textProperty());
 
@@ -57,11 +65,11 @@ public class CreateKurirController {
                new Alert(Alert.AlertType.WARNING, "Username dan password tidak boleh kosong.").showAndWait();
                return;
             }
+             String path = inputFotoPath.getText().isBlank() ? DEFAULT_FOTO_PATH : inputFotoPath.getText();
             KurirRepository repo = new KurirRepository(new JSONAdapter<>(new TypeReference<List<Kurir>>() {}));
             if (kurirToUpdate == null) {
                 List<Kurir> allKurir = repo.findAll();
                 String nextId = generateNextKurirId(allKurir);
-
                AkunRepository akunRepo = new AkunRepository(new JSONAdapter<>(new TypeReference<List<Akun>>() {}));
 
                if (akunRepo.findByUsername(inputUsername.getText()) != null) {
@@ -79,6 +87,7 @@ public class CreateKurirController {
                baru.setUsername(inputUsername.getText());
                baru.setPassword(inputPassword.getText());
                baru.setAdmin(false);
+               baru.setFotoPath(path);
                repo.save(baru);
 
                Akun akunBaru = Akun.buatAkun(nextId, inputUsername.getText(), inputPassword.getText(), false);
@@ -91,7 +100,8 @@ public class CreateKurirController {
                kurirToUpdate.setJenisKendaraan(inputKendaraan.getText());
                kurirToUpdate.setUsername(inputUsername.getText());
                kurirToUpdate.setPassword(inputPassword.getText());
-               kurirToUpdate.setAdmin(false); // tetap false untuk kurir
+               kurirToUpdate.setAdmin(false);
+               kurirToUpdate.setFotoPath(path);
                repo.update(kurirToUpdate);
             }
             closeWindow();
@@ -127,6 +137,29 @@ public class CreateKurirController {
         inputFotoPath.setText(k.getFotoPath());
         inputUsername.setText(k.getUsername());
         inputPassword.setText(k.getPassword());
+
+        inputFotoPath.setText(k.getFotoPath());
+
+        String path = k.getFotoPath() != null && !k.getFotoPath().isBlank()
+            ? k.getFotoPath()
+            : DEFAULT_FOTO_PATH;
+
+        fotoPreview.setImage(new Image(new File(path).toURI().toString()));
+    }
+    
+    @FXML
+    public void onUploadFotoClicked() {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Pilih Foto Profil");
+        fileChooser.getExtensionFilters().addAll(
+            new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.jpeg")
+        );
+        File selectedFile = fileChooser.showOpenDialog(btnSimpan.getScene().getWindow());
+
+        if (selectedFile != null) {
+            inputFotoPath.setText(selectedFile.getAbsolutePath());
+            fotoPreview.setImage(new Image(selectedFile.toURI().toString()));
+        }
     }
 
     public void setParentController(ManajemenKurirController controller) {
