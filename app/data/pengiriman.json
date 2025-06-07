@@ -8,14 +8,14 @@
     "pathDokumenPajak" : "www.zimbabwe.com"
   },
   "logStatus" : [ {
-    "status" : "Diproses",
-    "timestamp" : "2025-06-04T17:23:10.096253715"
+    "status" : "Menunggu",
+    "timestamp" : "2025-06-04T17:09:10.631555422"
   }, {
     "status" : "Dikirim",
     "timestamp" : "2025-06-06T00:26:17.23906275"
   }, {
-    "status" : "Menunggu",
-    "timestamp" : "2025-06-04T17:09:10.631555422"
+    "status" : "Diproses",
+    "timestamp" : "2025-06-04T17:23:10.096253715"
   } ],
   "kurir" : {
     "id" : "K003",
@@ -41,8 +41,8 @@
     "beratGram" : 2500,
     "jenisBarang" : "Pakaian",
     "status" : "Registered",
-    "dimensiFormatted" : "50x30x20 cm",
-    "registered" : true
+    "registered" : true,
+    "dimensiFormatted" : "50x30x20 cm"
   }, {
     "id" : "P001",
     "panjangCm" : 30,
@@ -51,7 +51,44 @@
     "beratGram" : 1500,
     "jenisBarang" : "Elektronik",
     "status" : "Registered",
-    "dimensiFormatted" : "30x20x10 cm",
-    "registered" : true
+    "registered" : true,
+    "dimensiFormatted" : "30x20x10 cm"
+  } ]
+}, {
+  "id" : "PENG-2025-02",
+  "noResi" : "RESI-002-06062025",
+  "tujuan" : "jakarta",
+  "tipe" : "Domestik",
+  "customInfo" : null,
+  "logStatus" : [ {
+    "status" : "Menunggu",
+    "timestamp" : "2025-06-06T12:57:32.5680788"
+  } ],
+  "kurir" : {
+    "id" : "K003",
+    "nama" : "Budi Santoso",
+    "jenisKelamin" : "Male",
+    "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
+    "tanggalLahir" : "1990-05-15",
+    "jenisKendaraan" : "Motor",
+    "umur" : 35
+  },
+  "status" : "Menunggu",
+  "tanggalPembuatan" : "2025-06-06T12:57:32.5680788",
+  "tanggalDiperbarui" : "2025-06-06T12:57:32.5680788",
+  "namaPengirim" : "Nata",
+  "noTelpPengirim" : "08858582829",
+  "namaPenerima" : "ta",
+  "noTelpPenerima" : "0885858282",
+  "listParsel" : [ {
+    "id" : "P004",
+    "panjangCm" : 60,
+    "lebarCm" : 40,
+    "tinggiCm" : 30,
+    "beratGram" : 5000,
+    "jenisBarang" : "Furniture",
+    "status" : "Registered",
+    "registered" : true,
+    "dimensiFormatted" : "60x40x30 cm"
   } ]
 } ]
