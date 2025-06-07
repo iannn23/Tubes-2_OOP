@@ -88,6 +88,9 @@
             </ImageView>
          </graphic>
       </MenuButton>
-      <AnchorPane fx:id="contentPane" layoutX="291.0" prefHeight="720.0" prefWidth="1041.0" />
+      <AnchorPane fx:id="contentPane" layoutX="291.0" prefHeight="720.0" prefWidth="1041.0">
+         <children>
+            <ProgressIndicator fx:id="loadingIndicator" layoutX="506.0" layoutY="339.0" prefWidth="230.0" progress="0.0" scaleX="10.0" scaleY="10.0" visible="false" />
+         </children></AnchorPane>
    </children>
 </AnchorPane>
