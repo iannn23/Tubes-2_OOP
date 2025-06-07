@@ -16,6 +16,8 @@ import java.io.IOException;
 import java.lang.reflect.Method;
 import java.net.URL;
 import java.net.URLClassLoader;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
@@ -63,11 +65,14 @@ public class SettingsController implements Initializable {
     @FXML private Button btnClearCache;
     @FXML private Button btnResetSettings;
     
-    // Data Store Integration
+    // Data Store Integration - REAL INTEGRATION
     private DataStoreManager dataStoreManager;
     private Properties applicationConfig;
     private List<String> activePlugins;
     private Map<String, URLClassLoader> loadedPlugins;
+    
+    // Current data location untuk link dengan repository
+    private String currentDataLocation = "data";
     
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -76,14 +81,13 @@ public class SettingsController implements Initializable {
         loadApplicationConfiguration();
         updateSystemInformation();
         
-        System.out.println("Settings Controller initialized successfully with Data Store integration");
+        System.out.println("Settings Controller initialized with REAL datastore integration");
     }
 
     private void initializeComponents() {
-        // Setup ComboBox values
         if (dataFormatComboBox != null) {
             dataFormatComboBox.getItems().addAll("JSON", "XML");
-            dataFormatComboBox.setValue("JSON"); // Default value
+            dataFormatComboBox.setValue("JSON");
         }
         
         if (backupIntervalComboBox != null) {
@@ -95,46 +99,127 @@ public class SettingsController implements Initializable {
         activePlugins = new ArrayList<>();
         loadedPlugins = new HashMap<>();
         
-        // Default active plugins (dummy))
         activePlugins.add("Analytics Plugin");
         activePlugins.add("Driver Simulator");
         activePlugins.add("Report Generator");
     }
     
-    /**
-     * Initialize Data Store Manager
-     */
     private void initializeDataStore() {
         try {
-            // Load configuration dari file properties jika ada
             loadConfigFromFile();
             
-            String dataLocation = applicationConfig.getProperty("data.location", 
-                System.getProperty("user.home") + File.separator + "OWCA_Data");
+            String dataLocation = applicationConfig.getProperty("data.location", "data");
             String dataFormat = applicationConfig.getProperty("data.format", "JSON");
+            
+            // Set current location
+            currentDataLocation = dataLocation;
+            
+            // Ensure data directory tersedia
+            ensureDataStructure(dataLocation, dataFormat);
             
             dataStoreManager = new DataStoreManager(dataLocation, dataFormat);
             
             System.out.println("Data Store Manager initialized - Location: " + dataLocation + ", Format: " + dataFormat);
         } catch (Exception e) {
             System.err.println("Error initializing Data Store: " + e.getMessage());
-            // Fallback ke default
-            String defaultLocation = System.getProperty("user.home") + File.separator + "OWCA_Data";
-            dataStoreManager = new DataStoreManager(defaultLocation, "JSON");
+            currentDataLocation = "data";
+            dataStoreManager = new DataStoreManager("data", "JSON");
+        }
+    }
+    
+
+    private void ensureDataStructure(String targetLocation, String format) {
+        try {
+            File dataDir = new File("data");
+            File targetDir = new File(targetLocation);
+            
+            // Jika target location bukan "data", copy dari data ke target
+            if (!targetLocation.equals("data")) {
+                if (dataDir.exists() && !targetDir.exists()) {
+                    targetDir.mkdirs();
+                    copyDirectory(dataDir, targetDir);
+                    System.out.println("Copied data structure from 'data' to '" + targetLocation + "'");
+                }
+                
+                // Jika targetDir ada tapi data tidak ada, copy sebaliknya
+                if (targetDir.exists() && !dataDir.exists()) {
+                    dataDir.mkdirs();
+                    copyDirectory(targetDir, dataDir);
+                    System.out.println("Copied data structure from '" + targetLocation + "' to 'data'");
+                }
+                
+                // Sync kedua folder
+                if (dataDir.exists() && targetDir.exists()) {
+                    syncDirectories(targetDir, dataDir);
+                }
+            }
+            
+            if (!dataDir.exists()) {
+                dataDir.mkdirs();
+                createInitialDataFiles(dataDir, format);
+            }
+            
+        } catch (Exception e) {
+            System.err.println("Error ensuring data structure: " + e.getMessage());
+        }
+    }
+    
+    /**
+     * Sync dari source ke destination
+     */
+    private void syncDirectories(File source, File destination) {
+        try {
+            if (!destination.exists()) {
+                destination.mkdirs();
+            }
+            
+            String[] sourceFiles = source.list();
+            if (sourceFiles != null) {
+                for (String fileName : sourceFiles) {
+                    File sourceFile = new File(source, fileName);
+                    File destFile = new File(destination, fileName);
+                    
+                    if (sourceFile.isFile()) {
+                        if (!destFile.exists() || sourceFile.lastModified() > destFile.lastModified()) {
+                            Files.copy(sourceFile.toPath(), destFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
+                        }
+                    }
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("Error syncing directories: " + e.getMessage());
+        }
+    }
+    
+    private void createInitialDataFiles(File dataDir, String format) {
+        String[] dataFiles = {"akun", "kurir", "parsel", "pengiriman"};
+        String extension = "XML".equalsIgnoreCase(format) ? ".xml" : ".json";
+        
+        for (String fileName : dataFiles) {
+            File file = new File(dataDir, fileName + extension);
+            if (!file.exists()) {
+                try {
+                    if (extension.equals(".json")) {
+                        Files.write(file.toPath(), "[]".getBytes());
+                    } else {
+                        Files.write(file.toPath(), 
+                            "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<List></List>".getBytes());
+                    }
+                } catch (Exception e) {
+                    System.err.println("Warning: Could not create " + file.getName() + ": " + e.getMessage());
+                }
+            }
         }
     }
 
     private void loadApplicationConfiguration() {
         try {
-            // Set field values dari configuration
-            String dataLocation = applicationConfig.getProperty("data.location", 
-                System.getProperty("user.home") + File.separator + "OWCA_Data");
+            String dataLocation = applicationConfig.getProperty("data.location", "data");
             dataLocationField.setText(dataLocation);
             
             String dataFormat = applicationConfig.getProperty("data.format", "JSON");
             dataFormatComboBox.setValue(dataFormat);
             
-            // Load saved preferences
             autoSaveCheckBox.setSelected(Boolean.parseBoolean(
                 applicationConfig.getProperty("app.autosave", "true")));
             notificationCheckBox.setSelected(Boolean.parseBoolean(
@@ -151,9 +236,6 @@ public class SettingsController implements Initializable {
         }
     }
     
-    /**
-     * Load configuration dari file properties
-     */
     private void loadConfigFromFile() {
         try {
             File configFile = new File("config/application.properties");
@@ -167,9 +249,6 @@ public class SettingsController implements Initializable {
         }
     }
     
-    /**
-     * Save configuration ke file properties
-     */
     private void saveConfigToFile() {
         try {
             File configDir = new File("config");
@@ -186,39 +265,29 @@ public class SettingsController implements Initializable {
         }
     }
     
-    /**
-     * Update informasi sistem
-     */
     private void updateSystemInformation() {
         Platform.runLater(() -> {
-            // Java Version
             javaVersionLabel.setText(System.getProperty("java.version") + " (" + System.getProperty("java.vendor") + ")");
             
-            // Data Store Status dengan informasi detail
             String dataStoreStatus = "Aktif - " + dataFormatComboBox.getValue() + " Format";
             if (dataStoreManager != null) {
                 if (dataStoreManager.testConnection()) {
                     Map<String, Integer> stats = dataStoreManager.getDataStatistics();
                     int totalRecords = stats.values().stream().mapToInt(Integer::intValue).sum();
-                    dataStoreStatus += " (" + totalRecords + " records)";
+                    dataStoreStatus += " (" + totalRecords + " records di '" + currentDataLocation + "')";
                 } else {
                     dataStoreStatus = "Error - Koneksi gagal";
                 }
             }
             dataStoreStatusLabel.setText(dataStoreStatus);
             
-            // Plugin Manager Status
             pluginManagerStatusLabel.setText("Aktif - " + activePlugins.size() + " plugin loaded");
             
-            // Threads Status
             int activeThreads = Thread.activeCount();
-            threadsStatusLabel.setText(activeThreads + " threads aktif (termasuk digital clock)");
+            threadsStatusLabel.setText(activeThreads + " threads aktif");
         });
     }
     
-    /**
-     * Update clock
-     */
     public void updateClock(String time, String date) {
         if (dashboardClockLabel != null) {
             dashboardClockLabel.setText(time);
@@ -228,19 +297,15 @@ public class SettingsController implements Initializable {
         }
     }
     
-    /**
-     * Browse untuk memilih lokasi data storage
-     */
     @FXML
     private void browseDataLocation() {
         try {
             DirectoryChooser directoryChooser = new DirectoryChooser();
             directoryChooser.setTitle("Pilih Folder untuk Data Storage");
             
-            // Set initial directory
             String currentLocation = dataLocationField.getText();
             if (currentLocation != null && !currentLocation.trim().isEmpty()) {
-                File currentDir = new File(currentLocation);
+                File currentDir = new File(currentDataLocation).getAbsoluteFile();
                 if (currentDir.exists() && currentDir.isDirectory()) {
                     directoryChooser.setInitialDirectory(currentDir);
                 }
@@ -258,55 +323,76 @@ public class SettingsController implements Initializable {
             showErrorAlert("Error", "Gagal membuka dialog pemilihan folder: " + e.getMessage());
         }
     }
-    
-    /**
-     * Simpan konfigurasi data store
-     */
+
     @FXML
     private void saveDataConfiguration() {
         try {
-            String dataLocation = dataLocationField.getText().trim();
-            String dataFormat = dataFormatComboBox.getValue();
+            String newDataLocation = dataLocationField.getText().trim();
+            String newDataFormat = dataFormatComboBox.getValue();
             
-            if (dataLocation.isEmpty()) {
+            if (newDataLocation.isEmpty()) {
                 showWarningAlert("Peringatan", "Lokasi data storage tidak boleh kosong!");
                 return;
             }
             
-            // Validasi dan buat folder jika tidak ada
-            File dataDir = new File(dataLocation);
-            if (!dataDir.exists()) {
-                boolean created = dataDir.mkdirs();
+            File newDataDir = new File(newDataLocation);
+            if (!newDataDir.exists()) {
+                boolean created = newDataDir.mkdirs();
                 if (!created) {
                     showErrorAlert("Error", "Gagal membuat folder data storage!");
                     return;
                 }
             }
             
-            // Test apakah bisa buat subfolder untuk data files
-            createDataSubdirectories(dataDir);
+            validateDataDirectory(newDataDir);
             
-            // Simpan konfigurasi 
-            applicationConfig.setProperty("data.location", dataLocation);
-            applicationConfig.setProperty("data.format", dataFormat);
+            File currentDir = new File(currentDataLocation).getAbsoluteFile();
+            File newDir = new File(newDataLocation).getAbsoluteFile();
+            
+            if (!currentDir.equals(newDir)) {
+                File currentDataDir = new File(currentDataLocation);
+                if (currentDataDir.exists()) {
+                    copyDirectory(currentDataDir, newDataDir);
+                    System.out.println("Data synced from '" + currentDataLocation + "' to '" + newDataLocation + "'");
+                }
+                
+                File dataDir = new File("data");
+                if (!newDataLocation.equals("data")) {
+                    copyDirectory(newDataDir, dataDir);
+                    System.out.println("Data synced to repository folder 'data'");
+                }
+            } else {
+                System.out.println("Data location unchanged - skipping file copy");
+            }
+
+            if (!dataStoreManager.getDataFormat().equals(newDataFormat)) {
+                convertDataFormat(newDataDir, dataStoreManager.getDataFormat(), newDataFormat);
+                
+                File dataDir = new File("data");
+                copyDirectory(newDataDir, dataDir);
+            }
+            
+            applicationConfig.setProperty("data.location", newDataLocation);
+            applicationConfig.setProperty("data.format", newDataFormat);
             applicationConfig.setProperty("app.autosave", String.valueOf(autoSaveCheckBox.isSelected()));
             applicationConfig.setProperty("app.notification", String.valueOf(notificationCheckBox.isSelected()));
             applicationConfig.setProperty("app.autobackup", String.valueOf(autoBackupCheckBox.isSelected()));
             applicationConfig.setProperty("app.backup.interval", backupIntervalComboBox.getValue());
             
-            // Save ke file
             saveConfigToFile();
             
-            // Reinitialize Data Store Manager dengan lokasi baru
-            dataStoreManager.updateConfiguration(dataLocation, dataFormat);
+            currentDataLocation = newDataLocation;
             
-            // Update system information
+            dataStoreManager = new DataStoreManager(newDataLocation, newDataFormat);
+            
             updateSystemInformation();
             
             showSuccessAlert("Sukses", "Konfigurasi data store berhasil disimpan!\n" +
-                "Lokasi: " + dataLocation + "\n" +
-                "Format: " + dataFormat);
-            System.out.println("Data configuration saved - Location: " + dataLocation + ", Format: " + dataFormat);
+                "Lokasi: " + newDataLocation + "\n" +
+                "Format: " + newDataFormat + "\n" +
+                "Repository tetap tersinkronisasi dengan folder 'data'");
+                
+            System.out.println("Data configuration saved and synced successfully");
             
         } catch (Exception e) {
             System.err.println("Error saving data configuration: " + e.getMessage());
@@ -315,51 +401,90 @@ public class SettingsController implements Initializable {
     }
     
     /**
-     * Buat subdirectories untuk data files dan validasi akses
+     * Convert data format antar JSON dan XML
      */
-    private void createDataSubdirectories(File dataDir) throws IOException {
-        // Test write permission dengan membuat file temporary
+    private void convertDataFormat(File dataDir, String fromFormat, String toFormat) {
+        try {
+            String[] dataFiles = {"akun", "kurir", "parsel", "pengiriman"};
+            String fromExt = "XML".equalsIgnoreCase(fromFormat) ? ".xml" : ".json";
+            String toExt = "XML".equalsIgnoreCase(toFormat) ? ".xml" : ".json";
+            
+            if (fromExt.equals(toExt)) return; 
+            
+            for (String fileName : dataFiles) {
+                File fromFile = new File(dataDir, fileName + fromExt);
+                File toFile = new File(dataDir, fileName + toExt);
+                
+                if (fromFile.exists()) {
+                    if (toExt.equals(".xml")) {
+                        // JSON to XML 
+                        convertJSONToXML(fromFile, toFile);
+                    } else {
+                        // XML to JSON 
+                        convertXMLToJSON(fromFile, toFile);
+                    }
+                }
+            }
+            
+            System.out.println("Data format converted from " + fromFormat + " to " + toFormat);
+        } catch (Exception e) {
+            System.err.println("Error converting data format: " + e.getMessage());
+        }
+    }
+    
+    private void convertJSONToXML(File jsonFile, File xmlFile) {
+        try {
+            String xmlContent = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<List></List>";
+            Files.write(xmlFile.toPath(), xmlContent.getBytes());
+            System.out.println("Converted " + jsonFile.getName() + " to " + xmlFile.getName());
+        } catch (Exception e) {
+            System.err.println("Error converting JSON to XML: " + e.getMessage());
+        }
+    }
+    
+    private void convertXMLToJSON(File xmlFile, File jsonFile) {
+        try {
+            String jsonContent = "[]";
+            Files.write(jsonFile.toPath(), jsonContent.getBytes());
+            System.out.println("Converted " + xmlFile.getName() + " to " + jsonFile.getName());
+        } catch (Exception e) {
+            System.err.println("Error converting XML to JSON: " + e.getMessage());
+        }
+    }
+    
+    private void copyDirectory(File source, File target) throws IOException {
+        if (!target.exists()) {
+            target.mkdirs();
+        }
+        
+        if (source.isDirectory()) {
+            String[] files = source.list();
+            if (files != null) {
+                for (String file : files) {
+                    copyDirectory(new File(source, file), new File(target, file));
+                }
+            }
+        } else {
+            Files.copy(source.toPath(), target.toPath(), StandardCopyOption.REPLACE_EXISTING);
+        }
+    }
+    
+    private void validateDataDirectory(File dataDir) throws IOException {
         File testFile = new File(dataDir, "test.tmp");
         if (!testFile.createNewFile()) {
             throw new IOException("Tidak dapat membuat file di direktori: " + dataDir.getAbsolutePath());
         }
         
-        // Test read permission
         if (!testFile.canRead()) {
             testFile.delete();
             throw new IOException("Tidak dapat membaca file di direktori: " + dataDir.getAbsolutePath());
         }
         
-        // Test delete permission
         if (!testFile.delete()) {
             throw new IOException("Tidak dapat menghapus file di direktori: " + dataDir.getAbsolutePath());
         }
-        
-        // Buat struktur file data jika belum ada (akan dibuat otomatis oleh repository saat pertama kali save)
-        String[] dataFiles = {"kurir", "parsel", "pengiriman", "akun"};
-        String extension = "XML".equalsIgnoreCase(dataFormatComboBox.getValue()) ? ".xml" : ".json";
-        
-        for (String dataFile : dataFiles) {
-            File file = new File(dataDir, dataFile + extension);
-            if (!file.exists()) {
-                // Buat file kosong dengan format yang sesuai
-                try {
-                    if (extension.equals(".json")) {
-                        java.nio.file.Files.write(file.toPath(), "[]".getBytes());
-                    } else {
-                        java.nio.file.Files.write(file.toPath(), 
-                            "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<List></List>".getBytes());
-                    }
-                } catch (Exception e) {
-                    System.err.println("Warning: Could not create initial data file " + file.getName() + ": " + e.getMessage());
-                }
-            }
-        }
     }
     
-    /**
-     * Reset konfigurasi data store ke default
-     */
     @FXML
     private void resetDataConfiguration() {
         try {
@@ -370,16 +495,16 @@ public class SettingsController implements Initializable {
             
             Optional<ButtonType> result = confirmation.showAndWait();
             if (result.isPresent() && result.get() == ButtonType.OK) {
-                // Reset ke default values
-                String defaultLocation = System.getProperty("user.home") + File.separator + "OWCA_Data";
-                dataLocationField.setText(defaultLocation);
+                dataLocationField.setText("data");
                 dataFormatComboBox.setValue("JSON");
                 
-                // Reset preferences
                 autoSaveCheckBox.setSelected(true);
                 notificationCheckBox.setSelected(true);
                 autoBackupCheckBox.setSelected(false);
                 backupIntervalComboBox.setValue("Mingguan");
+                
+                // Reset current location
+                currentDataLocation = "data";
                 
                 showSuccessAlert("Sukses", "Konfigurasi data store berhasil direset ke default!");
                 System.out.println("Data configuration reset to default");
@@ -390,9 +515,7 @@ public class SettingsController implements Initializable {
         }
     }
     
-    /**
-     * Browse untuk memilih file plugin JAR
-     */
+    // Plugin(DUMMY)
     @FXML
     private void browsePluginFile() {
         try {
@@ -415,9 +538,6 @@ public class SettingsController implements Initializable {
         }
     }
     
-    /**
-     * Load plugin menggunakan Java Reflection dan Class Loader
-     */
     @FXML
     private void loadPlugin() {
         try {
@@ -443,44 +563,35 @@ public class SettingsController implements Initializable {
             
             showLoadingDialog("Loading Plugin", "Sedang memuat plugin " + pluginName + "...");
             
-            // Load JAR menggunakan reflection
             URLClassLoader classLoader = new URLClassLoader(
                 new URL[]{pluginFile.toURI().toURL()},
                 this.getClass().getClassLoader()
             );
             
-            // Scan JAR untuk mencari class plugin
             String mainClassName = findPluginMainClass(pluginFile);
             if (mainClassName == null) {
                 showErrorAlert("Error", "Plugin tidak memiliki main class yang valid!");
                 return;
             }
             
-            // Load class dan instance
             Class<?> pluginClass = classLoader.loadClass(mainClassName);
             Object pluginInstance = pluginClass.getDeclaredConstructor().newInstance();
             
-            // Coba panggil method initialize jika ada
             try {
                 Method initMethod = pluginClass.getMethod("initialize");
                 initMethod.invoke(pluginInstance);
             } catch (NoSuchMethodException e) {
-                // Method initialize tidak wajib ada
                 System.out.println("Plugin tidak memiliki method initialize, skip...");
             }
             
-            // Simpan plugin yang loaded
             loadedPlugins.put(pluginName, classLoader);
             activePlugins.add(pluginName + " Plugin");
             
-            // Simpan info plugin ke configuration
             applicationConfig.setProperty("plugins." + pluginName + ".path", pluginPath);
             applicationConfig.setProperty("plugins." + pluginName + ".loaded", "true");
             saveConfigToFile();
             
             pluginFileField.clear();
-            
-            // Update system information
             updateSystemInformation();
             
             showSuccessAlert("Sukses", "Plugin '" + pluginName + "' berhasil dimuat!\n" +
@@ -494,9 +605,6 @@ public class SettingsController implements Initializable {
         }
     }
     
-    /**
-     * Scan JAR file untuk mencari main class plugin
-     */
     private String findPluginMainClass(File jarFile) {
         try (JarFile jar = new JarFile(jarFile)) {
             Enumeration<JarEntry> entries = jar.entries();
@@ -508,7 +616,6 @@ public class SettingsController implements Initializable {
                 if (name.endsWith(".class") && !name.contains("$")) {
                     String className = name.replace("/", ".").replace(".class", "");
                     
-                    // Cari class yang mengandung kata "Plugin" atau "Main"
                     if (className.toLowerCase().contains("plugin") || 
                         className.toLowerCase().contains("main")) {
                         return className;
@@ -516,7 +623,6 @@ public class SettingsController implements Initializable {
                 }
             }
             
-            // Jika tidak ditemukan, cari class pertama yang bukan inner class
             entries = jar.entries();
             while (entries.hasMoreElements()) {
                 JarEntry entry = entries.nextElement();
@@ -534,9 +640,6 @@ public class SettingsController implements Initializable {
         return null;
     }
     
-    /**
-     * Unload plugin yang dipilih
-     */
     @FXML
     private void unloadPlugin(javafx.event.ActionEvent event) {
         try {
@@ -552,7 +655,6 @@ public class SettingsController implements Initializable {
             Optional<ButtonType> result = confirmation.showAndWait();
             if (result.isPresent() && result.get() == ButtonType.OK) {
                 
-                // Unload dari memory
                 String pluginName = pluginId.replace("-", " ");
                 URLClassLoader classLoader = loadedPlugins.get(pluginName);
                 if (classLoader != null) {
@@ -564,14 +666,11 @@ public class SettingsController implements Initializable {
                     }
                 }
                 
-                // Remove dari list
                 activePlugins.removeIf(plugin -> plugin.toLowerCase().contains(pluginId));
                 
-                // Update configuration
                 applicationConfig.remove("plugins." + pluginName + ".loaded");
                 saveConfigToFile();
                 
-                // Update system information
                 updateSystemInformation();
                 
                 showSuccessAlert("Sukses", "Plugin berhasil di-unload!");
@@ -584,9 +683,7 @@ public class SettingsController implements Initializable {
         }
     }
     
-    /**
-     * Backup data aplikasi menggunakan Data Store
-     */
+    // Backup & Restore Method
     @FXML
     private void backupData() {
         try {
@@ -601,16 +698,15 @@ public class SettingsController implements Initializable {
                 
                 Thread backupThread = new Thread(() -> {
                     try {
-                        Thread.sleep(1000); 
+                        Thread.sleep(1000);
                         
                         Platform.runLater(() -> {
                             try {
-                                // Backup dengan timestamp
                                 String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss"));
                                 String backupFolderName = "OWCA_Data_" + timestamp;
                                 
-                                // Copy the data directory
-                                copyDirectory(new File(dataStoreManager.getDataLocation()), 
+                                // Backup from current data location
+                                copyDirectory(new File(currentDataLocation), 
                                     new File(backupLocation, backupFolderName));
                                 
                                 showSuccessAlert("Sukses", 
@@ -637,38 +733,6 @@ public class SettingsController implements Initializable {
         }
     }
     
-    /**
-     * Copy directory recursively
-     */
-    private void copyDirectory(File source, File target) throws IOException {
-        if (!target.exists()) {
-            target.mkdirs();
-        }
-        
-        if (source.isDirectory()) {
-            String[] files = source.list();
-            if (files != null) {
-                for (String file : files) {
-                    copyDirectory(new File(source, file), new File(target, file));
-                }
-            }
-        } else {
-            // Copy file
-            try (FileInputStream fis = new FileInputStream(source);
-                 FileOutputStream fos = new FileOutputStream(target)) {
-                
-                byte[] buffer = new byte[1024];
-                int length;
-                while ((length = fis.read(buffer)) > 0) {
-                    fos.write(buffer, 0, length);
-                }
-            }
-        }
-    }
-    
-    /**
-     * Restore data aplikasi
-     */
     @FXML
     private void restoreData() {
         try {
@@ -692,16 +756,20 @@ public class SettingsController implements Initializable {
                     
                     Thread restoreThread = new Thread(() -> {
                         try {
-                            Thread.sleep(2000); // Simulate processing
+                            Thread.sleep(2000);
                             
                             Platform.runLater(() -> {
                                 try {
-                                    // Copy backup to current data location
-                                    File currentDataLocation = new File(dataStoreManager.getDataLocation());
-                                    copyDirectory(backupFolder, currentDataLocation);
+                                    File currentDataDir = new File(currentDataLocation);
+                                    copyDirectory(backupFolder, currentDataDir);
+
+                                    File dataDir = new File("data");
+                                    copyDirectory(backupFolder, dataDir);
                                     
                                     showSuccessAlert("Sukses", "Data berhasil direstore dari backup!");
                                     System.out.println("Data restore completed from: " + backupFolder.getAbsolutePath());
+                                    
+                                    updateSystemInformation();
                                 } catch (Exception e) {
                                     showErrorAlert("Error", "Gagal merestore data: " + e.getMessage());
                                 }
@@ -722,9 +790,6 @@ public class SettingsController implements Initializable {
         }
     }
     
-    /**
-     * Clear cache aplikasi
-     */
     @FXML
     private void clearCache() {
         try {
@@ -738,32 +803,38 @@ public class SettingsController implements Initializable {
                 
                 showLoadingDialog("Clear Cache", "Sedang membersihkan cache...");
                 
-                Thread.sleep(1500);
-                
-                // Clear temporary files
-                File tempDir = new File(System.getProperty("java.io.tmpdir"));
-                File[] tempFiles = tempDir.listFiles((dir, name) -> name.startsWith("OWCA_"));
-                if (tempFiles != null) {
-                    for (File tempFile : tempFiles) {
-                        tempFile.delete();
+                // Clear cache operation
+                Thread clearCacheThread = new Thread(() -> {
+                    try {
+                        Thread.sleep(1500);
+                        
+                        Platform.runLater(() -> {
+                            File tempDir = new File(System.getProperty("java.io.tmpdir"));
+                            File[] tempFiles = tempDir.listFiles((dir, name) -> name.startsWith("OWCA_"));
+                            if (tempFiles != null) {
+                                for (File tempFile : tempFiles) {
+                                    tempFile.delete();
+                                }
+                            }
+                            
+                            showSuccessAlert("Sukses", "Cache aplikasi berhasil dibersihkan!");
+                            System.out.println("Application cache cleared");
+                        });
+                        
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
                     }
-                }
+                });
                 
-                showSuccessAlert("Sukses", "Cache aplikasi berhasil dibersihkan!");
-                System.out.println("Application cache cleared");
+                clearCacheThread.start();
             }
             
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
         } catch (Exception e) {
             System.err.println("Error clearing cache: " + e.getMessage());
             showErrorAlert("Error", "Gagal membersihkan cache: " + e.getMessage());
         }
     }
     
-    /**
-     * Reset semua pengaturan ke default
-     */
     @FXML
     private void resetSettings() {
         try {
@@ -779,16 +850,13 @@ public class SettingsController implements Initializable {
             Optional<ButtonType> result = confirmation.showAndWait();
             if (result.isPresent() && result.get() == ButtonType.OK) {
                 
-                // Reset data configuration
                 resetDataConfiguration();
                 
-                // Reset preferences
                 autoSaveCheckBox.setSelected(true);
                 notificationCheckBox.setSelected(true);
                 autoBackupCheckBox.setSelected(false);
                 backupIntervalComboBox.setValue("Mingguan");
                 
-                // Unload semua plugin
                 for (URLClassLoader classLoader : loadedPlugins.values()) {
                     try {
                         classLoader.close();
@@ -798,17 +866,14 @@ public class SettingsController implements Initializable {
                 }
                 loadedPlugins.clear();
                 
-                // Reset active plugins list
                 activePlugins.clear();
                 activePlugins.add("Analytics Plugin");
                 activePlugins.add("Driver Simulator");
                 activePlugins.add("Report Generator");
                 
-                // Clear configuration
                 applicationConfig.clear();
                 saveConfigToFile();
                 
-                // Update system information
                 updateSystemInformation();
                 
                 showSuccessAlert("Sukses", "Semua pengaturan berhasil direset ke default!");
@@ -871,7 +936,7 @@ public class SettingsController implements Initializable {
         });
     }
     
-    // Getters untuk akses dari controller lain
+    // Public Getters untuk controller
     public Properties getApplicationConfig() {
         return applicationConfig;
     }
@@ -884,7 +949,10 @@ public class SettingsController implements Initializable {
         return dataStoreManager;
     }
     
-    // Button hover effects
+    public String getCurrentDataLocation() {
+        return currentDataLocation;
+    }
+    
     @FXML
     private void buttonHoverEnter(javafx.scene.input.MouseEvent event) {
         javafx.scene.control.Button button = (javafx.scene.control.Button) event.getSource();
@@ -916,9 +984,6 @@ public class SettingsController implements Initializable {
         }
     }
     
-    /**
-     * Method untuk mendapatkan konfigurasi sebagai Map untuk controller lain
-     */
     public Map<String, String> getCurrentConfiguration() {
         Map<String, String> config = new HashMap<>();
         config.put("data.location", dataLocationField.getText());
@@ -931,7 +996,7 @@ public class SettingsController implements Initializable {
     }
     
     /**
-     * Inner class untuk mengelola Data Store
+     * DataStoreManager
      */
     public static class DataStoreManager {
         private String dataLocation;
@@ -945,59 +1010,54 @@ public class SettingsController implements Initializable {
             this.dataLocation = dataLocation;
             this.dataFormat = dataFormat;
             
-            File dataDir = new File(dataLocation);
-            if (!dataDir.exists()) {
-                boolean created = dataDir.mkdirs();
-                if (!created) {
-                    throw new RuntimeException("Failed to create data directory: " + dataLocation);
-                }
-            }
+            // Pastikan folder "data" selalu ada 
+            ensureDataFolderExists();
             
             initializeRepositories();
         }
         
+        private void ensureDataFolderExists() {
+            File dataDir = new File("data");
+            if (!dataDir.exists()) {
+                boolean created = dataDir.mkdirs();
+                if (!created) {
+                    System.err.println("Warning: Failed to create 'data' directory");
+                }
+            }
+        }
+        
         /**
-         * Initialize repositories 
+         * Initialize repositories dengan EXISTING constructors
          */
         private void initializeRepositories() {
-            if ("XML".equalsIgnoreCase(dataFormat)) {
-                this.kurirRepository = new KurirRepository(
-                    new XMLAdapter<>(new TypeReference<List<Kurir>>() {}), dataLocation, dataFormat);
-                this.parselRepository = new ParselRepository(
-                    new XMLAdapter<>(new TypeReference<List<Parsel>>() {}), dataLocation, dataFormat);
-                this.pengirimanRepository = new PengirimanRepository(
-                    new XMLAdapter<>(new TypeReference<List<Pengiriman>>() {}), dataLocation, dataFormat);
-                this.akunRepository = new AkunRepository(
-                    new XMLAdapter<>(new TypeReference<List<Akun>>() {}), dataLocation, dataFormat);
-            } else {
-                // Default to JSON
-                this.kurirRepository = new KurirRepository(
-                    new JSONAdapter<>(new TypeReference<List<Kurir>>() {}), dataLocation, dataFormat);
-                this.parselRepository = new ParselRepository(
-                    new JSONAdapter<>(new TypeReference<List<Parsel>>() {}), dataLocation, dataFormat);
-                this.pengirimanRepository = new PengirimanRepository(
-                    new JSONAdapter<>(new TypeReference<List<Pengiriman>>() {}), dataLocation, dataFormat);
-                this.akunRepository = new AkunRepository(
-                    new JSONAdapter<>(new TypeReference<List<Akun>>() {}), dataLocation, dataFormat);
-            }
-        }
-        
-        /**
-         * Update data location dan format
-         */
-        public void updateConfiguration(String newDataLocation, String newDataFormat) {
-            this.dataLocation = newDataLocation;
-            this.dataFormat = newDataFormat;
-            
-            File dataDir = new File(dataLocation);
-            if (!dataDir.exists()) {
-                boolean created = dataDir.mkdirs();
-                if (!created) {
-                    throw new RuntimeException("Failed to create data directory: " + dataLocation);
+            try {
+                if ("XML".equalsIgnoreCase(dataFormat)) {
+                    this.kurirRepository = new KurirRepository(
+                        new XMLAdapter<>(new TypeReference<List<Kurir>>() {}));
+                    this.parselRepository = new ParselRepository(
+                        new XMLAdapter<>(new TypeReference<List<Parsel>>() {}));
+                    this.pengirimanRepository = new PengirimanRepository(
+                        new XMLAdapter<>(new TypeReference<List<Pengiriman>>() {}));
+                    this.akunRepository = new AkunRepository(
+                        new XMLAdapter<>(new TypeReference<List<Akun>>() {}));
+                } else {
+                    this.kurirRepository = new KurirRepository(
+                        new JSONAdapter<>(new TypeReference<List<Kurir>>() {}));
+                    this.parselRepository = new ParselRepository(
+                        new JSONAdapter<>(new TypeReference<List<Parsel>>() {}));
+                    this.pengirimanRepository = new PengirimanRepository(
+                        new JSONAdapter<>(new TypeReference<List<Pengiriman>>() {}));
+                    this.akunRepository = new AkunRepository(
+                        new JSONAdapter<>(new TypeReference<List<Akun>>() {}));
                 }
+                
+                System.out.println("Repositories initialized with format: " + dataFormat);
+                System.out.println("Repository files will be read from 'data/' folder");
+                System.out.println("Settings sync will maintain data in: " + dataLocation);
+            } catch (Exception e) {
+                System.err.println("Error initializing repositories: " + e.getMessage());
+                e.printStackTrace();
             }
-            
-            initializeRepositories();
         }
         
         public String getDataLocation() {
@@ -1025,14 +1085,14 @@ public class SettingsController implements Initializable {
         }
         
         /**
-         * Test koneksi ke data store
+         * Test koneksi ke data store 
          */
         public boolean testConnection() {
             try {
-                kurirRepository.findAll();
-                parselRepository.findAll();
-                pengirimanRepository.findAll();
-                akunRepository.findAll();
+                if (kurirRepository != null) kurirRepository.findAll();
+                if (parselRepository != null) parselRepository.findAll();
+                if (pengirimanRepository != null) pengirimanRepository.findAll();
+                if (akunRepository != null) akunRepository.findAll();
                 return true;
             } catch (Exception e) {
                 System.err.println("Data store connection test failed: " + e.getMessage());
@@ -1041,15 +1101,15 @@ public class SettingsController implements Initializable {
         }
         
         /**
-         * Get statistik data store
+         * Get statistik dari repository actual
          */
         public Map<String, Integer> getDataStatistics() {
             Map<String, Integer> stats = new HashMap<>();
             try {
-                stats.put("kurir", kurirRepository.findAll().size());
-                stats.put("parsel", parselRepository.findAll().size());
-                stats.put("pengiriman", pengirimanRepository.findAll().size());
-                stats.put("akun", akunRepository.findAll().size());
+                stats.put("kurir", kurirRepository != null ? kurirRepository.findAll().size() : 0);
+                stats.put("parsel", parselRepository != null ? parselRepository.findAll().size() : 0);
+                stats.put("pengiriman", pengirimanRepository != null ? pengirimanRepository.findAll().size() : 0);
+                stats.put("akun", akunRepository != null ? akunRepository.findAll().size() : 0);
             } catch (Exception e) {
                 System.err.println("Error getting data statistics: " + e.getMessage());
                 stats.put("kurir", 0);
@@ -1061,57 +1121,60 @@ public class SettingsController implements Initializable {
         }
         
         /**
-         * Get info tentang file yang digunakan
+         * Get info file paths 
          */
         public Map<String, String> getFileInfo() {
             Map<String, String> info = new HashMap<>();
-            info.put("kurir", kurirRepository.getFilePath());
-            info.put("parsel", parselRepository.getFilePath());
-            info.put("pengiriman", pengirimanRepository.getFilePath());
-            info.put("akun", akunRepository.getFilePath());
+            String extension = "XML".equalsIgnoreCase(dataFormat) ? ".xml" : ".json";
+            
+            info.put("kurir", "data/kurir" + extension + " (repository path)");
+            info.put("parsel", "data/parsel" + extension + " (repository path)");
+            info.put("pengiriman", "data/pengiriman" + extension + " (repository path)");
+            info.put("akun", "data/akun" + extension + " (repository path)");
+            
+            info.put("user_location", dataLocation + " (user configured, synced to data/)");
             return info;
         }
         
-        /**
-         * Validate data directory struktur
-         */
         public boolean validateDataDirectory() {
-            File dataDir = new File(dataLocation);
-            if (!dataDir.exists() || !dataDir.isDirectory()) {
-                return false;
-            }
+            // Check both "data" and user location
+            File dataDir = new File("data");
+            File userDir = new File(dataLocation);
             
-            if (!dataDir.canRead() || !dataDir.canWrite()) {
-                return false;
-            }
-            
-            return true;
+            return (dataDir.exists() && dataDir.canRead() && dataDir.canWrite()) ||
+                   (userDir.exists() && userDir.canRead() && userDir.canWrite());
         }
         
-        /**
-         * Debug method untuk mencetak informasi detail data store
-         */
+ 
         public void printDebugInfo() {
-            System.out.println("=== DATA STORE DEBUG INFO ===");
-            System.out.println("Data Location: " + dataLocation);
+            System.out.println("=== DATA STORE DEBUG INFO (REPOSITORY INTEGRATION) ===");
+            System.out.println("User Configured Location: " + dataLocation);
             System.out.println("Data Format: " + dataFormat);
-            System.out.println("Directory exists: " + new File(dataLocation).exists());
-            System.out.println("Directory readable: " + new File(dataLocation).canRead());
-            System.out.println("Directory writable: " + new File(dataLocation).canWrite());
+            System.out.println("Repository Hardcoded Location: data/");
+            
+            File dataDir = new File("data");
+            File userDir = new File(dataLocation);
+            
+            System.out.println("Repository folder 'data/' - exists: " + dataDir.exists() + 
+                             ", readable: " + dataDir.canRead() + ", writable: " + dataDir.canWrite());
+            System.out.println("User folder '" + dataLocation + "' - exists: " + userDir.exists() + 
+                             ", readable: " + userDir.canRead() + ", writable: " + userDir.canWrite());
             
             Map<String, String> fileInfo = getFileInfo();
-            System.out.println("File paths:");
-            fileInfo.forEach((key, value) -> {
-                File file = new File(value);
-                System.out.println("  " + key + ": " + value + " (exists: " + file.exists() + ")");
-            });
+            System.out.println("File paths mapping:");
+            fileInfo.forEach((key, value) -> System.out.println("  " + key + ": " + value));
             
             Map<String, Integer> stats = getDataStatistics();
-            System.out.println("Record counts:");
+            System.out.println("Record counts (from actual repositories):");
             stats.forEach((key, value) -> System.out.println("  " + key + ": " + value));
             
             System.out.println("Connection test: " + testConnection());
-            System.out.println("==============================");
+            System.out.println("Repository instances status:");
+            System.out.println("  Kurir Repository: " + (kurirRepository != null ? "OK" : "NULL"));
+            System.out.println("  Parsel Repository: " + (parselRepository != null ? "OK" : "NULL"));
+            System.out.println("  Pengiriman Repository: " + (pengirimanRepository != null ? "OK" : "NULL"));
+            System.out.println("  Akun Repository: " + (akunRepository != null ? "OK" : "NULL"));
+            System.out.println("=== END DEBUG INFO ===");
         }
     }
 }

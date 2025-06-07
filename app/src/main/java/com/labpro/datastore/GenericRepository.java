@@ -6,22 +6,13 @@ import java.util.List;
 
 public abstract class GenericRepository<T> implements Repository<T> {
     protected final DataAdapter<List<T>> adapter;
-    protected String filePath;
+    protected final String filePath;
 
     public GenericRepository(DataAdapter<List<T>> adapter, String filePath) {
         assert adapter != null : "Adapter tidak boleh null";
         assert filePath != null : "File path tidak boleh null";
         this.adapter = adapter;
         this.filePath = filePath;
-    }
-    
-    public void updateFilePath(String newPath) {
-        assert newPath != null : "New path tidak boleh null";
-        this.filePath = newPath;
-    }
-    
-    public String getFilePath() {
-        return filePath;
     }
 
     @Override
@@ -32,7 +23,7 @@ public abstract class GenericRepository<T> implements Repository<T> {
             all.add(entity);
             adapter.write(all, filePath);
         } catch (IOException e) {
-            throw new RuntimeException("Error saving entity: " + e.getMessage(), e);
+            throw new RuntimeException(e);
         }
     }
 
@@ -45,7 +36,7 @@ public abstract class GenericRepository<T> implements Repository<T> {
                 .findFirst()
                 .orElse(null);
         } catch (IOException e) {
-            throw new RuntimeException("Error finding entity by ID: " + e.getMessage(), e);
+            throw new RuntimeException(e);
         }
     }
 
@@ -54,7 +45,7 @@ public abstract class GenericRepository<T> implements Repository<T> {
         try {
             return loadAll();
         } catch (IOException e) {
-            throw new RuntimeException("Error loading all entities: " + e.getMessage(), e);
+            throw new RuntimeException(e);
         }
     }
 
@@ -76,7 +67,7 @@ public abstract class GenericRepository<T> implements Repository<T> {
             all.set(idx, entity);
             adapter.write(all, filePath);
         } catch (IOException e) {
-            throw new RuntimeException("Error updating entity: " + e.getMessage(), e);
+            throw new RuntimeException(e);
         }
     }
 
@@ -89,7 +80,7 @@ public abstract class GenericRepository<T> implements Repository<T> {
             assert removed : "Entity dengan ID " + id + " tidak ditemukan";
             adapter.write(all, filePath);
         } catch (IOException e) {
-            throw new RuntimeException("Error deleting entity: " + e.getMessage(), e);
+            throw new RuntimeException(e);
         }
     }
 
