@@ -8,15 +8,14 @@
     "pathDokumenPajak" : "www.zimbabwe.com"
   },
   "logStatus" : [ {
+    "status" : "Diproses",
+    "timestamp" : "2025-06-04T17:23:10.096253715"
+  }, {
     "status" : "Menunggu",
     "timestamp" : "2025-06-04T17:09:10.631555422"
   }, {
-
     "status" : "Dikirim",
     "timestamp" : "2025-06-06T00:26:17.23906275"
-  }, {
-    "status" : "Diproses",
-    "timestamp" : "2025-06-04T17:23:10.096253715"
   } ],
   "kurir" : {
     "id" : "K003",
@@ -25,9 +24,12 @@
     "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
     "tanggalLahir" : "1990-05-15",
     "jenisKendaraan" : "Motor",
-    "umur" : 35
+    "username" : null,
+    "password" : null,
+    "umur" : 35,
+    "deleted" : false,
+    "admin" : false
   },
-
   "status" : "Dikirim",
   "tanggalPembuatan" : "2025-06-04T17:09:10.63151929",
   "tanggalDiperbarui" : "2025-06-06T00:26:17.23902609",
@@ -53,7 +55,11 @@
     "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
     "tanggalLahir" : "1995-12-01",
     "jenisKendaraan" : "Sepeda",
-    "umur" : 29
+    "username" : null,
+    "password" : null,
+    "umur" : 29,
+    "deleted" : false,
+    "admin" : false
   },
   "status" : "Gagal",
   "tanggalPembuatan" : "2025-06-06T15:43:42.575105",
@@ -70,10 +76,9 @@
     "beratGram" : 2500,
     "jenisBarang" : "Pakaian",
     "status" : "Registered",
-    "registered" : true,
-    "dimensiFormatted" : "50x30x20 cm"
+    "dimensiFormatted" : "50x30x20 cm",
+    "registered" : true
   }, {
-
     "id" : "P001",
     "panjangCm" : 30,
     "lebarCm" : 20,
@@ -81,8 +86,8 @@
     "beratGram" : 1500,
     "jenisBarang" : "Elektronik",
     "status" : "Registered",
-    "registered" : true,
-    "dimensiFormatted" : "30x20x10 cm"
+    "dimensiFormatted" : "30x20x10 cm",
+    "registered" : true
   } ]
 }, {
   "id" : "PENG-2025-02",
@@ -101,7 +106,11 @@
     "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
     "tanggalLahir" : "1990-05-15",
     "jenisKendaraan" : "Motor",
-    "umur" : 35
+    "username" : null,
+    "password" : null,
+    "umur" : 35,
+    "deleted" : false,
+    "admin" : false
   },
   "status" : "Menunggu",
   "tanggalPembuatan" : "2025-06-06T12:57:32.5680788",
@@ -118,7 +127,7 @@
     "beratGram" : 5000,
     "jenisBarang" : "Furniture",
     "status" : "Registered",
-    "registered" : true,
-    "dimensiFormatted" : "60x40x30 cm"
+    "dimensiFormatted" : "60x40x30 cm",
+    "registered" : true
   } ]
 } ]

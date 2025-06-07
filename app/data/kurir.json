@@ -1,16 +1,4 @@
 [ {
-  "id" : "K004",
-  "nama" : "Dewi Lestari",
-  "jenisKelamin" : "Female",
-  "fotoPath" : "src/main/resources/image/icon - Copy (2).png",
-  "tanggalLahir" : "1995-12-01",
-  "jenisKendaraan" : "Sepeda",
-  "username" : null,
-  "password" : null,
-  "umur" : 29,
-  "deleted" : false,
-  "admin" : false
-}, {
   "id" : "K005",
   "nama" : "agus",
   "jenisKelamin" : "Male",
@@ -19,19 +7,7 @@
   "jenisKendaraan" : "mobil",
   "username" : "agus123",
   "password" : "agusganteng",
-  "umur" : 4,
+  "admin" : false,
   "deleted" : false,
-  "admin" : false
-}, {
-  "id" : "K006",
-  "nama" : "ZxDADAS",
-  "jenisKelamin" : "Male",
-  "fotoPath" : "/mnt/c/Users/ASUS/Downloads/4.2.jpeg",
-  "tanggalLahir" : "2019-06-26",
-  "jenisKendaraan" : "MOBIL",
-  "username" : "agus123WERQW",
-  "password" : "DASADSADASDAS",
-  "umur" : 5,
-  "deleted" : false,
-  "admin" : false
+  "umur" : 4
 } ]
