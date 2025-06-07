@@ -26,8 +26,8 @@
   "beratGram" : 2000,
   "jenisBarang" : "Buku",
   "status" : "Registered",
-  "dimensiFormatted" : "40x25x15 cm",
-  "registered" : true
+  "registered" : true,
+  "dimensiFormatted" : "40x25x15 cm"
 }, {
   "id" : "P004",
   "panjangCm" : 60,
@@ -45,8 +45,8 @@
   "tinggiCm" : 10,
   "beratGram" : 800,
   "jenisBarang" : "Mainan",
-  "status" : "Unregistered",
-  "registered" : false,
+  "status" : "Registered",
+  "registered" : true,
   "dimensiFormatted" : "20x15x10 cm"
 }, {
   "id" : "2",
