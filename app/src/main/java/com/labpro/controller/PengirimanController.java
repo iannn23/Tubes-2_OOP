@@ -32,6 +32,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.labpro.datastore.DataAdapter;
 import com.labpro.datastore.JSONAdapter;
 import com.labpro.datastore.PengirimanRepository;
+import com.labpro.model.Parsel;
 import com.labpro.model.Pengiriman;
 import com.labpro.model.Status;
 import com.labpro.model.SearchSystem.Specification;
@@ -231,6 +232,10 @@ public class PengirimanController implements Initializable {
                 DataAdapter<List<Pengiriman>> pengirimanAdapter = new JSONAdapter<>(new TypeReference<List<Pengiriman>>() {});
                 PengirimanRepository pengirimanRepo = new PengirimanRepository(pengirimanAdapter);
                 pengirimanRepo.delete(p.getId());
+                List<Parsel> parselList = p.getListParsel();
+                for (Parsel parsel : parselList) {
+                    parsel.setStatus("Unregistered");
+                }
                 refreshList();
             }
         });
@@ -239,6 +244,7 @@ public class PengirimanController implements Initializable {
         btnDetail.getStyleClass().add("icon-button");
         btnEdit.getStyleClass().add("icon-button");
         btnEdit.setDisable(p.getStatus().toString()==Status.Tiba_Di_Tujuan.toString() || p.getStatus().toString()==Status.Gagal.toString() || p.getStatus().toString()==Status.Dikirim.toString());
+        btnDelete.setDisable(p.getStatus().toString()==Status.Tiba_Di_Tujuan.toString() || p.getStatus().toString()==Status.Gagal.toString() || p.getStatus().toString()==Status.Dikirim.toString());
         btnDelete.getStyleClass().add("icon-button");
         HBox buttonBar = new HBox(btnDetail, btnEdit, btnDelete);
         buttonBar.setStyle("-fx-alignment: center; -fx-spacing: 15; -fx-padding: 0 0 0 30;");

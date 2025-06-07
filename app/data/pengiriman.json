@@ -82,4 +82,47 @@
     "dimensiFormatted" : "60x40x30 cm",
     "registered" : true
   } ]
+}, {
+  "id" : "PENG-2025-03",
+  "noResi" : "RESI-003-07062025",
+  "tujuan" : "Jakarta",
+  "tipe" : "Domestik",
+  "customInfo" : null,
+  "logStatus" : [ {
+    "status" : "Dikirim",
+    "timestamp" : "2025-06-07T19:06:37.627702205"
+  }, {
+    "status" : "Menunggu_Kurir",
+    "timestamp" : "2025-06-07T19:06:27.176115695"
+  }, {
+    "status" : "Menunggu",
+    "timestamp" : "2025-06-07T19:06:06.263216201"
+  } ],
+  "kurir" : {
+    "id" : "K003",
+    "nama" : "Budi Santoso",
+    "jenisKelamin" : "Male",
+    "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
+    "tanggalLahir" : "1990-05-15",
+    "jenisKendaraan" : "Motor",
+    "umur" : 35
+  },
+  "status" : "Dikirim",
+  "tanggalPembuatan" : "2025-06-07T19:06:06.263194603",
+  "tanggalDiperbarui" : "2025-06-07T19:06:37.627683735",
+  "namaPengirim" : "TheThanus",
+  "noTelpPengirim" : "3929384904",
+  "namaPenerima" : "TheThanos",
+  "noTelpPenerima" : "10938493480",
+  "listParsel" : [ {
+    "id" : "P005",
+    "panjangCm" : 20,
+    "lebarCm" : 15,
+    "tinggiCm" : 10,
+    "beratGram" : 800,
+    "jenisBarang" : "Mainan",
+    "status" : "Registered",
+    "dimensiFormatted" : "20x15x10 cm",
+    "registered" : true
+  } ]
 } ]
