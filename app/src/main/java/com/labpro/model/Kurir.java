@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.Period;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import lombok.Getter;
 import lombok.Setter;
 
@@ -142,4 +143,15 @@ public class Kurir {
     public int hashCode() {
         return id.hashCode();
     }
+
+    private boolean isDeleted = false;
+
+    public boolean isDeleted() {
+        return isDeleted;
+    }      
+
+    public void setDeleted(boolean deleted) {
+        this.isDeleted = deleted;
+    }
+
 }
