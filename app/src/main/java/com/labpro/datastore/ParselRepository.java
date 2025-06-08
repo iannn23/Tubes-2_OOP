@@ -5,6 +5,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.labpro.model.Parsel;
+import lombok.Getter;
+
+@Getter
 
 public class ParselRepository extends GenericRepository<Parsel> {
     private static final String DEFAULT_PATH = "data/parsel.json";
@@ -74,5 +77,9 @@ public class ParselRepository extends GenericRepository<Parsel> {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public List<Parsel> getParselList() {
+        return new ArrayList<>(parselList);
     }
 }

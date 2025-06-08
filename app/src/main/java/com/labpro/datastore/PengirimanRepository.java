@@ -5,6 +5,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.labpro.model.Pengiriman;
+import lombok.Getter;
+
+@Getter
 
 public class PengirimanRepository extends GenericRepository<Pengiriman> {
     private static final String DEFAULT_PATH = "data/pengiriman.json";
@@ -72,5 +75,9 @@ public class PengirimanRepository extends GenericRepository<Pengiriman> {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public List<Pengiriman> getPengirimanList() {
+        return new ArrayList<>(pengirimanList);
     }
 }

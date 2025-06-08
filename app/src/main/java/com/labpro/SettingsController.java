@@ -11,9 +11,21 @@ import javafx.stage.Stage;
 
 import java.io.File;
 import java.net.URL;
+import java.net.URLClassLoader;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
+import java.util.jar.JarEntry;
+import java.util.jar.JarFile;
+import java.lang.reflect.*;
+
+import com.labpro.model.Pengiriman;
+import com.labpro.model.Kurir;
+import com.labpro.model.Parsel;
+import com.labpro.plugin.Plugin;
+import com.labpro.plugin.PluginContext;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.labpro.datastore.*;
 
 public class SettingsController implements Initializable {
 
@@ -263,48 +275,82 @@ public class SettingsController implements Initializable {
     /**
      * Load plugin yang dipilih (DUMMY)
      */
-    @FXML
+   @FXML
     private void loadPlugin() {
-        try {
-            String pluginPath = pluginFileField.getText().trim();
-            
-            if (pluginPath.isEmpty()) {
-                showWarningAlert("Peringatan", "Silakan pilih file plugin JAR terlebih dahulu!");
-                return;
-            }
-            
-            File pluginFile = new File(pluginPath);
-            if (!pluginFile.exists() || !pluginFile.isFile()) {
-                showErrorAlert("Error", "File plugin tidak ditemukan atau tidak valid!");
-                return;
-            }
-            
-            if (!pluginPath.toLowerCase().endsWith(".jar")) {
-                showErrorAlert("Error", "File harus berformat .jar!");
-                return;
-            }
-            
-            String pluginName = pluginFile.getName().replace(".jar", "");
-            
-            showLoadingDialog("Loading Plugin", "Sedang memuat plugin " + pluginName + "...");
+        String pluginPath = pluginFileField.getText().trim();
+        if (pluginPath.isEmpty()) {
+            showWarningAlert("Peringatan", "Silakan pilih file plugin JAR terlebih dahulu!");
+            return;
+        }
 
-            Thread.sleep(2000);
+        File pluginFile = new File(pluginPath);
+        if (!pluginFile.exists() || !pluginFile.isFile() || !pluginPath.toLowerCase().endsWith(".jar")) {
+            showErrorAlert("Error", "File plugin tidak ditemukan atau formatnya tidak valid (.jar)!");
+            return;
+        }
+
+        try {
+            // 1. Buat ClassLoader untuk membaca JAR eksternal.
+            URL[] urls = { pluginFile.toURI().toURL() };
+            URLClassLoader classLoader = new URLClassLoader(urls, getClass().getClassLoader());
+
+            boolean pluginFound = false;
+            try (JarFile jarFile = new JarFile(pluginFile)) {
+                Enumeration<JarEntry> entries = jarFile.entries();
+                while (entries.hasMoreElements()) {
+                    JarEntry entry = entries.nextElement();
+                    if (entry.isDirectory() || !entry.getName().endsWith(".class")) {
+                        continue;
+                    }
+                    
+                    String className = entry.getName().replace('/', '.').replace(".class", "");
+
+                    Class<?> loadedClass = classLoader.loadClass(className);
+
+                    if (Plugin.class.isAssignableFrom(loadedClass) && !loadedClass.isInterface()) {
+
+                        Plugin plugin = (Plugin) loadedClass.getDeclaredConstructor().newInstance();
+
+                        // load setiap list
+                        DataAdapter<List<Kurir>> adapter = new JSONAdapter<>(new TypeReference<List<Kurir>>() {});
+                        KurirRepository kurirRepo = new KurirRepository(adapter);
+                        DataAdapter<List<Pengiriman>> pengirimanAdapter = new JSONAdapter<>(new TypeReference<List<Pengiriman>>() {});
+                        PengirimanRepository pengirimanRepo = new PengirimanRepository(pengirimanAdapter);
+                        DataAdapter<List<Parsel>> parselAdapter = new JSONAdapter<>(new TypeReference<List<Parsel>>() {});
+                        ParselRepository parselRepo = new ParselRepository(parselAdapter);
+
+
+                        PluginContext context = new PluginContext(
+                            (Stage) pluginFileField.getScene().getWindow(),
+                            pengirimanRepo.getPengirimanList(),
+                            kurirRepo.getKurirList(),
+                            parselRepo.getParselList()
+                        );
+
+                        plugin.onEnable(context);
+                        
+                        // Logika untuk menyimpan dan menampilkan plugin yang aktif...
+                        activePlugins.add(plugin.getName());
+                        updateSystemInformation();
+                        showSuccessAlert("Sukses", "Plugin '" + plugin.getName() + "' berhasil dimuat!");
+                        
+                        pluginFound = true;
+                        break; 
+                    }
+                }
+            }
             
-            activePlugins.add(pluginName + " Plugin");
+            if (!pluginFound) {
+                showErrorAlert("Error", "Tidak ditemukan kelas implementasi Plugin yang valid di dalam JAR.");
+            }
             
             pluginFileField.clear();
-            
-            // Update system information
-            updateSystemInformation();
-            
-            showSuccessAlert("Sukses", "Plugin '" + pluginName + "' berhasil dimuat!");
-            System.out.println("Plugin loaded successfully: " + pluginName);
-            
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
+
         } catch (Exception e) {
-            System.err.println("Error loading plugin: " + e.getMessage());
-            showErrorAlert("Error", "Gagal memuat plugin: " + e.getMessage());
+            e.printStackTrace();
+            // Ambil pesan dari penyebab utamanya jika ada
+            String errorMessage = e.getCause() != null ? e.getCause().getMessage() : e.getMessage();
+            showErrorAlert("Gagal memuat plugin", errorMessage);
         }
     }
     

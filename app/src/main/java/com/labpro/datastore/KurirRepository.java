@@ -3,8 +3,10 @@ package com.labpro.datastore;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-
 import com.labpro.model.Kurir;
+import lombok.Getter;
+
+@Getter
 
 public class KurirRepository extends GenericRepository<Kurir> {
     private static final String DEFAULT_PATH = "data/kurir.json";
@@ -74,5 +76,9 @@ public class KurirRepository extends GenericRepository<Kurir> {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public List<Kurir> getKurirList() {
+        return new ArrayList<>(kurirList);
     }
 }
