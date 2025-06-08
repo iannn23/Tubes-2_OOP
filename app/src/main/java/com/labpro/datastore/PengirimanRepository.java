@@ -10,7 +10,7 @@ import lombok.Getter;
 @Getter
 
 public class PengirimanRepository extends GenericRepository<Pengiriman> {
-    private static final String DEFAULT_PATH = "data/pengiriman.json";
+    private static String DEFAULT_PATH = "data/pengiriman.json";
     private static List<Pengiriman> pengirimanList;
 
     public PengirimanRepository(DataAdapter<List<Pengiriman>> adapter) {

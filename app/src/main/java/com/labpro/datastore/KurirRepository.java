@@ -12,7 +12,7 @@ import lombok.Getter;
 @Getter
 
 public class KurirRepository extends GenericRepository<Kurir> {
-    private static final String DEFAULT_PATH = "data/kurir.json";
+    private static String DEFAULT_PATH = "data/kurir.json";
     private static List<Kurir> kurirList;
 
 

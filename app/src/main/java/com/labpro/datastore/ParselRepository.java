@@ -10,7 +10,7 @@ import lombok.Getter;
 @Getter
 
 public class ParselRepository extends GenericRepository<Parsel> {
-    private static final String DEFAULT_PATH = "data/parsel.json";
+    private static String DEFAULT_PATH = "data/parsel.json";
     private static List<Parsel> parselList;
 
     public ParselRepository(DataAdapter<List<Parsel>> adapter) {
