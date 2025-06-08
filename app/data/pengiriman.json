@@ -107,7 +107,11 @@
     "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
     "tanggalLahir" : "1990-05-15",
     "jenisKendaraan" : "Motor",
-    "umur" : 35
+    "username" : null,
+    "password" : null,
+    "umur" : 35,
+    "deleted" : false,
+    "admin" : false
   },
   "status" : "Dikirim",
   "tanggalPembuatan" : "2025-06-07T19:06:06.263194603",
@@ -202,3 +206,4 @@
     "registered" : true
   } ]
 }]
+
