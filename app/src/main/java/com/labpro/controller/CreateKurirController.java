@@ -83,12 +83,17 @@ public class CreateKurirController {
                if (akunRepo.findByUsername(inputUsername.getText()) != null) {
                   new Alert(Alert.AlertType.WARNING, "Username sudah digunakan.").showAndWait();
                   return;
-               }
+               };
+
+               String saved = inputFotoPath.getText();
+               if (saved.isEmpty()) {
+                  saved = DEFAULT_FOTO_PATH;
+                }
                 Kurir baru = new Kurir(
                     nextId,
                     inputNama.getText(),
                     inputGender.getValue(),
-                    inputFotoPath.getText(),
+                    saved,
                     inputTanggalLahir.getValue(),
                     inputKendaraan.getText()
                 );

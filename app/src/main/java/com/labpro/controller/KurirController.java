@@ -598,6 +598,7 @@ public class KurirController implements Initializable {
                 
                 if (newStatus != null && !newStatus.equals(currentStatus)) {
                     p.setStatus(newStatus);
+                    p.addLogStatus(newStatus);
                     p.setTanggalDiperbarui(LocalDateTime.now());
                     
                     pengirimanRepo.update(p);  

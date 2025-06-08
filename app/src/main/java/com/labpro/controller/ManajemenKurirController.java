@@ -165,6 +165,7 @@ public class ManajemenKurirController implements Initializable {
                 for (Pengiriman p : semuaPengiriman) {
                     if (p.getKurir().getId() != null && p.getKurir().getId().equals(k.getId())) {
                         if (p.getStatus() == Status.Menunggu_Kurir || p.getStatus() == Status.Dikirim) {
+                            p.addLogStatus(Status.Gagal);
                             p.setStatus(Status.Gagal);
                         }
                     }

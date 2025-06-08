@@ -5,23 +5,62 @@
   "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
   "tanggalLahir" : "1992-08-20",
   "jenisKendaraan" : "Mobil",
+  "username" : null,
+  "password" : null,
+  "lastLoginTime" : null,
+  "admin" : false,
+  "deleted" : false,
   "umur" : 32
-},
-{
-  "id" : "K003",
-  "nama" : "Budi Santoso",
-  "jenisKelamin":"Male",
-  "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
-  "tanggalLahir" : "1990-05-15",
-  "jenisKendaraan" : "Motor",
-  "umur" : 34
-},
-{
+}, {
   "id" : "K004",
   "nama" : "Dewi Lestari",
-  "jenisKelamin":"Female",
+  "jenisKelamin" : "Female",
   "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
   "tanggalLahir" : "1995-12-01",
   "jenisKendaraan" : "Sepeda",
-  "umur" : 28
-}]
+  "username" : null,
+  "password" : null,
+  "lastLoginTime" : null,
+  "admin" : false,
+  "deleted" : false,
+  "umur" : 29
+}, {
+  "id" : "K005",
+  "nama" : "Sekartaji",
+  "jenisKelamin" : "Male",
+  "fotoPath" : "src/main/resources/image/1749376448389_user.png",
+  "tanggalLahir" : "2025-06-04",
+  "jenisKendaraan" : "Mobil",
+  "username" : "siKeji",
+  "password" : "123456",
+  "lastLoginTime" : null,
+  "admin" : false,
+  "deleted" : false,
+  "umur" : 0
+}, {
+  "id" : "K006",
+  "nama" : "hehihoheho",
+  "jenisKelamin" : "Male",
+  "fotoPath" : "src/main/resources/image/1749376774534_Cat03.jpg",
+  "tanggalLahir" : "2023-06-12",
+  "jenisKendaraan" : "Buroq",
+  "username" : "agustampan",
+  "password" : "xianying",
+  "lastLoginTime" : null,
+  "admin" : false,
+  "deleted" : false,
+  "umur" : 1
+}, {
+  "id" : "K007",
+  "nama" : "adfasdfd",
+  "jenisKelamin" : "Male",
+  "fotoPath" : "src/main/resources/image/icon - Copy (2).png",
+  "tanggalLahir" : "2024-06-06",
+  "jenisKendaraan" : "adddfd",
+  "username" : "dsfasdf",
+  "password" : "123231233",
+  "lastLoginTime" : null,
+  "admin" : false,
+  "deleted" : false,
+  "umur" : 1
+} ]
