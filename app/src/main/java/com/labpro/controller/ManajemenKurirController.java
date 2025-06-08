@@ -207,7 +207,6 @@ public class ManajemenKurirController implements Initializable {
             Dialog<ButtonType> dialog = new Dialog<>();
             dialog.setTitle("Tambah Kurir");
             dialog.getDialogPane().setContent(pane);
-            dialog.getDialogPane().getButtonTypes().addAll(ButtonType.CLOSE);
             dialog.initModality(Modality.APPLICATION_MODAL);
             dialog.showAndWait();
 
