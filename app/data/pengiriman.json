@@ -6,34 +6,35 @@
   "customInfo" : null,
   "logStatus" : [ {
     "status" : "Menunggu_Kurir",
-    "timestamp" : "2025-06-06T15:43:42.575141"
+    "timestamp" : "2025-06-07T16:29:48.2953895"
   } ],
   "kurir" : {
-    "id" : "K004",
-    "nama" : "Dewi Lestari",
+    "id" : "K002",
+    "nama" : "Siti Nurhaliza",
     "jenisKelamin" : "Female",
     "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
-    "tanggalLahir" : "1995-12-01",
-    "jenisKendaraan" : "Sepeda",
-    "umur" : 29
+    "tanggalLahir" : "1992-08-20",
+    "jenisKendaraan" : "Mobil",
+    "lastLoginTime" : "2025-06-07T16:01:20.0245278",
+    "umur" : 32
   },
-  "status" : "Gagal",
-  "tanggalPembuatan" : "2025-06-06T15:43:42.575105",
-  "tanggalDiperbarui" : "2025-06-06T15:43:54.66263",
-  "namaPengirim" : "farrel",
-  "noTelpPengirim" : "087878473288",
-  "namaPenerima" : "cookies gendut",
-  "noTelpPenerima" : "087637389928",
+  "status" : "Menunggu_Kurir",
+  "tanggalPembuatan" : "2025-06-07T16:29:48.2953895",
+  "tanggalDiperbarui" : "2025-06-07T19:11:08.524109",
+  "namaPengirim" : "natttt",
+  "noTelpPengirim" : "08222222222",
+  "namaPenerima" : "agaga",
+  "noTelpPenerima" : "0822222222222",
   "listParsel" : [ {
-    "id" : "P002",
-    "panjangCm" : 50,
-    "lebarCm" : 30,
-    "tinggiCm" : 20,
-    "beratGram" : 2500,
-    "jenisBarang" : "Pakaian",
+    "id" : "P004",
+    "panjangCm" : 60,
+    "lebarCm" : 40,
+    "tinggiCm" : 30,
+    "beratGram" : 5000,
+    "jenisBarang" : "Furniture",
     "status" : "Registered",
-    "dimensiFormatted" : "50x30x20 cm",
-    "registered" : true
+    "registered" : true,
+    "dimensiFormatted" : "60x40x30 cm"
   }, {
     "id" : "P001",
     "panjangCm" : 30,
@@ -47,30 +48,31 @@
   } ]
 }, {
   "id" : "PENG-2025-02",
-  "noResi" : "RESI-002-06062025",
-  "tujuan" : "jakarta",
+  "noResi" : "RESI-002-07062025",
+  "tujuan" : "Bandung",
   "tipe" : "Domestik",
   "customInfo" : null,
   "logStatus" : [ {
-    "status" : "Menunggu",
-    "timestamp" : "2025-06-06T12:57:32.5680788"
+    "status" : "Menunggu_Kurir",
+    "timestamp" : "2025-06-07T18:43:55.3615992"
   } ],
   "kurir" : {
-    "id" : "K003",
-    "nama" : "Budi Santoso",
-    "jenisKelamin" : "Male",
+    "id" : "K002",
+    "nama" : "Siti Nurhaliza",
+    "jenisKelamin" : "Female",
     "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
-    "tanggalLahir" : "1990-05-15",
-    "jenisKendaraan" : "Motor",
-    "umur" : 35
+    "tanggalLahir" : "1992-08-20",
+    "jenisKendaraan" : "Mobil",
+    "lastLoginTime" : "2025-06-07T16:01:20.0245278",
+    "umur" : 32
   },
-  "status" : "Menunggu",
-  "tanggalPembuatan" : "2025-06-06T12:57:32.5680788",
-  "tanggalDiperbarui" : "2025-06-06T12:57:32.5680788",
-  "namaPengirim" : "Nata",
-  "noTelpPengirim" : "08858582829",
-  "namaPenerima" : "ta",
-  "noTelpPenerima" : "0885858282",
+  "status" : "Menunggu_Kurir",
+  "tanggalPembuatan" : "2025-06-07T18:43:55.3615992",
+  "tanggalDiperbarui" : "2025-06-07T18:43:55.3615992",
+  "namaPengirim" : "sJJTzdj",
+  "noTelpPengirim" : "08888888888",
+  "namaPenerima" : "sjzjt",
+  "noTelpPenerima" : "0888888888",
   "listParsel" : [ {
     "id" : "P004",
     "panjangCm" : 60,

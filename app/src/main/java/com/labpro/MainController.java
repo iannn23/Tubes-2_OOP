@@ -118,25 +118,25 @@ public class MainController implements Initializable {
     }
 
     @FXML
-
     public void loadKurir() throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/HalamanKurir.fxml"));
         Parent pane = loader.load();
         KurirController kurirCtrl = loader.getController();
 
-        DataAdapter<List<Kurir>> adapter =new JSONAdapter<>(new TypeReference<List<Kurir>>() {});
+        DataAdapter<List<Kurir>> adapter = new JSONAdapter<>(new TypeReference<List<Kurir>>() {});
         KurirRepository kurirRepo = new KurirRepository(adapter);
         List<Kurir> kurirs = kurirRepo.findAll();
         Kurir loggedKurir = null;
+        
         for (Kurir k : kurirs) {
             if (k.getId().equals(akunPengguna.getId())) {
-
                 loggedKurir = k;
+                // REMOVED: Login time update di sini - biarkan KurirController yang handle
                 break;
             }
         }
+        
         kurirCtrl.setCurrentCourier(loggedKurir); 
-
 
         contentPane.getChildren().removeIf(node -> node != userDropDown);
         AnchorPane.setTopAnchor(pane, 0.0);

@@ -5,23 +5,24 @@
   "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
   "tanggalLahir" : "1992-08-20",
   "jenisKendaraan" : "Mobil",
+  "lastLoginTime" : "2025-06-07T16:01:20.0245278",
   "umur" : 32
-},
-{
+}, {
   "id" : "K003",
   "nama" : "Budi Santoso",
-  "jenisKelamin":"Male",
+  "jenisKelamin" : "Male",
   "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
   "tanggalLahir" : "1990-05-15",
   "jenisKendaraan" : "Motor",
-  "umur" : 34
-},
-{
+  "lastLoginTime" : null,
+  "umur" : 35
+}, {
   "id" : "K004",
   "nama" : "Dewi Lestari",
-  "jenisKelamin":"Female",
+  "jenisKelamin" : "Female",
   "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
   "tanggalLahir" : "1995-12-01",
   "jenisKendaraan" : "Sepeda",
-  "umur" : 28
-}]
+  "lastLoginTime" : null,
+  "umur" : 29
+} ]
