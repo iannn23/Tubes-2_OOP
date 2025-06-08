@@ -31,7 +31,9 @@ import javafx.fxml.FXMLLoader;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.labpro.datastore.DataAdapter;
 import com.labpro.datastore.JSONAdapter;
+import com.labpro.datastore.ParselRepository;
 import com.labpro.datastore.PengirimanRepository;
+import com.labpro.model.Parsel;
 import com.labpro.model.Pengiriman;
 import com.labpro.model.Status;
 import com.labpro.model.SearchSystem.Specification;
@@ -230,6 +232,16 @@ public class PengirimanController implements Initializable {
             if (alert.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
                 DataAdapter<List<Pengiriman>> pengirimanAdapter = new JSONAdapter<>(new TypeReference<List<Pengiriman>>() {});
                 PengirimanRepository pengirimanRepo = new PengirimanRepository(pengirimanAdapter);
+                List<Parsel> parselList = p.getListParsel();
+                DataAdapter<List<Parsel>> parselAdapter = new JSONAdapter<>(
+                        new TypeReference<List<Parsel>>() {
+                        });
+                ParselRepository parselRepo = new ParselRepository(parselAdapter);
+                for (Parsel parsel : parselList) {
+                    parsel.setStatus("Unregistered");
+                    parselRepo.update(parsel);
+                }
+                
                 pengirimanRepo.delete(p.getId());
                 refreshList();
             }
@@ -238,7 +250,8 @@ public class PengirimanController implements Initializable {
 
         btnDetail.getStyleClass().add("icon-button");
         btnEdit.getStyleClass().add("icon-button");
-        btnEdit.setDisable(p.getStatus().toString()==Status.Tiba_Di_Tujuan.toString() || p.getStatus().toString()==Status.Gagal.toString() || p.getStatus().toString()==Status.Dikirim.toString());
+        // btnEdit.setDisable(p.getStatus().toString()==Status.Tiba_Di_Tujuan.toString() || p.getStatus().toString()==Status.Gagal.toString() || p.getStatus().toString()==Status.Dikirim.toString());
+        btnDelete.setDisable(p.getStatus().toString()==Status.Tiba_Di_Tujuan.toString() || p.getStatus().toString()==Status.Gagal.toString() || p.getStatus().toString()==Status.Dikirim.toString());
         btnDelete.getStyleClass().add("icon-button");
         HBox buttonBar = new HBox(btnDetail, btnEdit, btnDelete);
         buttonBar.setStyle("-fx-alignment: center; -fx-spacing: 15; -fx-padding: 0 0 0 30;");
