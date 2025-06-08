@@ -381,7 +381,7 @@ public class KurirController implements Initializable {
         cmbStatus.setValue(getStatusDisplayText(currentStatus));
     
 
-        ImageView iconEdit = new ImageView(new Image(getClass().getResource("/image/Edit.png").toExternalForm()));
+        ImageView iconEdit = new ImageView(new Image(getClass().getResource("/image/edit.png").toExternalForm()));
         iconEdit.setFitHeight(20);
         iconEdit.setFitWidth(20);
         Button btnEdit = new Button("", iconEdit);

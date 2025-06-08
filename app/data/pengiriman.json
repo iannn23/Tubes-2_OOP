@@ -32,8 +32,8 @@
     "beratGram" : 2500,
     "jenisBarang" : "Pakaian",
     "status" : "Registered",
-    "registered" : true,
-    "dimensiFormatted" : "50x30x20 cm"
+    "dimensiFormatted" : "50x30x20 cm",
+    "registered" : true
   }, {
     "id" : "P001",
     "panjangCm" : 30,
@@ -42,8 +42,8 @@
     "beratGram" : 1500,
     "jenisBarang" : "Elektronik",
     "status" : "Registered",
-    "registered" : true,
-    "dimensiFormatted" : "30x20x10 cm"
+    "dimensiFormatted" : "30x20x10 cm",
+    "registered" : true
   } ]
 }, {
   "id" : "PENG-2025-02",
@@ -79,8 +79,8 @@
     "beratGram" : 5000,
     "jenisBarang" : "Furniture",
     "status" : "Registered",
-    "registered" : true,
-    "dimensiFormatted" : "60x40x30 cm"
+    "dimensiFormatted" : "60x40x30 cm",
+    "registered" : true
   } ]
 }, {
   "id" : "PENG-2025-03",
@@ -89,14 +89,14 @@
   "tipe" : "Domestik",
   "customInfo" : null,
   "logStatus" : [ {
+    "status" : "Menunggu",
+    "timestamp" : "2025-06-07T19:06:06.263216201"
+  }, {
     "status" : "Dikirim",
     "timestamp" : "2025-06-07T19:06:37.627702205"
   }, {
     "status" : "Menunggu_Kurir",
     "timestamp" : "2025-06-07T19:06:27.176115695"
-  }, {
-    "status" : "Menunggu",
-    "timestamp" : "2025-06-07T19:06:06.263216201"
   } ],
   "kurir" : {
     "id" : "K003",
@@ -122,8 +122,8 @@
     "beratGram" : 800,
     "jenisBarang" : "Mainan",
     "status" : "Registered",
-    "registered" : true,
-    "dimensiFormatted" : "20x15x10 cm"
+    "dimensiFormatted" : "20x15x10 cm",
+    "registered" : true
   } ]
 }, {
   "id" : "PENG-2025-04",
@@ -146,7 +146,7 @@
   },
   "status" : "Diproses",
   "tanggalPembuatan" : "2025-06-07T21:55:10.4648537",
-  "tanggalDiperbarui" : "2025-06-07T21:55:10.4648537",
+  "tanggalDiperbarui" : "2025-06-08T13:18:26.995148199",
   "namaPengirim" : "NSHWS",
   "noTelpPengirim" : "08888888846",
   "namaPenerima" : "JSjr",
@@ -159,7 +159,44 @@
     "beratGram" : 22,
     "jenisBarang" : "22",
     "status" : "Registered",
-    "registered" : true,
-    "dimensiFormatted" : "22x22x22 cm"
+    "dimensiFormatted" : "22x22x22 cm",
+    "registered" : true
   } ]
-} ]
+}, {
+  "id" : "PENG-2025-05",
+  "noResi" : "RESI-005-08062025",
+  "tujuan" : "Khayangan",
+  "tipe" : "Domestik",
+  "customInfo" : null,
+  "logStatus" : [ {
+    "status" : "Menunggu_Kurir",
+    "timestamp" : "2025-06-08T12:24:19.41096585"
+  } ],
+  "kurir" : {
+    "id" : "K002",
+    "nama" : "Siti Nurhaliza",
+    "jenisKelamin" : "Female",
+    "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
+    "tanggalLahir" : "1992-08-20",
+    "jenisKendaraan" : "Mobil",
+    "umur" : 32
+  },
+  "status" : "Tiba_Di_Tujuan",
+  "tanggalPembuatan" : "2025-06-08T12:24:19.410955155",
+  "tanggalDiperbarui" : "2025-06-08T12:34:50.720874142",
+  "namaPengirim" : "JekiChen",
+  "noTelpPengirim" : "12345678910",
+  "namaPenerima" : "Joe Bagi",
+  "noTelpPenerima" : "12345678910",
+  "listParsel" : [ {
+    "id" : "1233",
+    "panjangCm" : 23,
+    "lebarCm" : 333,
+    "tinggiCm" : 2121,
+    "beratGram" : 3444,
+    "jenisBarang" : "Elektronik",
+    "status" : "Registered",
+    "dimensiFormatted" : "23x333x2121 cm",
+    "registered" : true
+  } ]
+}]

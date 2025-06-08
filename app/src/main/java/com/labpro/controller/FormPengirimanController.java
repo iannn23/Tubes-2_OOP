@@ -162,6 +162,7 @@ public class FormPengirimanController {
 
     public void handleSimpan() {
         if (pengiriman == null) {
+            System.out.println("Creating new Pengiriman");
                 try {
                     pengiriman = new Pengiriman();
                     pengiriman.setTujuan(fieldTujuan.getText());
@@ -177,8 +178,8 @@ public class FormPengirimanController {
                             .map(Map.Entry::getKey)
                             .collect(Collectors.toList());
 
+                    pengiriman.setListParsel(parcelTerpilih);
                     for (Parsel p : parcelTerpilih) {
-                        pengiriman.getListParsel().add(p);
                         p.setStatus("Registered");
                     }
                     pengiriman.setTanggalPembuatan(LocalDateTime.now());
@@ -212,6 +213,7 @@ public class FormPengirimanController {
                     for (Parsel p : parcelTerpilih) {
                         parselRepo.update(p);
                     }
+                    pengiriman = null;
 
                 } catch (Exception e) {
                     Alert alert = new Alert(Alert.AlertType.ERROR);
@@ -222,6 +224,7 @@ public class FormPengirimanController {
                 } 
         }
         else {
+            System.out.println("Updating Pengiriman: " + pengiriman.getId());
                 try{
                     pengiriman.setTujuan(fieldTujuan.getText());
                     pengiriman.setTipe(comboTipe.getValue());
@@ -235,6 +238,25 @@ public class FormPengirimanController {
                         pengiriman.setStatus(comboStatus.getValue());
                         pengiriman.addLogStatus(comboStatus.getValue());
                     }
+
+                    boolean check = false;
+                    for (Map.Entry<Parsel, BooleanProperty> entry : selectedMap.entrySet()) {
+                        if (entry.getValue().get()) {
+                            check = true;
+                            System.out.println("Parsel " + entry.getKey().getId() + " is selected.");
+                            break;
+                        }
+                    }
+
+                    if (!check) {
+                        Alert alert = new Alert(Alert.AlertType.WARNING);
+                        alert.setTitle("Tidak ada Parsel Terpilih");
+                        alert.setHeaderText("Mohon pilih setidaknya satu parsel.");
+                        alert.setContentText("Anda harus memilih setidaknya satu parsel untuk pengiriman ini.");
+                        alert.showAndWait();
+                        return;
+                    }
+
                     for (Map.Entry<Parsel, BooleanProperty> entry : selectedMap.entrySet()) {
                         Parsel p = entry.getKey();
                         if (entry.getValue().get() && !pengiriman.getListParsel().contains(p)) {
@@ -287,6 +309,7 @@ public class FormPengirimanController {
     public void setPengirimanToUpdate(Pengiriman pengiriman) {
         this.pengiriman = pengiriman;
 
+        System.out.println("Setting pengiriman to update: " + pengiriman.getId());
         fieldNamaPengirim.setText(pengiriman.getNamaPengirim());
         fieldNoTelpPengirim.setText(pengiriman.getNoTelpPengirim());
         fieldNamaPenerima.setText(pengiriman.getNamaPenerima());
@@ -296,6 +319,19 @@ public class FormPengirimanController {
         comboTipe.setValue(pengiriman.getTipe());
         comboStatus.setValue(pengiriman.getStatus());
         comboKurir.setValue(pengiriman.getKurir());
+        if (pengiriman != null && (pengiriman.getStatus().toString() == Status.Tiba_Di_Tujuan.toString()
+                || pengiriman.getStatus().toString() == Status.Gagal.toString()
+                || pengiriman.getStatus().toString() == Status.Dikirim.toString())) {
+            fieldNamaPenerima.setDisable(true);
+            fieldNoTelpPenerima.setDisable(true);
+            fieldNamaPengirim.setDisable(true);
+            fieldNoTelpPengirim.setDisable(true);
+            fieldTujuan.setDisable(true);
+            comboTipe.setDisable(true);
+            comboKurir.setDisable(true);
+            fieldPathDokumenPajak.setDisable(true);
+            tableParcel.setDisable(true);
+        }
         for (Parsel p : pengiriman.getListParsel()) {
             BooleanProperty selected = new SimpleBooleanProperty(true);
             selectedMap.put(p, selected);

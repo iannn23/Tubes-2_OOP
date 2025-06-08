@@ -250,7 +250,7 @@ public class PengirimanController implements Initializable {
 
         btnDetail.getStyleClass().add("icon-button");
         btnEdit.getStyleClass().add("icon-button");
-        btnEdit.setDisable(p.getStatus().toString()==Status.Tiba_Di_Tujuan.toString() || p.getStatus().toString()==Status.Gagal.toString() || p.getStatus().toString()==Status.Dikirim.toString());
+        // btnEdit.setDisable(p.getStatus().toString()==Status.Tiba_Di_Tujuan.toString() || p.getStatus().toString()==Status.Gagal.toString() || p.getStatus().toString()==Status.Dikirim.toString());
         btnDelete.setDisable(p.getStatus().toString()==Status.Tiba_Di_Tujuan.toString() || p.getStatus().toString()==Status.Gagal.toString() || p.getStatus().toString()==Status.Dikirim.toString());
         btnDelete.getStyleClass().add("icon-button");
         HBox buttonBar = new HBox(btnDetail, btnEdit, btnDelete);
