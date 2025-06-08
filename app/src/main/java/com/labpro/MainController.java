@@ -7,6 +7,7 @@ import com.labpro.datastore.DataAdapter;
 import com.labpro.datastore.JSONAdapter;
 import com.labpro.datastore.KurirRepository;
 import com.labpro.model.Kurir;
+import com.labpro.plugin.Plugin;
 
 import javafx.animation.FadeTransition;
 import javafx.application.Platform;
@@ -28,14 +29,18 @@ import java.net.URL;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
+import java.util.Optional;
 import java.util.ResourceBundle;
 import com.labpro.model.Akun;
+import com.labpro.utils.PluginManager;
+import javafx.scene.control.Button;
 
 
 public class MainController implements Initializable {
 
     @FXML private AnchorPane contentPane;
     @FXML private MenuButton userDropDown;
+    @FXML private Button btnPlugin;
 
     // Komponen digital clock untuk interface utama
     @FXML private Label digitalClockLabel;
@@ -47,6 +52,8 @@ public class MainController implements Initializable {
 
     // Komponen loading
     @FXML private ProgressIndicator loadingIndicator;
+
+    private final String TARGET_PLUGIN_NAME = "Analytics";
 
     // Threading untuk digital clock
     private Thread digitalClockThread;
@@ -428,5 +435,92 @@ public class MainController implements Initializable {
         fadeIn.play();
     }
 
+    // Helper method for alerts
+    private void showErrorAlert(String title, String message) {
+        Platform.runLater(() -> {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle(title);
+            alert.setHeaderText(null);
+            alert.setContentText(message);
+            alert.showAndWait();
+        });
+    }
+
+    private void showInformationAlert(String title, String message) {
+        Platform.runLater(() -> {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle(title);
+            alert.setHeaderText(null);
+            alert.setContentText(message);
+            alert.showAndWait();
+        });
+    }
+
+    // Implementasi metode loadPluginPage
+    @FXML
+    private void loadPluginPage() {
+        showLoading();
+        new Thread(() -> {
+            try {
+                // Mendapatkan instance PluginManager
+                PluginManager pluginManager = PluginManager.getInstance();
+
+                // Mendapatkan daftar plugin yang dimuat
+                List<Plugin> loadedPlugins = pluginManager.getLoadedPlugins(); // Pastikan ada method ini di PluginManager
+
+                if (loadedPlugins.isEmpty()) {
+                    Platform.runLater(() -> {
+                        hideLoading();
+                        showInformationAlert("Informasi Plugin", "Tidak ada plugin yang aktif dimuat.");
+                    });
+                    return;
+                }
+
+               // ubah nanti untuk memilih multiple plugin
+                Plugin pluginToLoad = loadedPlugins.get(0);
+
+                // Cek apakah plugin menyediakan tampilan FXML
+                Optional<String> fxmlPathOptional = pluginToLoad.getFXMLPath();
+                Optional<Node> widgetOptional = pluginToLoad.getWidget();
+
+                if (fxmlPathOptional.isPresent()) {
+                    String fxmlPath = fxmlPathOptional.get();
+                    FXMLLoader loader = new FXMLLoader(pluginToLoad.getClass().getResource(fxmlPath));
+                    Parent pluginView = loader.load();
+
+                    Platform.runLater(() -> {
+                        setContentWithFade(pluginView);
+                        hideLoading();
+                        showInformationAlert("Plugin Dimuat", "Tampilan plugin '" + pluginToLoad.getName() + "' berhasil dimuat.");
+                        // Reset other controllers if necessary
+                        dashboardController = null;
+                        manajemenParselController = null;
+                        settingsController = null;
+                    });
+                } else if (widgetOptional.isPresent()) {
+                    Node pluginWidget = widgetOptional.get();
+                    Platform.runLater(() -> {
+                        setContentWithFade(pluginWidget);
+                        hideLoading();
+                        showInformationAlert("Plugin Dimuat", "Widget plugin '" + pluginToLoad.getName() + "' berhasil dimuat.");
+                        // Reset other controllers if necessary
+                        dashboardController = null;
+                        manajemenParselController = null;
+                        settingsController = null;
+                    });
+                } else {
+                    Platform.runLater(() -> {
+                        hideLoading();
+                        showInformationAlert("Informasi Plugin", "Plugin '" + pluginToLoad.getName() + "' tidak menyediakan tampilan FXML atau widget.");
+                    });
+                }
+
+            } catch (Exception e) {
+                Platform.runLater(this::hideLoading);
+                e.printStackTrace();
+                showErrorAlert("Error Memuat Plugin", "Gagal memuat halaman plugin: " + e.getMessage());
+            }
+        }).start();
+    }
 }
 
