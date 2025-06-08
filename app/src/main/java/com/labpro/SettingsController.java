@@ -16,6 +16,7 @@ import java.io.IOException;
 import java.lang.reflect.Method;
 import java.net.URL;
 import java.net.URLClassLoader;
+
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
@@ -24,6 +25,16 @@ import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
+import java.lang.reflect.*;
+
+import com.labpro.model.Pengiriman;
+import com.labpro.model.Kurir;
+import com.labpro.model.Parsel;
+import com.labpro.plugin.Plugin;
+import com.labpro.plugin.PluginContext;
+import com.labpro.utils.PluginManager;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.labpro.datastore.*;
 
 import com.labpro.datastore.*;
 import com.labpro.model.*;
@@ -69,7 +80,8 @@ public class SettingsController implements Initializable {
     // Data Store Integration - REAL INTEGRATION
     private DataStoreManager dataStoreManager;
     private Properties applicationConfig;
-    private List<String> activePlugins;
+    private List<Plugin> activePlugins;
+ 
     private Map<String, URLClassLoader> loadedPlugins;
     
     // Current data location untuk link dengan repository
@@ -97,12 +109,10 @@ public class SettingsController implements Initializable {
         }
         
         applicationConfig = new Properties();
+
         activePlugins = new ArrayList<>();
         loadedPlugins = new HashMap<>();
-        
-        activePlugins.add("Analytics Plugin");
-        activePlugins.add("Driver Simulator");
-        activePlugins.add("Report Generator");
+
     }
     
     private void initializeDataStore() {
@@ -282,7 +292,9 @@ public class SettingsController implements Initializable {
             }
             dataStoreStatusLabel.setText(dataStoreStatus);
             
-            pluginManagerStatusLabel.setText("Aktif - " + activePlugins.size() + " plugin loaded");
+            // Plugin Manager Status
+            pluginManagerStatusLabel.setText("Aktif - " + PluginManager.getInstance().getLoadedPlugins().size() + " plugin loaded");
+
             
             int activeThreads = Thread.activeCount();
             threadsStatusLabel.setText(activeThreads + " threads aktif");
@@ -556,70 +568,96 @@ public class SettingsController implements Initializable {
         }
     }
     
+
     @FXML
     private void loadPlugin() {
+        String pluginPath = pluginFileField.getText().trim();
+        if (pluginPath.isEmpty()) {
+            showWarningAlert("Peringatan", "Silakan pilih file plugin JAR terlebih dahulu!");
+            return;
+        }
+
+        File pluginFile = new File(pluginPath);
+        if (!pluginFile.exists() || !pluginFile.isFile() || !pluginPath.toLowerCase().endsWith(".jar")) {
+            showErrorAlert("Error", "File plugin tidak ditemukan atau formatnya tidak valid (.jar)!");
+            return;
+        }
+
         try {
-            String pluginPath = pluginFileField.getText().trim();
-            
-            if (pluginPath.isEmpty()) {
-                showWarningAlert("Peringatan", "Silakan pilih file plugin JAR terlebih dahulu!");
-                return;
+            // 1. Buat ClassLoader untuk membaca JAR eksternal.
+            System.out.println("DEBUG (Settings): Plugin file selected: " + pluginFile.getAbsolutePath());
+
+            URL[] urls = { pluginFile.toURI().toURL() };
+            System.out.println("DEBUG (Settings): URLs for plugin ClassLoader: " + Arrays.toString(urls));
+
+            URLClassLoader classLoader = new URLClassLoader(urls, getClass().getClassLoader());
+            System.out.println("DEBUG (Settings): New Plugin URLClassLoader created: " + classLoader.getClass().getName());
+            System.out.println("DEBUG (Settings): Plugin URLClassLoader parent: " + classLoader.getParent().getClass().getName());
+
+
+            boolean pluginFound = false;
+            try (JarFile jarFile = new JarFile(pluginFile)) {
+                Enumeration<JarEntry> entries = jarFile.entries();
+                while (entries.hasMoreElements()) {
+                    JarEntry entry = entries.nextElement();
+                    if (entry.isDirectory() || !entry.getName().endsWith(".class")) {
+                        continue;
+                    }
+                    
+                    String className = entry.getName().replace('/', '.').replace(".class", "");
+
+                    Class<?> loadedClass = null;
+                    try {
+                        loadedClass = classLoader.loadClass(className);
+                        System.out.println("DEBUG (Settings): Successfully loaded class: " + className + " using " + loadedClass.getClassLoader().getClass().getName());
+                    } catch (ClassNotFoundException cnf) {
+                        System.err.println("ERROR (Settings): Failed to load class " + className + " with plugin ClassLoader: " + cnf.getMessage());
+                        continue;
+                    }
+
+                    if (Plugin.class.isAssignableFrom(loadedClass) && !loadedClass.isInterface()) {
+                        System.out.println("DEBUG (Settings): Found Plugin implementation: " + loadedClass.getName());
+                        Plugin plugin = (Plugin) loadedClass.getDeclaredConstructor().newInstance();
+                        System.out.println("DEBUG (Settings): Plugin instance created: " + plugin.getName());
+
+                        // load setiap list
+                        DataAdapter<List<Kurir>> adapter = new JSONAdapter<>(new TypeReference<List<Kurir>>() {});
+                        KurirRepository kurirRepo = new KurirRepository(adapter);
+                        DataAdapter<List<Pengiriman>> pengirimanAdapter = new JSONAdapter<>(new TypeReference<List<Pengiriman>>() {});
+                        PengirimanRepository pengirimanRepo = new PengirimanRepository(pengirimanAdapter);
+                        DataAdapter<List<Parsel>> parselAdapter = new JSONAdapter<>(new TypeReference<List<Parsel>>() {});
+                        ParselRepository parselRepo = new ParselRepository(parselAdapter);
+
+
+                        PluginContext context = new PluginContext(
+                            (Stage) pluginFileField.getScene().getWindow(),
+                            pengirimanRepo.getPengirimanList(),
+                            kurirRepo.getKurirList(),
+                            parselRepo.getParselList()
+                        );
+
+                        plugin.onEnable(context);
+
+                        PluginManager.getInstance().addPlugin(plugin, classLoader);
+                        updateSystemInformation();
+                        pluginFound = true;
+                        showSuccessAlert("Sukses", "Plugin '" + plugin.getName() + "' berhasil dimuat!");
+                        break; 
+                    }
+                }
             }
             
-            File pluginFile = new File(pluginPath);
-            if (!pluginFile.exists() || !pluginFile.isFile()) {
-                showErrorAlert("Error", "File plugin tidak ditemukan atau tidak valid!");
-                return;
+            if (!pluginFound) {
+                showErrorAlert("Error", "Tidak ditemukan kelas implementasi Plugin yang valid di dalam JAR.");
             }
-            
-            if (!pluginPath.toLowerCase().endsWith(".jar")) {
-                showErrorAlert("Error", "File harus berformat .jar!");
-                return;
-            }
-            
-            String pluginName = pluginFile.getName().replace(".jar", "");
-            
-            showLoadingDialog("Loading Plugin", "Sedang memuat plugin " + pluginName + "...");
-            
-            URLClassLoader classLoader = new URLClassLoader(
-                new URL[]{pluginFile.toURI().toURL()},
-                this.getClass().getClassLoader()
-            );
-            
-            String mainClassName = findPluginMainClass(pluginFile);
-            if (mainClassName == null) {
-                showErrorAlert("Error", "Plugin tidak memiliki main class yang valid!");
-                return;
-            }
-            
-            Class<?> pluginClass = classLoader.loadClass(mainClassName);
-            Object pluginInstance = pluginClass.getDeclaredConstructor().newInstance();
-            
-            try {
-                Method initMethod = pluginClass.getMethod("initialize");
-                initMethod.invoke(pluginInstance);
-            } catch (NoSuchMethodException e) {
-                System.out.println("Plugin tidak memiliki method initialize, skip...");
-            }
-            
-            loadedPlugins.put(pluginName, classLoader);
-            activePlugins.add(pluginName + " Plugin");
-            
-            applicationConfig.setProperty("plugins." + pluginName + ".path", pluginPath);
-            applicationConfig.setProperty("plugins." + pluginName + ".loaded", "true");
-            saveConfigToFile();
             
             pluginFileField.clear();
-            updateSystemInformation();
-            
-            showSuccessAlert("Sukses", "Plugin '" + pluginName + "' berhasil dimuat!\n" +
-                "Main Class: " + mainClassName);
-            System.out.println("Plugin loaded successfully: " + pluginName + " (" + mainClassName + ")");
-            
+
         } catch (Exception e) {
-            System.err.println("Error loading plugin: " + e.getMessage());
-            showErrorAlert("Error", "Gagal memuat plugin: " + e.getMessage());
             e.printStackTrace();
+            // Ambil pesan dari penyebab utamanya jika ada
+            String errorMessage = e.getCause() != null ? e.getCause().getMessage() : e.getMessage();
+            showErrorAlert("Gagal memuat plugin", errorMessage);
         }
     }
     
@@ -662,7 +700,7 @@ public class SettingsController implements Initializable {
     private void unloadPlugin(javafx.event.ActionEvent event) {
         try {
             Button sourceButton = (Button) event.getSource();
-            String pluginId = (String) sourceButton.getUserData();
+            String pluginName = (String) sourceButton.getUserData();
             
             Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION);
             confirmation.setTitle("Konfirmasi Unload Plugin");
@@ -671,28 +709,38 @@ public class SettingsController implements Initializable {
                 "Fitur yang disediakan plugin akan tidak tersedia.");
             
             Optional<ButtonType> result = confirmation.showAndWait();
-            if (result.isPresent() && result.get() == ButtonType.OK) {
-                
-                String pluginName = pluginId.replace("-", " ");
-                URLClassLoader classLoader = loadedPlugins.get(pluginName);
-                if (classLoader != null) {
-                    try {
-                        classLoader.close();
-                        loadedPlugins.remove(pluginName);
-                    } catch (IOException e) {
-                        System.err.println("Error closing class loader: " + e.getMessage());
-                    }
+            if (result.isPresent() && result.get() == ButtonType.OK) {       
+                Optional<Plugin> pluginToUnload = PluginManager.getInstance().getPluginByName(pluginName);
+                if (pluginToUnload.isPresent()) {
+                    pluginToUnload.get().onDisable(); // Panggil onDisable plugin
+                    PluginManager.getInstance().removePlugin(pluginToUnload.get()); // Implementasikan removePlugin di PluginManager
+                    showSuccessAlert("Sukses", "Plugin '" + pluginName + "' berhasil di-unload!");
+                    System.out.println("Plugin unloaded: " + pluginName);
+                } else {
+                    showWarningAlert("Peringatan", "Plugin '" + pluginName + "' tidak ditemukan.");
                 }
+
+                updateSystemInformation(); // Update status setelah unload
+//                 String pluginName = pluginId.replace("-", " ");
+//                 URLClassLoader classLoader = loadedPlugins.get(pluginName);
+//                 if (classLoader != null) {
+//                     try {
+//                         classLoader.close();
+//                         loadedPlugins.remove(pluginName);
+//                     } catch (IOException e) {
+//                         System.err.println("Error closing class loader: " + e.getMessage());
+//                     }
+//                 }
                 
-                activePlugins.removeIf(plugin -> plugin.toLowerCase().contains(pluginId));
+//                 activePlugins.removeIf(plugin -> plugin.toLowerCase().contains(pluginId));
                 
-                applicationConfig.remove("plugins." + pluginName + ".loaded");
-                saveConfigToFile();
+//                 applicationConfig.remove("plugins." + pluginName + ".loaded");
+//                 saveConfigToFile();
                 
-                updateSystemInformation();
+//                 updateSystemInformation();
                 
-                showSuccessAlert("Sukses", "Plugin berhasil di-unload!");
-                System.out.println("Plugin unloaded: " + pluginId);
+//                 showSuccessAlert("Sukses", "Plugin berhasil di-unload!");
+//                 System.out.println("Plugin unloaded: " + pluginId);
             }
             
         } catch (Exception e) {
@@ -885,9 +933,6 @@ public class SettingsController implements Initializable {
                 loadedPlugins.clear();
                 
                 activePlugins.clear();
-                activePlugins.add("Analytics Plugin");
-                activePlugins.add("Driver Simulator");
-                activePlugins.add("Report Generator");
                 
                 applicationConfig.clear();
                 saveConfigToFile();
@@ -960,7 +1005,9 @@ public class SettingsController implements Initializable {
     }
 
     public List<String> getActivePlugins() {
-        return new ArrayList<>(activePlugins);
+        return activePlugins.stream()
+                .map(Plugin::getName)
+                .toList();
     }
     
     public DataStoreManager getDataStoreManager() {

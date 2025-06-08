@@ -4,6 +4,7 @@ import java.net.URL;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.*;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
@@ -14,6 +15,7 @@ import com.labpro.datastore.JSONAdapter;
 import com.labpro.datastore.KurirRepository;
 import com.labpro.model.Akun;
 import com.labpro.model.Kurir;
+import com.labpro.plugin.Plugin;
 
 import javafx.animation.FadeTransition;
 import javafx.application.Platform;
@@ -28,6 +30,17 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuButton;
 import javafx.scene.control.ProgressIndicator;
+
+import java.net.URL;
+import java.net.URLClassLoader;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
+import java.util.Optional;
+import java.util.ResourceBundle;
+import com.labpro.model.Akun;
+import com.labpro.utils.PluginManager;
+import javafx.scene.control.Button;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import javafx.util.Duration;
@@ -37,6 +50,7 @@ public class MainController implements Initializable {
 
     @FXML private AnchorPane contentPane;
     @FXML private MenuButton userDropDown;
+    @FXML private Button btnPlugin;
 
     // Komponen digital clock untuk interface utama
     @FXML private Label digitalClockLabel;
@@ -51,6 +65,8 @@ public class MainController implements Initializable {
     
     //user button
     @FXML private Button userButton;
+
+    private final String TARGET_PLUGIN_NAME = "Analytics";
 
     // Threading untuk digital clock
     private Thread digitalClockThread;
@@ -444,5 +460,93 @@ public class MainController implements Initializable {
         fadeIn.play();
     }
 
+    // Helper method for alerts
+    private void showErrorAlert(String title, String message) {
+        Platform.runLater(() -> {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle(title);
+            alert.setHeaderText(null);
+            alert.setContentText(message);
+            alert.showAndWait();
+        });
+    }
+
+    private void showInformationAlert(String title, String message) {
+        Platform.runLater(() -> {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle(title);
+            alert.setHeaderText(null);
+            alert.setContentText(message);
+            alert.showAndWait();
+        });
+    }
+
+    // Implementasi metode loadPluginPage
+    @FXML
+    private void loadPluginPage() {
+        showLoading();
+        new Thread(() -> {
+            try {
+                // Mendapatkan instance PluginManager
+                PluginManager pluginManager = PluginManager.getInstance();
+
+                // Mendapatkan daftar plugin yang dimuat
+                List<Plugin> loadedPlugins = pluginManager.getLoadedPlugins(); // Pastikan ada method ini di PluginManager
+
+                if (loadedPlugins.isEmpty()) {
+                    Platform.runLater(() -> {
+                        hideLoading();
+                        showInformationAlert("Informasi Plugin", "Tidak ada plugin yang aktif dimuat.");
+                    });
+                    return;
+                }
+
+               // ubah nanti untuk memilih multiple plugin
+                Plugin pluginToLoad = loadedPlugins.get(0);
+                System.out.println("DEBUG (Main): Attempting to load UI for plugin: " + pluginToLoad.getName());
+
+                Optional<URLClassLoader> pluginClassLoaderOptional = pluginManager.getPluginClassLoader(pluginToLoad.getName());
+                if (pluginClassLoaderOptional.isEmpty()) {
+                    System.err.println("ERROR (Main): ClassLoader for plugin '" + pluginToLoad.getName() + "' not found in PluginManager.");
+                    Platform.runLater(() -> {
+                        hideLoading();
+                        showErrorAlert("Error", "ClassLoader untuk plugin '" + pluginToLoad.getName() + "' tidak ditemukan.");
+                    });
+                    return;
+                }
+                URLClassLoader pluginClassLoader = pluginClassLoaderOptional.get();
+                System.out.println("DEBUG (Main): Retrieved plugin ClassLoader: " + pluginClassLoader.getClass().getName());
+                System.out.println("DEBUG (Main): Plugin ClassLoader URLs: " + Arrays.toString(pluginClassLoader.getURLs()));
+
+                Optional<Node> viewNodeOptional = pluginToLoad.getView(pluginClassLoader);
+
+                if (viewNodeOptional.isPresent()) {
+                    final Parent pluginView = (Parent) viewNodeOptional.get();
+                    System.out.println("DEBUG (Main): Plugin view obtained from plugin.");
+
+                    Platform.runLater(() -> {
+                        setContentWithFade(pluginView);
+                        hideLoading();
+                        showInformationAlert("Plugin Dimuat", "Tampilan plugin '" + pluginToLoad.getName() + "' berhasil dimuat!");
+                        dashboardController = null;
+                        manajemenParselController = null;
+                        settingsController = null;
+                    });
+                } else {
+                    System.err.println("ERROR (Main): Plugin " + pluginToLoad.getName() + " does not provide any view or widget.");
+                    Platform.runLater(() -> {
+                        hideLoading();
+                        showInformationAlert("Informasi Plugin", "Plugin '" + pluginToLoad.getName() + "' tidak menyediakan tampilan FXML atau widget.");
+                    });
+                }
+
+            } catch (Exception e) {
+                System.err.println("FATAL ERROR (Main) during loadPluginPage: " + e.getMessage());
+                Platform.runLater(this::hideLoading);
+                e.printStackTrace();
+                showErrorAlert("Error Memuat Plugin", "Gagal memuat halaman plugin: " + e.getMessage());
+            }
+        }).start();
+    }
 }
 

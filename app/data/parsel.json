@@ -35,6 +35,7 @@
   "tinggiCm" : 30,
   "beratGram" : 5000,
   "jenisBarang" : "Furniture",
+
   "status" : "Unregistered",
   "dimensiFormatted" : "60x40x30 cm",
   "registered" : false
@@ -49,6 +50,7 @@
   "dimensiFormatted" : "20x15x10 cm",
   "registered" : true
 }, {
+
   "id" : "222",
   "panjangCm" : 22,
   "lebarCm" : 22,
