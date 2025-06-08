@@ -5,11 +5,13 @@ import java.time.LocalDateTime;
 import java.time.Period;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import lombok.Getter;
 import lombok.Setter;
 
 @Getter
 @Setter
+
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Kurir {
     private String id;
@@ -24,6 +26,9 @@ public class Kurir {
     private LocalDate tanggalLahir;
     private String jenisKendaraan;
     
+    private String username;
+    private String password;
+    private boolean isAdmin;
     private LocalDateTime lastLoginTime;
 
     // Constructor
@@ -126,6 +131,33 @@ public class Kurir {
     public int getUmur() {
         return Period.between(this.tanggalLahir, LocalDate.now()).getYears();
     }
+
+    private boolean isDeleted = false;
+
+    public boolean isDeleted() {
+        return isDeleted;
+    }      
+
+    public void setDeleted(boolean deleted) {
+        this.isDeleted = deleted;
+    }
+
+    public String getUsername(){
+        return username;
+    }
+
+    public String getPassword(){
+        return password;
+    }
+
+    public boolean isAdmin(){
+        return isAdmin;
+    }
+
+    public void setAdmin(boolean admin){
+        this.isAdmin = admin;
+    }
+
 
     @Override
     public String toString() {
