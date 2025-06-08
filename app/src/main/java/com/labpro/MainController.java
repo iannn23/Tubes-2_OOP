@@ -1,11 +1,18 @@
 package com.labpro;
 import java.io.IOException;
+import java.net.URL;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Locale;
+import java.util.ResourceBundle;
+
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.labpro.controller.KurirController;
 import com.labpro.datastore.DataAdapter;
 import com.labpro.datastore.JSONAdapter;
 import com.labpro.datastore.KurirRepository;
+import com.labpro.model.Akun;
 import com.labpro.model.Kurir;
 
 import javafx.animation.FadeTransition;
@@ -13,23 +20,17 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Label;
 import javafx.scene.Node;
 import javafx.scene.Parent;
-import javafx.scene.layout.AnchorPane;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
-import javafx.stage.Stage;
-import javafx.util.Duration;
+import javafx.scene.control.Label;
 import javafx.scene.control.MenuButton;
 import javafx.scene.control.ProgressIndicator;
-
-import java.net.URL;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.Locale;
-import java.util.ResourceBundle;
-import com.labpro.model.Akun;
+import javafx.scene.layout.AnchorPane;
+import javafx.stage.Stage;
+import javafx.util.Duration;
 
 
 public class MainController implements Initializable {
@@ -47,6 +48,9 @@ public class MainController implements Initializable {
 
     // Komponen loading
     @FXML private ProgressIndicator loadingIndicator;
+    
+    //user button
+    @FXML private Button userButton;
 
     // Threading untuk digital clock
     private Thread digitalClockThread;
@@ -150,6 +154,18 @@ public class MainController implements Initializable {
         settingsController = null;
         
         System.out.println("Kurir page loaded successfully");
+    }
+
+    @FXML
+    private void loadManajemenKurir() throws Exception {
+        AnchorPane pane = FXMLLoader.load(getClass().getResource("/fxml/ManajemenKurir.fxml"));
+        contentPane.getChildren().removeIf(node -> node != userButton);
+        AnchorPane.setTopAnchor(pane, 0.0);
+        AnchorPane.setBottomAnchor(pane, 0.0);
+        AnchorPane.setLeftAnchor(pane, 0.0);
+        AnchorPane.setRightAnchor(pane, 0.0);
+        contentPane.getChildren().add(pane);
+        userButton.toFront();
     }
 
     @FXML
