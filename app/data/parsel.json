@@ -57,5 +57,16 @@
   "jenisBarang" : "22",
   "status" : "Registered",
   "registered" : true,
-  "dimensiFormatted" : "22x22x22 cm"
+  "dimensiFormatted" : "20x15x10 cm",
+  "registered" : true
+}, {
+  "id" : "1233",
+  "panjangCm" : 23,
+  "lebarCm" : 333,
+  "tinggiCm" : 2121,
+  "beratGram" : 3444,
+  "jenisBarang" : "Elektronik",
+  "status" : "Unregistered",
+  "dimensiFormatted" : "23x333x2121 cm",
+  "registered" : false
 } ]
