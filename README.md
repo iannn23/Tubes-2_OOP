@@ -81,8 +81,8 @@ Authors
 
 ```bash
 - 13523134 / Sebastian Enrico Nathanael
-= 13523139 / Jonathan Kenan Budianto
-= 13523140 / Mahesa Fadhillah Andre
-= 13523153 / Muhammad Farrel Wibowo
-= 13523157 / Natalia Desiany Nursimin
+- 13523139 / Jonathan Kenan Budianto
+- 13523140 / Mahesa Fadhillah Andre
+- 13523153 / Muhammad Farrel Wibowo
+- 13523157 / Natalia Desiany Nursimin
 ```
