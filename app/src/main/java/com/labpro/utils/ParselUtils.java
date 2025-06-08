@@ -227,7 +227,7 @@ public class ParselUtils {
         if (status == null) return "";
         
         switch (status.toLowerCase()) {
-            case "not_registered":
+            case "unregistered":
                 return "status-default";
             case "registered":
                 return "status-registered";
@@ -241,14 +241,14 @@ public class ParselUtils {
     }
 
     /**
-     * Cek apakah parsel bisa dihapus (hanya jika status tidak terdaftar)
+     * Cek apakah parsel bisa dihapus (hanya jika status unregistered)
      */
     public static boolean bisaDihapus(Parsel parsel) {
         return ParselStatusHelper.bisaDihapus(parsel.getStatus());
     }
 
     /**
-     * Cek apakah parsel bisa diedit (hanya jika status tidak terdaftar)
+     * Cek apakah parsel bisa diedit (hanya jika status unregistered)
      */
     public static boolean bisaDiedit(Parsel parsel) {
         return ParselStatusHelper.bisaDiedit(parsel.getStatus());
@@ -346,8 +346,8 @@ public class ParselUtils {
      */
     public static class ParselStatistics {
         private int totalParsel;
-        private int parselTidakTerdaftar;
-        private int parselTerdaftar;
+        private int parselUnregistered;
+        private int parselRegistered;
         private double totalBerat;
         private double totalVolume;
         
@@ -357,11 +357,11 @@ public class ParselUtils {
             }
             
             this.totalParsel = daftarParsel.size();
-            this.parselTidakTerdaftar = (int) daftarParsel.stream()
-                .filter(p -> ParselStatusHelper.STATUS_NOT_REGISTERED.equals(p.getStatus()) || "unregistered".equals(p.getStatus()))
+            this.parselUnregistered = (int) daftarParsel.stream()
+                .filter(p -> ParselStatusHelper.STATUS_UNREGISTERED.equals(p.getStatus()) || "Unregistered".equals(p.getStatus()))
                 .count();
-            this.parselTerdaftar = (int) daftarParsel.stream()
-                .filter(p -> ParselStatusHelper.STATUS_REGISTERED.equals(p.getStatus()))
+            this.parselRegistered = (int) daftarParsel.stream()
+                .filter(p -> ParselStatusHelper.STATUS_REGISTERED.equals(p.getStatus()) || "Registered".equals(p.getStatus()))
                 .count();
             this.totalBerat = daftarParsel.stream()
                 .mapToDouble(p -> p.getBeratGram()).sum();
@@ -370,18 +370,18 @@ public class ParselUtils {
         }
         
         public int getTotalParsel() { return totalParsel; }
-        public int getParselTidakTerdaftar() { return parselTidakTerdaftar; }
-        public int getParselTerdaftar() { return parselTerdaftar; }
+        public int getParselUnregistered() { return parselUnregistered; }
+        public int getParselRegistered() { return parselRegistered; }
         public double getTotalBerat() { return totalBerat; }
         public double getTotalVolume() { return totalVolume; }
         
         public String getSummary() {
             return String.format(
                 "Total Parsel: %d\n" +
-                "Belum Terdaftar: %d | Terdaftar: %d\n" +
+                "Unregistered: %d | Registered: %d\n" +
                 "Total Berat: %.2f kg\n" +
                 "Total Volume: %.2f L",
-                totalParsel, parselTidakTerdaftar, parselTerdaftar,
+                totalParsel, parselUnregistered, parselRegistered,
                 totalBerat / 1000.0, totalVolume / 1000.0
             );
         }

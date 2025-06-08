@@ -29,6 +29,10 @@ public class ParselRepository extends GenericRepository<Parsel> {
         return new ArrayList<>(parselList);
     }
 
+    public static void setDefaultPath(String path) {
+        DEFAULT_PATH = path;
+    }
+
     @Override
     protected String getId(Parsel entity) {
         return entity.getId();

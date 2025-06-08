@@ -1,14 +1,26 @@
-[
-    {
-        "id" : "K000",
-        "username" : "admin",
-        "password" : "iloveoop",
-        "admin" : "true"
-    },
-    {
-        "id" : "K002",
-        "username" : "sititit",
-        "password" : "password",
-        "admin" : "false"
-    }
-]
+[ {
+  "id" : "K000",
+  "username" : "admin",
+  "password" : "iloveoop",
+  "admin" : true
+}, {
+  "id" : "K002",
+  "username" : "sititit",
+  "password" : "password",
+  "admin" : false
+}, {
+  "id" : "K005",
+  "username" : "siKeji",
+  "password" : "123456",
+  "admin" : false
+}, {
+  "id" : "K006",
+  "username" : "agustampan",
+  "password" : "xianying",
+  "admin" : false
+}, {
+  "id" : "K007",
+  "username" : "dsfasdf",
+  "password" : "123231233",
+  "admin" : false
+} ]

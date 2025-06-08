@@ -3,6 +3,9 @@ package com.labpro.datastore;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
+
+
 import com.labpro.model.Kurir;
 import lombok.Getter;
 
@@ -11,6 +14,7 @@ import lombok.Getter;
 public class KurirRepository extends GenericRepository<Kurir> {
     private static final String DEFAULT_PATH = "data/kurir.json";
     private static List<Kurir> kurirList;
+
 
     public KurirRepository(DataAdapter<List<Kurir>> adapter) {
         super(adapter, DEFAULT_PATH);
@@ -26,6 +30,10 @@ public class KurirRepository extends GenericRepository<Kurir> {
     @Override
     public List<Kurir> findAll() {
         return new ArrayList<>(kurirList);
+    }
+
+    public static void setDefaultPath(String path) {
+        DEFAULT_PATH = path;
     }
 
     @Override

@@ -27,6 +27,10 @@ public class PengirimanRepository extends GenericRepository<Pengiriman> {
         return new ArrayList<>(pengirimanList);
     }
 
+    public static void setDefaultPath(String path) {
+        DEFAULT_PATH = path;
+    }
+
     @Override
     protected String getId(Pengiriman entity) {
         return entity.getId();

@@ -1,12 +1,18 @@
 [ {
-  "id" : "PENG-2025-01",
-  "noResi" : "RESI-001-07062025",
-  "tujuan" : "Neraka",
+  "id" : "PENG-2025-03",
+  "noResi" : "RESI-003-07062025",
+  "tujuan" : "Jakarta",
   "tipe" : "Domestik",
   "customInfo" : null,
   "logStatus" : [ {
-    "status" : "Diproses",
-    "timestamp" : "2025-06-07T22:11:45.041042718"
+    "status" : "Menunggu",
+    "timestamp" : "2025-06-07T19:06:06.263216201"
+  }, {
+    "status" : "Dikirim",
+    "timestamp" : "2025-06-07T19:06:37.627702205"
+  }, {
+    "status" : "Menunggu_Kurir",
+    "timestamp" : "2025-06-07T19:06:27.176115695"
   } ],
   "kurir" : {
     "id" : "K003",
@@ -15,15 +21,20 @@
     "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
     "tanggalLahir" : "1990-05-15",
     "jenisKendaraan" : "Motor",
+    "username" : null,
+    "password" : null,
+    "lastLoginTime" : null,
+    "admin" : false,
+    "deleted" : false,
     "umur" : 35
   },
-  "status" : "Diproses",
-  "tanggalPembuatan" : "2025-06-07T22:11:45.041014634",
-  "tanggalDiperbarui" : "2025-06-07T22:11:45.041034051",
-  "namaPengirim" : "mamaku",
-  "noTelpPengirim" : "08128069696",
-  "namaPenerima" : "mamaklu",
-  "noTelpPenerima" : "08128069696",
+  "status" : "Gagal",
+  "tanggalPembuatan" : "2025-06-07T19:06:06.263194603",
+  "tanggalDiperbarui" : "2025-06-07T19:06:37.627683735",
+  "namaPengirim" : "TheThanus",
+  "noTelpPengirim" : "3929384904",
+  "namaPenerima" : "TheThanos",
+  "noTelpPenerima" : "10938493480",
   "listParsel" : [ {
     "id" : "P005",
     "panjangCm" : 20,
