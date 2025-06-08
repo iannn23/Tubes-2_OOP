@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="720" prefWidth="1030" style="-fx-background-color: #ECECEC;" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.labpro.controller.KurirController">
+<AnchorPane fx:id="contentPane" prefHeight="720" prefWidth="1030" style="-fx-background-color: #ECECEC;" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.labpro.controller.KurirController">
     <children>
         <!-- logo belakang -->
         <ImageView fitHeight="509.0" fitWidth="509.0" layoutX="261.0" layoutY="106.0" opacity="0.28" pickOnBounds="true" preserveRatio="true">
@@ -14,11 +14,15 @@
             </image>
         </ImageView>
         
+        <!-- Container untuk notifikasi (pojok kanan atas) -->
+        <VBox fx:id="notificationContainer" layoutX="800.0" layoutY="100.0" prefWidth="200.0" spacing="5.0" 
+              style="-fx-background-color: transparent;" alignment="TOP_RIGHT" />
+        
         <!-- judul -->
         <Label layoutX="14.0" layoutY="26.0" prefHeight="68.0" prefWidth="536.0" style="-fx-font-size: 32px" styleClass="title" text="Dashboard Kurir">
         </Label>
 
-        <!-- bar -->
+        <!-- bar informasi kurir dan statistik -->
         <HBox alignment="CENTER_LEFT" layoutX="27.0" layoutY="94.0" prefHeight="96.0" prefWidth="954.0" spacing="15.0" style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 15;">
             <children>
                 <!-- informasi kurir -->
@@ -29,7 +33,7 @@
                     </children>
                 </VBox>
 
-                <!-- infromasi status -->
+                <!-- informasi status -->
                 <VBox spacing="5.0">
                     <children>
                         <Label style="-fx-font-weight: bold; -fx-text-fill: #4a4a4a;" text="Total Pengiriman:" />
@@ -37,7 +41,7 @@
                     </children>
                 </VBox>
 
-                <!-- statsnya -->
+                <!-- statistik status -->
                 <VBox spacing="5.0">
                     <children>
                         <Label style="-fx-font-weight: bold; -fx-text-fill: #4a4a4a;" text="Status:" />
@@ -54,7 +58,7 @@
                     </children>
                 </VBox>
 
-                <!-- buat space -->
+                <!-- space -->
                 <Region HBox.hgrow="ALWAYS" />
 
                 <!-- button aksi -->
@@ -67,7 +71,7 @@
             </children>
         </HBox>
 
-        <!-- judul atribut -->
+        <!-- header tabel -->
         <HBox alignment="CENTER" layoutX="27.0" layoutY="199.0" prefHeight="42.0" prefWidth="954.0" spacing="10.0" style="-fx-background-color: #072138; -fx-padding: 0 20 0 20; -fx-background-radius: 15 15 0 0">
             <children>
                 <Label prefHeight="18.0" prefWidth="150.0" style="-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold; -fx-alignment: center;" text="No. Resi" textAlignment="CENTER" />
@@ -78,38 +82,40 @@
             </children>
         </HBox>
 
-        <!-- kontennya -->
+        <!-- container untuk daftar pengiriman -->
         <VBox fx:id="pengirimanContainer" layoutX="27.0" layoutY="247.0" prefHeight="412.0" prefWidth="954.0" spacing="10">
         </VBox>
 
-        <!-- pagination -->
+        <!-- pagination controls -->
         <HBox alignment="CENTER" layoutX="27.0" layoutY="667.0" prefHeight="34.0" prefWidth="954.0" spacing="10.0">
             <children>
-                <!-- untuk space -->
+                <!-- space -->
                 <Region HBox.hgrow="ALWAYS" />
                 
-                <!-- informasi page -->
+                <!-- informasi halaman -->
                 <Label fx:id="lblPageInfo" style="-fx-text-fill: #666; -fx-font-size: 12px;" text="Halaman 1 dari 1" />
                 
-                <!-- navigator tombol -->
+                <!-- tombol navigasi -->
                 <Button fx:id="prevButton" prefHeight="34.0" prefWidth="89.0" styleClass="button-navy" text="Previous" />
                 <Button fx:id="nextButton" prefHeight="34.0" prefWidth="90.0" styleClass="button-navy" text="Next" />
             </children>
         </HBox>
 
-        <!-- footernya -->
+        <!-- footer -->
         <Label layoutX="27.0" layoutY="695.0" prefHeight="18.0" prefWidth="954.0" style="-fx-text-fill: #666; -fx-font-size: 10px;" text="© 2025 O.W.C.A Logistics - Halaman Kurir" />
-      <MenuButton fx:id="userDropDown" layoutX="910.0" layoutY="26.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="120.0" styleClass="user-button" stylesheets="@../css/styles.css" text="User">
-        <items>
-          <MenuItem fx:id="btnLogout" mnemonicParsing="false" onAction="#logoutHandler" text="Ganti Akun" />
-        </items>
-         <graphic>
-            <ImageView fitHeight="27.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../image/icon%20-%20Copy%20(2).png" />
-               </image>
-            </ImageView>
-         </graphic>
-      </MenuButton>
+        
+        <!-- user menu dropdown -->
+        <MenuButton fx:id="userDropDown" layoutX="910.0" layoutY="26.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="120.0" styleClass="user-button" stylesheets="@../css/styles.css" text="User">
+            <items>
+                <MenuItem fx:id="btnLogout" mnemonicParsing="false" onAction="#logoutHandler" text="Ganti Akun" />
+            </items>
+            <graphic>
+                <ImageView fitHeight="27.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../image/icon%20-%20Copy%20(2).png" />
+                    </image>
+                </ImageView>
+            </graphic>
+        </MenuButton>
     </children>
 </AnchorPane>

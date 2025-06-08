@@ -11,7 +11,7 @@
             <VBox alignment="CENTER_LEFT" prefHeight="80.0" prefWidth="400.0">
                <children>
                   <Label style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #072138;" text="Pengaturan Sistem" />
-                  <Label style="-fx-font-size: 16px; -fx-text-fill: #6c757d;" text="Halaman konfigurasi untuk data store, plugin, dan preferensi aplikasi" />
+                  <Label style="-fx-font-size: 16px; -fx-text-fill: #6c757d;" text="Halaman konfigurasi untuk aplikasi" />
                </children>
             </VBox>
 
