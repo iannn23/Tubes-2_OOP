@@ -1,0 +1,94 @@
+[ {
+  "id" : "PENG-2025-03",
+  "noResi" : "RESI-003-07062025",
+  "tujuan" : "Jakarta",
+  "tipe" : "Domestik",
+  "customInfo" : null,
+  "logStatus" : [ {
+    "status" : "Menunggu_Kurir",
+    "timestamp" : "2025-06-07T19:06:27.176115695"
+  }, {
+    "status" : "Menunggu",
+    "timestamp" : "2025-06-07T19:06:06.263216201"
+  }, {
+    "status" : "Dikirim",
+    "timestamp" : "2025-06-07T19:06:37.627702205"
+  } ],
+  "kurir" : {
+    "id" : "K003",
+    "nama" : "Budi Santoso",
+    "jenisKelamin" : "Male",
+    "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
+    "tanggalLahir" : "1990-05-15",
+    "jenisKendaraan" : "Motor",
+    "username" : null,
+    "password" : null,
+    "lastLoginTime" : null,
+    "admin" : false,
+    "deleted" : false,
+    "umur" : 35
+  },
+  "status" : "Gagal",
+  "tanggalPembuatan" : "2025-06-07T19:06:06.263194603",
+  "tanggalDiperbarui" : "2025-06-07T19:06:37.627683735",
+  "namaPengirim" : "TheThanus",
+  "noTelpPengirim" : "3929384904",
+  "namaPenerima" : "TheThanos",
+  "noTelpPenerima" : "10938493480",
+  "listParsel" : [ {
+    "id" : "P005",
+    "panjangCm" : 20,
+    "lebarCm" : 15,
+    "tinggiCm" : 10,
+    "beratGram" : 800,
+    "jenisBarang" : "Mainan",
+    "status" : "Registered",
+    "dimensiFormatted" : "20x15x10 cm",
+    "registered" : true
+  } ]
+}, {
+  "id" : "PENG-2025-02",
+  "noResi" : "RESI-002-08062025",
+  "tujuan" : "rumah farrel",
+  "tipe" : "Internasional",
+  "customInfo" : {
+    "kodePajak" : "DJP-002",
+    "pathDokumenPajak" : "/gaada/blabla.pdf"
+  },
+  "logStatus" : [ {
+    "status" : "Menunggu_Kurir",
+    "timestamp" : "2025-06-08T18:56:20.653016544"
+  } ],
+  "kurir" : {
+    "id" : "K004",
+    "nama" : "Dewi Lestari",
+    "jenisKelamin" : "Female",
+    "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
+    "tanggalLahir" : "1995-12-01",
+    "jenisKendaraan" : "Sepeda",
+    "username" : null,
+    "password" : null,
+    "lastLoginTime" : null,
+    "admin" : false,
+    "deleted" : false,
+    "umur" : 29
+  },
+  "status" : "Menunggu_Kurir",
+  "tanggalPembuatan" : "2025-06-08T18:56:20.653007507",
+  "tanggalDiperbarui" : "2025-06-08T18:56:20.65301464",
+  "namaPengirim" : "Asep",
+  "noTelpPengirim" : "08128308320",
+  "namaPenerima" : "Agung",
+  "noTelpPenerima" : "08320183032",
+  "listParsel" : [ {
+    "id" : "P004",
+    "panjangCm" : 60,
+    "lebarCm" : 40,
+    "tinggiCm" : 30,
+    "beratGram" : 5000,
+    "jenisBarang" : "Furniture",
+    "status" : "Registered",
+    "dimensiFormatted" : "60x40x30 cm",
+    "registered" : true
+  } ]
+} ]

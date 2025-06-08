@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<AnchorPane fx:id="mainPane" prefHeight="720.0" prefWidth="1280.0" style="-fx-background-color: #ECECEC;" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.labpro.MainController">
+   <children>
+      <!-- Sidebar Navbar -->
+      <VBox alignment="TOP_CENTER" layoutX="16.0" layoutY="122.0" prefHeight="598.0" prefWidth="260.0" spacing="20" style="-fx-background-color: #072138; -fx-background-radius: 40 40 0 0; -fx-padding: 15 10 0 10;">
+         <children>
+            <Button fx:id="btnDashboard" onAction="#loadDashboard" prefHeight="68.0" prefWidth="239.0" styleClass="button-navbar" text="Manajemen&#10;Pengiriman">
+               <graphic>
+                  <ImageView fitHeight="40.0" fitWidth="52.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../image/icon.png" />
+                     </image>
+                  </ImageView>
+               </graphic></Button>
+            <Button fx:id="btnTransaksi" onAction="#loadTransaksi" prefHeight="68.0" prefWidth="253.0" styleClass="button-navbar" text="Tracking&#10;Pengiriman">
+               <graphic>
+                  <ImageView fitHeight="40.0" fitWidth="52.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../image/tests.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="btnKurir" onAction="#loadKurir" prefHeight="68.0" prefWidth="253.0" styleClass="button-navbar" text="Manajemen&#10;Kurir">
+               <graphic>
+                  <ImageView fitHeight="40.0" fitWidth="52.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../image/icon - Copy (2).png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="btnLaporan" onAction="#loadLaporan" prefHeight="68.0" prefWidth="253.0" styleClass="button-navbar" text="Manajemen&#10;Parsel">
+               <graphic>
+                  <ImageView fitHeight="40.0" fitWidth="52.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../image/icon - Copy (3).png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="btnSetting" onAction="#loadSetting" prefHeight="68.0" prefWidth="253.0" styleClass="button-navbar" text="Settings">
+               <graphic>
+                  <ImageView fitHeight="40.0" fitWidth="52.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../image/icon - Copy (3) - Copy.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+         </children>
+      </VBox>
+
+
+      <!-- Konten utama -->
+      <StackPane layoutY="8.0" prefHeight="117.0" prefWidth="292.0">
+         <!-- Latar belakang -->
+         <Rectangle arcHeight="70.0" arcWidth="70.0" fill="WHITE" height="81.0" pickOnBounds="true" stroke="TRANSPARENT" strokeType="INSIDE" styleClass="logo-box" width="260.0" />
+
+         <!-- Isi konten logo + teks -->
+         <HBox alignment="CENTER_LEFT" prefHeight="190.0" prefWidth="250.0" spacing="10">
+            <!-- Spacer manual -->
+            <Region prefHeight="118.0" prefWidth="34.0" />
+
+            <!-- Logo -->
+            <ImageView fitHeight="64.0" fitWidth="75.0" preserveRatio="true">
+               <image>
+                  <Image url="@../image/owca-logo.png" />
+               </image>
+            </ImageView>
+
+            <!-- Teks -->
+            <Label prefHeight="30.0" prefWidth="122.0" style="-fx-font-size: 25px; -fx-letter-spacing: 50px ; -fx-text-fill: #072138; -fx-font-weight: bold;" text="O.W.C.A" />
+         </HBox>
+      </StackPane>
+      <Button fx:id="userButton" alignment="CENTER" contentDisplay="TOP" layoutX="1236.0" layoutY="20.0" mnemonicParsing="false" prefHeight="87.0" prefWidth="95.0" styleClass="user-button" text="User">
+         <graphic>
+            <ImageView fitHeight="42.0" fitWidth="53.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../image/user.png" />
+               </image></ImageView>
+         </graphic></Button>
+      <AnchorPane fx:id="contentPane" layoutX="310.0" prefHeight="720.0" prefWidth="1021.0" />
+   </children>
+</AnchorPane>

@@ -1,8 +1,15 @@
 package com.labpro.model;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import lombok.Getter;
+import lombok.Setter;
 
-public class Parcel {
+@Getter
+@Setter
 
-    private int idParcel;
+@JsonIgnoreProperties(ignoreUnknown = true)
+public class Parsel {
+
+    private String id;
     private int panjangCm; 
     private int lebarCm;  
     private int tinggiCm; 
@@ -10,18 +17,23 @@ public class Parcel {
     private String jenisBarang;
     private String status;
 
-    public Parcel(int idParcel, int panjangCm, int lebarCm, int tinggiCm, int beratGram, String jenisBarang) {
-        this.idParcel = idParcel;
+    public Parsel(String id, int panjangCm, int lebarCm, int tinggiCm, int beratGram, String jenisBarang) {
+        this.id = id;
         this.panjangCm = panjangCm;
         this.lebarCm = lebarCm;
         this.tinggiCm = tinggiCm;
         this.beratGram = beratGram;
         this.jenisBarang = jenisBarang;
-        this.status = "registered";
+        this.status = "Unregistered";
+    }
+    public Parsel() { }
+
+    public boolean isRegistered() {
+        return !status.equals("Unregistered");
     }
 
-    public int getIdParcel() {
-        return idParcel;
+    public String getId() {
+        return id;
     }
 
     public int getPanjangCm() {
@@ -38,22 +50,6 @@ public class Parcel {
 
     public String getDimensiFormatted() {
         return String.format("%dx%dx%d cm", panjangCm, lebarCm, tinggiCm);
-    }
-
-    public int getBeratGram() {
-        return beratGram;
-    }
-
-    public String getJenisBarang() {
-        return jenisBarang;
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
-    public void setIdParcel(int idParcel) {
-        this.idParcel = idParcel;
     }
 
     public void setPanjangCm(int panjangCm) {
@@ -88,22 +84,14 @@ public class Parcel {
         }
     }
 
-    public void setJenisBarang(String jenisBarang) {
-        this.jenisBarang = jenisBarang;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
-    }
-
     @Override
     public String toString() {
-        return "Parcel{" +
-               "idParcel=" + idParcel +
-               ", dimensi='" + getDimensiFormatted() + '\'' + 
-               ", beratGram=" + beratGram +
-               ", jenisBarang='" + jenisBarang + '\'' +
-               ", status='" + status + '\'' +
-               '}';
+        return "Parsel{\n" +
+            "  idParsel=" + id + "\n" +
+            "  dimensi='" + getDimensiFormatted() + "'\n" + 
+            "  beratGram=" + beratGram + "\n" +
+            "  jenisBarang='" + jenisBarang + "'\n" +
+            "  status='" + status + "'\n" +
+            "}";
     }
 }

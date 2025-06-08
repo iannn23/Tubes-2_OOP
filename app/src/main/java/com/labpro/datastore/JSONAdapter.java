@@ -7,6 +7,9 @@ import java.util.List;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+
 
 public class JSONAdapter<T> implements DataAdapter<List<T>> {
     private final ObjectMapper objectMapper;
@@ -15,6 +18,9 @@ public class JSONAdapter<T> implements DataAdapter<List<T>> {
     public JSONAdapter(TypeReference<List<T>> typeRef) {
         assert typeRef != null : "TypeReference tidak boleh null";
         this.objectMapper = new ObjectMapper();
+        this.objectMapper.registerModule(new JavaTimeModule());
+        this.objectMapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
+
         this.typeRef = typeRef;
     }
 

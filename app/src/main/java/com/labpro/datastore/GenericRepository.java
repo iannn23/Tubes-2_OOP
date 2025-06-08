@@ -84,7 +84,7 @@ public abstract class GenericRepository<T> implements Repository<T> {
         }
     }
 
-    private List<T> loadAll() throws IOException {
+    protected List<T> loadAll() throws IOException {
         List<T> all = adapter.read(filePath);
         return all != null ? all : new ArrayList<>();
     }

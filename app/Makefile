@@ -1,29 +1,45 @@
-.PHONY: build run test clean all
+.PHONY: setup build run test clean all
 
-# Download JavaFX SDK if needed
-javafx-sdk:
-    curl -L "https://download2.gluonhq.com/openjfx/17.0.1/openjfx-17.0.1_osx-x64_bin-sdk.zip" -o javafx-sdk.zip
-    unzip -o javafx-sdk.zip
-    rm javafx-sdk.zip
+# Versi dan URL JavaFX SDK
+JAVAFX_VERSION = 21.0.2
+JAVAFX_SDK_URL = https://download2.gluonhq.com/openjfx/$(JAVAFX_VERSION)/openjfx-$(JAVAFX_VERSION)_linux-x64_bin-sdk.zip
+JAVAFX_SDK_DIR = javafx-sdk-$(JAVAFX_VERSION)
 
-# Build with JavaFX
-build: javafx-sdk
-    export PATH_TO_FX="$(PWD)/javafx-sdk-17.0.1/lib" && \
-    mvn clean package
+# Path untuk JavaFX SDK
+export PATH_TO_FX := $(shell pwd)/$(JAVAFX_SDK_DIR)/lib
 
-# Run tests with JavaFX
-test: javafx-sdk
-    export PATH_TO_FX="$(PWD)/javafx-sdk-17.0.1/lib" && \
-    mvn test -Dtestfx.robot=glass -Dglass.platform=Monocle -Dmonocle.platform=Headless -Dprism.order=sw
+# Unduh dan ekstrak JavaFX SDK (jika belum ada)
+setup:
+	@if [ ! -d "$(JAVAFX_SDK_DIR)" ]; then \
+		echo "Downloading JavaFX SDK..."; \
+		curl -L "$(JAVAFX_SDK_URL)" -o javafx-sdk.zip; \
+		unzip javafx-sdk.zip; \
+		rm javafx-sdk.zip; \
+	else \
+		echo "JavaFX SDK already exists."; \
+	fi
 
-# Run the application
-run: javafx-sdk
-    export PATH_TO_FX="$(PWD)/javafx-sdk-17.0.1/lib" && \
-    java --module-path "$$PATH_TO_FX" --add-modules javafx.controls,javafx.fxml -jar target/courier-app-1.0-SNAPSHOT.jar
+# Compile dan buat fat-jar dengan Maven
+build: setup clean
+	mvn clean compile assembly:single
 
-# Clean the build artifacts
+# Jalankan aplikasi dari fat-jar
+run: build
+	@echo "Running the Courier App..."
+	@PATH_TO_FX="$$PWD/javafx-sdk-$(JAVAFX_VERSION)/lib" && \
+	java --module-path "$$PATH_TO_FX" --add-modules javafx.controls,javafx.fxml \
+	     -jar target/courier-app-1.0-SNAPSHOT-jar-with-dependencies.jar
+
+# Jalankan Unit Testing
+test: setup
+	mvn test -Djava.awt.headless=true -Dtestfx.robot=glass \
+	-Dglass.platform=Monocle -Dmonocle.platform=Headless \
+	-Dprism.order=sw
+
+# Bersihkan hasil build
 clean:
-    mvn clean
+	@echo "Cleaning target folder contents..."
+	@rm -rf target/* target/.* 2>/dev/null || true
 
-# Build and run
+# Compile dan jalankan aplikasi secara bersamaan
 all: build run
