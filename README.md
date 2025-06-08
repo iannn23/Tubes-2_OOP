@@ -31,7 +31,7 @@ O.W.C.A Logistics Management System menawarkan fitur-fitur utama seperti manajem
 - CSS
 - Maven
 
-## Installation needed
+## Installation needed dan Compile (WSL/Linux)
 
 1. Install Java Development Kit (JDK)
    jika belum memiliki download terlebih dahulu jika versi java tidak memenuhi
