@@ -35,10 +35,9 @@
   "tinggiCm" : 30,
   "beratGram" : 5000,
   "jenisBarang" : "Furniture",
-
-  "status" : "Unregistered",
+  "status" : "Registered",
   "dimensiFormatted" : "60x40x30 cm",
-  "registered" : false
+  "registered" : true
 }, {
   "id" : "P005",
   "panjangCm" : 20,
@@ -50,16 +49,15 @@
   "dimensiFormatted" : "20x15x10 cm",
   "registered" : true
 }, {
-
   "id" : "222",
   "panjangCm" : 22,
   "lebarCm" : 22,
   "tinggiCm" : 22,
   "beratGram" : 22,
   "jenisBarang" : "22",
-  "status" : "Unregistered",
+  "status" : "Registered",
   "dimensiFormatted" : "22x22x22 cm",
-  "registered" : false
+  "registered" : true
 }, {
   "id" : "1233",
   "panjangCm" : 23,
