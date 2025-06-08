@@ -55,7 +55,7 @@
   "tinggiCm" : 22,
   "beratGram" : 2,
   "jenisBarang" : "2",
-  "status" : "not_registered",
+  "status" : "unregistered",
   "dimensiFormatted" : "22x22x22 cm",
   "registered" : true
 } ]

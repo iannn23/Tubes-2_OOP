@@ -1,6 +1,7 @@
 package com.labpro;
 import java.io.IOException;
 import java.util.List;
+import java.util.*;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.labpro.controller.KurirController;
 import com.labpro.datastore.DataAdapter;
@@ -26,6 +27,7 @@ import javafx.scene.control.MenuButton;
 import javafx.scene.control.ProgressIndicator;
 
 import java.net.URL;
+import java.net.URLClassLoader;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
@@ -478,37 +480,37 @@ public class MainController implements Initializable {
 
                // ubah nanti untuk memilih multiple plugin
                 Plugin pluginToLoad = loadedPlugins.get(0);
+                System.out.println("DEBUG (Main): Attempting to load UI for plugin: " + pluginToLoad.getName());
 
-                // Cek apakah plugin menyediakan tampilan FXML
-                Optional<String> fxmlPathOptional = pluginToLoad.getFXMLPath();
-                Optional<Node> widgetOptional = pluginToLoad.getWidget();
+                Optional<URLClassLoader> pluginClassLoaderOptional = pluginManager.getPluginClassLoader(pluginToLoad.getName());
+                if (pluginClassLoaderOptional.isEmpty()) {
+                    System.err.println("ERROR (Main): ClassLoader for plugin '" + pluginToLoad.getName() + "' not found in PluginManager.");
+                    Platform.runLater(() -> {
+                        hideLoading();
+                        showErrorAlert("Error", "ClassLoader untuk plugin '" + pluginToLoad.getName() + "' tidak ditemukan.");
+                    });
+                    return;
+                }
+                URLClassLoader pluginClassLoader = pluginClassLoaderOptional.get();
+                System.out.println("DEBUG (Main): Retrieved plugin ClassLoader: " + pluginClassLoader.getClass().getName());
+                System.out.println("DEBUG (Main): Plugin ClassLoader URLs: " + Arrays.toString(pluginClassLoader.getURLs()));
 
-                if (fxmlPathOptional.isPresent()) {
-                    String fxmlPath = fxmlPathOptional.get();
-                    FXMLLoader loader = new FXMLLoader(pluginToLoad.getClass().getResource(fxmlPath));
-                    Parent pluginView = loader.load();
+                Optional<Node> viewNodeOptional = pluginToLoad.getView(pluginClassLoader);
+
+                if (viewNodeOptional.isPresent()) {
+                    final Parent pluginView = (Parent) viewNodeOptional.get();
+                    System.out.println("DEBUG (Main): Plugin view obtained from plugin.");
 
                     Platform.runLater(() -> {
                         setContentWithFade(pluginView);
                         hideLoading();
-                        showInformationAlert("Plugin Dimuat", "Tampilan plugin '" + pluginToLoad.getName() + "' berhasil dimuat.");
-                        // Reset other controllers if necessary
-                        dashboardController = null;
-                        manajemenParselController = null;
-                        settingsController = null;
-                    });
-                } else if (widgetOptional.isPresent()) {
-                    Node pluginWidget = widgetOptional.get();
-                    Platform.runLater(() -> {
-                        setContentWithFade(pluginWidget);
-                        hideLoading();
-                        showInformationAlert("Plugin Dimuat", "Widget plugin '" + pluginToLoad.getName() + "' berhasil dimuat.");
-                        // Reset other controllers if necessary
+                        showInformationAlert("Plugin Dimuat", "Tampilan plugin '" + pluginToLoad.getName() + "' berhasil dimuat!");
                         dashboardController = null;
                         manajemenParselController = null;
                         settingsController = null;
                     });
                 } else {
+                    System.err.println("ERROR (Main): Plugin " + pluginToLoad.getName() + " does not provide any view or widget.");
                     Platform.runLater(() -> {
                         hideLoading();
                         showInformationAlert("Informasi Plugin", "Plugin '" + pluginToLoad.getName() + "' tidak menyediakan tampilan FXML atau widget.");
@@ -516,6 +518,7 @@ public class MainController implements Initializable {
                 }
 
             } catch (Exception e) {
+                System.err.println("FATAL ERROR (Main) during loadPluginPage: " + e.getMessage());
                 Platform.runLater(this::hideLoading);
                 e.printStackTrace();
                 showErrorAlert("Error Memuat Plugin", "Gagal memuat halaman plugin: " + e.getMessage());

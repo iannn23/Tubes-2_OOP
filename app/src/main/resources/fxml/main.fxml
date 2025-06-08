@@ -64,7 +64,7 @@
                <graphic>
                   <ImageView fitHeight="40.0" fitWidth="52.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../image/icon - Copy (3) - Copy.png" />
+                        <Image url="@../image/plugin.png" />
                      </image>
                   </ImageView>
                </graphic>

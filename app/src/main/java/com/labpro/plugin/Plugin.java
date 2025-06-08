@@ -7,7 +7,6 @@ public interface Plugin {
     String getDescription();
     void onEnable(PluginContext context);
     void onDisable();
-    Optional<Node> getWidget();
-    Optional<String> getFXMLPath();
-    
+    Optional<Node> getView(ClassLoader pluginClassLoader);
+
 }

@@ -27,15 +27,19 @@ public class PluginAnalyticsController implements Initializable {
 
     public void setPluginContext(PluginContext context) {
         this.pluginContext = context;
+        System.out.println("DEBUG (Controller): PluginContext set in PluginAnalyticsController.");
         // Panggil update data setelah konteks diset
         updateChartData();
     }
 
+    public PluginAnalyticsController() {
+    }
+
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        // Inisialisasi awal, mungkin tidak ada data saat ini
-        // Data akan diupdate ketika setPluginContext dipanggil
+        System.out.println("DEBUG (Controller): PluginAnalyticsController initialized.");
         if (refreshChartButton != null) {
+            System.out.println("DEBUG (Controller): Refresh button clicked.");
             refreshChartButton.setOnAction(event -> updateChartData());
         }
     }
