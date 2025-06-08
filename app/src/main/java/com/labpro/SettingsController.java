@@ -17,6 +17,7 @@ import java.lang.reflect.Method;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -384,6 +385,19 @@ public class SettingsController implements Initializable {
             currentDataLocation = newDataLocation;
             
             dataStoreManager = new DataStoreManager(newDataLocation, newDataFormat);
+            Path basePath = new File(".").getCanonicalFile().toPath();
+            Path dataPath = new File(newDataLocation).getCanonicalFile().toPath();
+            String relativePath = basePath.relativize(dataPath).toString();
+
+            String newAkunPath = relativePath + "/akun." + newDataFormat.toLowerCase();
+            String newKurirPath = relativePath + "/kurir." + newDataFormat.toLowerCase();
+            String newParselPath = relativePath + "/parsel." + newDataFormat.toLowerCase();
+            String newPengirimanPath = relativePath + "/pengiriman." + newDataFormat.toLowerCase();
+
+            AkunRepository.setDefaultPath(newAkunPath);
+            ParselRepository.setDefaultPath(newParselPath);
+            PengirimanRepository.setDefaultPath(newPengirimanPath);
+            KurirRepository.setDefaultPath(newKurirPath);
             
             updateSystemInformation();
             
@@ -505,6 +519,10 @@ public class SettingsController implements Initializable {
                 
                 // Reset current location
                 currentDataLocation = "data";
+                PengirimanRepository.setDefaultPath("data/pengiriman.json");
+                AkunRepository.setDefaultPath("data/akun.json");
+                KurirRepository.setDefaultPath("data/kurir.json");
+                ParselRepository.setDefaultPath("data/parsel.json");
                 
                 showSuccessAlert("Sukses", "Konfigurasi data store berhasil direset ke default!");
                 System.out.println("Data configuration reset to default");

@@ -5,10 +5,14 @@ import java.util.List;
 import com.labpro.model.Pengiriman;
 
 public class PengirimanRepository extends GenericRepository<Pengiriman> {
-    private static final String DEFAULT_PATH = "data/pengiriman.json";
+    private static String DEFAULT_PATH = "data/pengiriman.json";
 
     public PengirimanRepository(DataAdapter<List<Pengiriman>> adapter) {
         super(adapter, DEFAULT_PATH);
+    }
+
+    public static void setDefaultPath(String path) {
+        DEFAULT_PATH = path;
     }
 
     @Override
