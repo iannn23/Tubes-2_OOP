@@ -15,6 +15,7 @@
     "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
     "tanggalLahir" : "1995-12-01",
     "jenisKendaraan" : "Sepeda",
+    "lastLoginTime" : null,
     "umur" : 29
   },
   "status" : "Gagal",
@@ -32,8 +33,8 @@
     "beratGram" : 2500,
     "jenisBarang" : "Pakaian",
     "status" : "Registered",
-    "registered" : true,
-    "dimensiFormatted" : "50x30x20 cm"
+    "dimensiFormatted" : "50x30x20 cm",
+    "registered" : true
   }, {
     "id" : "P001",
     "panjangCm" : 30,
@@ -42,8 +43,8 @@
     "beratGram" : 1500,
     "jenisBarang" : "Elektronik",
     "status" : "Registered",
-    "registered" : true,
-    "dimensiFormatted" : "30x20x10 cm"
+    "dimensiFormatted" : "30x20x10 cm",
+    "registered" : true
   } ]
 }, {
   "id" : "PENG-2025-02",
@@ -62,6 +63,7 @@
     "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
     "tanggalLahir" : "1990-05-15",
     "jenisKendaraan" : "Motor",
+    "lastLoginTime" : null,
     "umur" : 35
   },
   "status" : "Menunggu",
@@ -79,8 +81,8 @@
     "beratGram" : 5000,
     "jenisBarang" : "Furniture",
     "status" : "Registered",
-    "registered" : true,
-    "dimensiFormatted" : "60x40x30 cm"
+    "dimensiFormatted" : "60x40x30 cm",
+    "registered" : true
   } ]
 }, {
   "id" : "PENG-2025-03",
@@ -89,11 +91,11 @@
   "tipe" : "Domestik",
   "customInfo" : null,
   "logStatus" : [ {
-    "status" : "Dikirim",
-    "timestamp" : "2025-06-07T19:06:37.627702205"
-  }, {
     "status" : "Menunggu_Kurir",
     "timestamp" : "2025-06-07T19:06:27.176115695"
+  }, {
+    "status" : "Dikirim",
+    "timestamp" : "2025-06-07T19:06:37.627702205"
   }, {
     "status" : "Menunggu",
     "timestamp" : "2025-06-07T19:06:06.263216201"
@@ -105,6 +107,7 @@
     "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
     "tanggalLahir" : "1990-05-15",
     "jenisKendaraan" : "Motor",
+    "lastLoginTime" : null,
     "umur" : 35
   },
   "status" : "Dikirim",
@@ -122,8 +125,8 @@
     "beratGram" : 800,
     "jenisBarang" : "Mainan",
     "status" : "Registered",
-    "registered" : true,
-    "dimensiFormatted" : "20x15x10 cm"
+    "dimensiFormatted" : "20x15x10 cm",
+    "registered" : true
   } ]
 }, {
   "id" : "PENG-2025-04",
@@ -142,6 +145,7 @@
     "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
     "tanggalLahir" : "1990-05-15",
     "jenisKendaraan" : "Motor",
+    "lastLoginTime" : null,
     "umur" : 35
   },
   "status" : "Diproses",
@@ -159,7 +163,45 @@
     "beratGram" : 22,
     "jenisBarang" : "22",
     "status" : "Registered",
-    "registered" : true,
-    "dimensiFormatted" : "22x22x22 cm"
+    "dimensiFormatted" : "22x22x22 cm",
+    "registered" : true
+  } ]
+}, {
+  "id" : "PENG-2025-05",
+  "noResi" : "RESI-005-08062025",
+  "tujuan" : "dasdf",
+  "tipe" : "Domestik",
+  "customInfo" : null,
+  "logStatus" : [ {
+    "status" : "Menunggu_Kurir",
+    "timestamp" : "2025-06-08T15:12:15.782909015"
+  } ],
+  "kurir" : {
+    "id" : "K002",
+    "nama" : "Siti Nurhaliza",
+    "jenisKelamin" : "Female",
+    "fotoPath" : "/Users/jonathankenanbudianto/Documents/screenshots/Screenshot 2025-06-02 at 11.22.29.png",
+    "tanggalLahir" : "1992-08-20",
+    "jenisKendaraan" : "Mobil",
+    "lastLoginTime" : null,
+    "umur" : 32
+  },
+  "status" : "Menunggu_Kurir",
+  "tanggalPembuatan" : "2025-06-08T15:12:15.782878748",
+  "tanggalDiperbarui" : "2025-06-08T15:12:15.782893414",
+  "namaPengirim" : "asdfasdf",
+  "noTelpPengirim" : "2342342344",
+  "namaPenerima" : "adsfasdf",
+  "noTelpPenerima" : "234234234234",
+  "listParsel" : [ {
+    "id" : "1233",
+    "panjangCm" : 23,
+    "lebarCm" : 333,
+    "tinggiCm" : 2121,
+    "beratGram" : 3444,
+    "jenisBarang" : "Elektronik",
+    "status" : "Registered",
+    "dimensiFormatted" : "23x333x2121 cm",
+    "registered" : true
   } ]
 } ]

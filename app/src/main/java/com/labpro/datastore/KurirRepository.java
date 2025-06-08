@@ -6,10 +6,14 @@ import java.util.stream.Collectors;
 import com.labpro.model.Kurir;
 
 public class KurirRepository extends GenericRepository<Kurir> {
-    private static final String DEFAULT_PATH = "data/kurir.json";
+    private static String DEFAULT_PATH = "data/kurir.json";
 
     public KurirRepository(DataAdapter<List<Kurir>> adapter) {
         super(adapter, DEFAULT_PATH);
+    }
+
+    public static void setDefaultPath(String path) {
+        DEFAULT_PATH = path;
     }
 
     @Override
