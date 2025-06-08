@@ -8,9 +8,4 @@
   "username" : "sititit",
   "password" : "password",
   "admin" : false
-}, {
-  "id" : "K001",
-  "username" : "yanto",
-  "password" : "ian123",
-  "admin" : false
 } ]

@@ -13,8 +13,11 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.labpro.datastore.AkunRepository;
 import com.labpro.datastore.JSONAdapter;
 import com.labpro.datastore.KurirRepository;
+import com.labpro.datastore.PengirimanRepository;
 import com.labpro.model.Akun;
 import com.labpro.model.Kurir;
+import com.labpro.model.Pengiriman;
+import com.labpro.model.Status;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -156,6 +159,17 @@ public class ManajemenKurirController implements Initializable {
 
                 AkunRepository akunRepo = new AkunRepository(new JSONAdapter<>(new TypeReference<List<Akun>>() {}));
                 akunRepo.delete(k.getId());
+
+                PengirimanRepository pengirimanRepo = new PengirimanRepository(new JSONAdapter<>(new TypeReference<List<Pengiriman>>() {}));
+                List<Pengiriman> semuaPengiriman = pengirimanRepo.findAll();
+                for (Pengiriman p : semuaPengiriman) {
+                    if (p.getKurir().getId() != null && p.getKurir().getId().equals(k.getId())) {
+                        if (p.getStatus() == Status.Menunggu_Kurir || p.getStatus() == Status.Dikirim) {
+                            p.setStatus(Status.Gagal);
+                        }
+                    }
+                pengirimanRepo.update(p);
+                }
                 refreshList();
             }
         });

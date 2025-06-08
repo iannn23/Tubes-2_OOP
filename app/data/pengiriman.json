@@ -5,11 +5,11 @@
   "tipe" : "Domestik",
   "customInfo" : null,
   "logStatus" : [ {
-    "status" : "Dikirim",
-    "timestamp" : "2025-06-07T19:06:37.627702205"
-  }, {
     "status" : "Menunggu_Kurir",
     "timestamp" : "2025-06-07T19:06:27.176115695"
+  }, {
+    "status" : "Dikirim",
+    "timestamp" : "2025-06-07T19:06:37.627702205"
   }, {
     "status" : "Menunggu",
     "timestamp" : "2025-06-07T19:06:06.263216201"
@@ -43,6 +43,47 @@
     "jenisBarang" : "Mainan",
     "status" : "Registered",
     "dimensiFormatted" : "20x15x10 cm",
+    "registered" : true
+  } ]
+}, {
+  "id" : "PENG-2025-02",
+  "noResi" : "RESI-002-08062025",
+  "tujuan" : "surabaya",
+  "tipe" : "Domestik",
+  "customInfo" : null,
+  "logStatus" : [ {
+    "status" : "Dikirim",
+    "timestamp" : "2025-06-08T14:47:53.615749"
+  } ],
+  "kurir" : {
+    "id" : "K001",
+    "nama" : "ian",
+    "jenisKelamin" : "Male",
+    "fotoPath" : "src/main/resources/image/1749366779920_Burpy.jpeg",
+    "tanggalLahir" : "2019-06-18",
+    "jenisKendaraan" : "Mobil",
+    "username" : "yanto",
+    "password" : "ian123",
+    "umur" : 5,
+    "deleted" : false,
+    "admin" : false
+  },
+  "status" : "Gagal",
+  "tanggalPembuatan" : "2025-06-08T14:47:53.615726178",
+  "tanggalDiperbarui" : "2025-06-08T14:47:53.615743898",
+  "namaPengirim" : "ian",
+  "noTelpPengirim" : "085755434323",
+  "namaPenerima" : "yanto",
+  "noTelpPenerima" : "085755377318",
+  "listParsel" : [ {
+    "id" : "1233",
+    "panjangCm" : 23,
+    "lebarCm" : 333,
+    "tinggiCm" : 2121,
+    "beratGram" : 3444,
+    "jenisBarang" : "Elektronik",
+    "status" : "Registered",
+    "dimensiFormatted" : "23x333x2121 cm",
     "registered" : true
   } ]
 } ]
