@@ -38,6 +38,7 @@ public class CreateKurirController {
    @FXML private ImageView fotoPreview;
 
    private final String DEFAULT_FOTO_PATH = "src/main/resources/image/icon - Copy (2).png";
+   private String copiedImageFileName = null;
 
     private Kurir kurirToUpdate = null;
     private ManajemenKurirController parentController;
@@ -65,12 +66,19 @@ public class CreateKurirController {
                new Alert(Alert.AlertType.WARNING, "Username dan password tidak boleh kosong.").showAndWait();
                return;
             }
-             String path = inputFotoPath.getText().isBlank() ? DEFAULT_FOTO_PATH : inputFotoPath.getText();
+            // String path = inputFotoPath.getText().isBlank() ? DEFAULT_FOTO_PATH : inputFotoPath.getText();
+
+            String finalFotoPath;
+            if (copiedImageFileName != null) {
+                finalFotoPath = "src/main/resources/image/" + copiedImageFileName;
+            } else {
+                finalFotoPath = inputFotoPath.getText().isBlank() ? DEFAULT_FOTO_PATH : inputFotoPath.getText();
+            }
             KurirRepository repo = new KurirRepository(new JSONAdapter<>(new TypeReference<List<Kurir>>() {}));
+            AkunRepository akunRepo = new AkunRepository(new JSONAdapter<>(new TypeReference<List<Akun>>() {}));
             if (kurirToUpdate == null) {
                 List<Kurir> allKurir = repo.findAll();
                 String nextId = generateNextKurirId(allKurir);
-               AkunRepository akunRepo = new AkunRepository(new JSONAdapter<>(new TypeReference<List<Akun>>() {}));
 
                if (akunRepo.findByUsername(inputUsername.getText()) != null) {
                   new Alert(Alert.AlertType.WARNING, "Username sudah digunakan.").showAndWait();
@@ -87,7 +95,8 @@ public class CreateKurirController {
                baru.setUsername(inputUsername.getText());
                baru.setPassword(inputPassword.getText());
                baru.setAdmin(false);
-               baru.setFotoPath(path);
+            //    baru.setFotoPath(path);
+                baru.setFotoPath(finalFotoPath);
                repo.save(baru);
 
                Akun akunBaru = Akun.buatAkun(nextId, inputUsername.getText(), inputPassword.getText(), false);
@@ -101,7 +110,8 @@ public class CreateKurirController {
                kurirToUpdate.setUsername(inputUsername.getText());
                kurirToUpdate.setPassword(inputPassword.getText());
                kurirToUpdate.setAdmin(false);
-               kurirToUpdate.setFotoPath(path);
+            //    kurirToUpdate.setFotoPath(path);
+               kurirToUpdate.setFotoPath(finalFotoPath);
                repo.update(kurirToUpdate);
             }
             closeWindow();
@@ -157,8 +167,30 @@ public class CreateKurirController {
         File selectedFile = fileChooser.showOpenDialog(btnSimpan.getScene().getWindow());
 
         if (selectedFile != null) {
-            inputFotoPath.setText(selectedFile.getAbsolutePath());
-            fotoPreview.setImage(new Image(selectedFile.toURI().toString()));
+            // inputFotoPath.setText(selectedFile.getAbsolutePath());
+            // fotoPreview.setImage(new Image(selectedFile.toURI().toString()));
+
+             try {
+            // Tentukan nama file dan folder tujuan
+            String targetDir = "src/main/resources/image/";
+            String fileName = System.currentTimeMillis() + "_" + selectedFile.getName(); // nama unik
+            File targetFile = new File(targetDir + fileName);
+
+            // Salin file
+            java.nio.file.Files.copy(
+                selectedFile.toPath(),
+                targetFile.toPath(),
+                java.nio.file.StandardCopyOption.REPLACE_EXISTING
+            );
+
+            // Simpan nama file saja (relatif path)
+            copiedImageFileName = fileName;
+            inputFotoPath.setText(targetFile.getAbsolutePath());
+            fotoPreview.setImage(new Image(targetFile.toURI().toString()));
+
+        } catch (Exception e) {
+            new Alert(Alert.AlertType.ERROR, "Gagal upload gambar: " + e.getMessage()).showAndWait();
+        }
         }
     }
 

@@ -9,13 +9,8 @@
   "password" : "password",
   "admin" : false
 }, {
-  "id" : "K005",
-  "username" : "agus",
-  "password" : "agusganteng",
-  "admin" : false
-}, {
-  "id" : "K005",
-  "username" : "agus123",
-  "password" : "agusganteng",
+  "id" : "K001",
+  "username" : "yanto",
+  "password" : "ian123",
   "admin" : false
 } ]

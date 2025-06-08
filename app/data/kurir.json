@@ -1,13 +1,13 @@
 [ {
-  "id" : "K005",
-  "nama" : "agus",
+  "id" : "K001",
+  "nama" : "ian",
   "jenisKelamin" : "Male",
-  "fotoPath" : "/mnt/c/Users/ASUS/Downloads/0 1.png",
-  "tanggalLahir" : "2020-06-09",
-  "jenisKendaraan" : "mobil",
-  "username" : "agus123",
-  "password" : "agusganteng",
-  "umur" : 4,
+  "fotoPath" : "src/main/resources/image/1749366779920_Burpy.jpeg",
+  "tanggalLahir" : "2019-06-18",
+  "jenisKendaraan" : "Mobil",
+  "username" : "yanto",
+  "password" : "ian123",
+  "umur" : 5,
   "deleted" : false,
   "admin" : false
 } ]
