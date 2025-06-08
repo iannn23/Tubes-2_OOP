@@ -65,7 +65,7 @@
   "tinggiCm" : 2121,
   "beratGram" : 3444,
   "jenisBarang" : "Elektronik",
-  "status" : "Unregistered",
+  "status" : "Registered",
   "dimensiFormatted" : "23x333x2121 cm",
-  "registered" : false
+  "registered" : true
 } ]
