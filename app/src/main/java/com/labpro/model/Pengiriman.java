@@ -240,21 +240,6 @@ public class Pengiriman {
         if (status == null) {
             throw new IllegalArgumentException("Status tidak boleh null");
         }
-        if (this.status != null && this.status == status) {
-            throw new IllegalStateException("Status tidak boleh sama dengan status sebelumnya");
-        }
-        if (this.status != null && this.status == Status.Tiba_Di_Tujuan) {
-            throw new IllegalStateException("Tidak bisa mengubah status dari Selesai ke status lain");
-        }
-        if (this.status != null && this.status == Status.Gagal) {
-            throw new IllegalStateException("Tidak bisa mengubah status dari Gagal ke status lain");
-        }
-        if (this.status != null && this.status == Status.Menunggu_Kurir && (status == Status.Diproses || status == Status.Menunggu)) {
-            throw new IllegalStateException("Tidak bisa mengubah status dari Menunggu Kurir ke Diproses atau Menunggu Konfirmasi");
-        }
-        if (this.status != null && this.status == Status.Diproses && status == Status.Menunggu) {
-            throw new IllegalStateException("Tidak bisa mengubah status dari Diproses ke Menunggu Konfirmasi");
-        }
         this.status = status;
     }
 
@@ -331,9 +316,6 @@ public class Pengiriman {
     public void setListParsel(List<Parsel> listParsel) {
         if (listParsel == null) {
             throw new IllegalArgumentException("ListParsel tidak boleh null");
-        }
-        if (listParsel.isEmpty()) {
-            throw new IllegalArgumentException("ListParsel tidak boleh kosong");
         }
         this.listParsel = listParsel;
     }

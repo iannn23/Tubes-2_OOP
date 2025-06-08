@@ -11,21 +11,15 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import com.labpro.model.Akun;
-import com.labpro.model.Kurir;
 import com.labpro.utils.SceneManager;
 import com.labpro.exception.LoginException;
-import com.labpro.datastore.KurirRepository;
-import com.labpro.datastore.DataAdapter;
-import com.labpro.datastore.JSONAdapter;
-import com.fasterxml.jackson.core.type.TypeReference;
 
-import java.time.LocalDateTime;
-import java.util.List;
 import lombok.Getter;
 import lombok.Setter;
 
 @Getter
 @Setter
+
 public class LoginController {
 
     @FXML private TextField usernameField;
@@ -34,13 +28,6 @@ public class LoginController {
     private String currentAccountID;
 
     private Stage primaryStage; // simpan stage untuk diganti
-    private KurirRepository kurirRepo;
-
-    public LoginController() {
-        // Initialize kurir repository untuk tracking login
-        DataAdapter<List<Kurir>> kurirAdapter = new JSONAdapter<>(new TypeReference<List<Kurir>>() {});
-        kurirRepo = new KurirRepository(kurirAdapter);
-    }
 
     public void changeScene(String fxmlFile, String title) {
         try {
@@ -63,7 +50,8 @@ public class LoginController {
         }
     }
 
-    public void handleLogin() { 
+    public void handleLogin() { // handle login
+        // lakukan validasi format dahulu
         System.out.println("Attempting login...");
         String username = usernameField.getText().trim();
         String password = passwordField.getText().trim();
@@ -73,7 +61,7 @@ public class LoginController {
         }
 
         try {
-            Akun target = new Akun(); 
+            Akun target = new Akun(); // construct akun untuk menyimpan info akun apabila ditemukan
             target = target.validateLogin(username, password);
             this.currentAccountID = target.getId();
             System.out.println(this.currentAccountID);
@@ -86,34 +74,12 @@ public class LoginController {
         }
     }
 
-    /**
-     * Update waktu login terakhir kurir untuk sistem notifikasi
-     */
-    private void updateKurirLoginTime(String kurirId) {
-        try {
-            List<Kurir> allKurir = kurirRepo.findAll();
-            
-            for (Kurir kurir : allKurir) {
-                if (kurir.getNama().equals(kurirId)) { 
-                    LocalDateTime loginTime = LocalDateTime.now();
-                    kurir.setLastLoginTime(loginTime);
-                    kurirRepo.update(kurir);
-                    
-                    System.out.println("Login time updated untuk kurir: " + kurir.getNama() + 
-                                     " pada: " + loginTime);
-                    break;
-                }
-            }
-        } catch (Exception e) {
-            System.err.println("Error updating kurir login time: " + e.getMessage());
-        }
-    }
-
     public void navigateToDashboard(Akun user) {
         Stage stage = (Stage) usernameField.getScene().getWindow();
         SceneManager sceneManager = new SceneManager(stage);
         if (user.isAdmin()) {
             sceneManager.showAdminDashboard(user);   
+            // loadAdminDashboard(user);
         }
         else {
             System.out.println(user.getId());

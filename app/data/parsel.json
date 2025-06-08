@@ -26,8 +26,8 @@
   "beratGram" : 2000,
   "jenisBarang" : "Buku",
   "status" : "Registered",
-  "registered" : true,
-  "dimensiFormatted" : "40x25x15 cm"
+  "dimensiFormatted" : "40x25x15 cm",
+  "registered" : true
 }, {
   "id" : "P004",
   "panjangCm" : 60,
@@ -46,28 +46,7 @@
   "beratGram" : 800,
   "jenisBarang" : "Mainan",
   "status" : "Registered",
-  "registered" : true,
-  "dimensiFormatted" : "20x15x10 cm"
-}, {
-  "id" : "2",
-  "panjangCm" : 22,
-  "lebarCm" : 22,
-  "tinggiCm" : 22,
-  "beratGram" : 2,
-  "jenisBarang" : "2",
-  "status" : "not_registered",
-  "registered" : true,
-  "dimensiFormatted" : "22x22x22 cm"
-  "registered" : true
-}, {
-  "id" : "222",
-  "panjangCm" : 22,
-  "lebarCm" : 22,
-  "tinggiCm" : 22,
-  "beratGram" : 22,
-  "jenisBarang" : "22",
-  "status" : "Registered",
-  "dimensiFormatted" : "22x22x22 cm",
+  "dimensiFormatted" : "20x15x10 cm",
   "registered" : true
 }, {
   "id" : "1233",
