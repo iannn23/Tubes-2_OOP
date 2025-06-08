@@ -30,36 +30,36 @@
         <HBox alignment="CENTER_LEFT" layoutX="27.0" layoutY="94.0" prefHeight="96.0" prefWidth="954.0" spacing="15.0" style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 15;">
             <children>
                 <!-- Search Field -->
-                <VBox spacing="5.0">
-                    <children>
-                        <Label style="-fx-font-weight: bold; -fx-text-fill: #4a4a4a;" text="Pencarian:" />
-                        <TextField fx:id="fieldPencarian" prefWidth="200.0" promptText="Cari nama atau kendaraan..." style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-border-color: #ddd;" />
-                    </children>
-                </VBox>
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <TextField fx:id="searchField" prefHeight="36.0" prefWidth="200.0" promptText="Cari ID, nama, atau kendaraan..." />
+                    <Button fx:id="searchButton" onAction="#handleSearch" prefHeight="36.0" styleClass="button-navy" text="Search" />
+                </HBox>
 
                 <!-- Spacer -->
                 <Region HBox.hgrow="ALWAYS" />
-                  <Button fx:id="btnTambahKurir" onAction="#onTambahKurir" prefWidth="150.0" styleClass="button-navy" text="Tambah Kurir +" />
 
                 <!-- Action Buttons -->
-                <HBox alignment="CENTER" prefHeight="34.0" prefWidth="246.0" spacing="8.0" />
+                <HBox alignment="CENTER" prefHeight="34.0" prefWidth="246.0" spacing="8.0">
+               <children>
+                        <Button fx:id="btnTambahKurir" onAction="#onTambahKurir" prefHeight="36.0" prefWidth="150.0" styleClass="button-navy" text="Tambah Kurir +" />
+               </children></HBox>
             </children>
         </HBox>
 
         <!-- Header Tabel -->
-        <HBox alignment="CENTER_LEFT" layoutX="27.0" layoutY="199.0" prefHeight="42.0" prefWidth="954.0" spacing="20.0" style="-fx-background-color: #072138; -fx-padding: 12; -fx-background-radius: 10 10 0 0">
+        <HBox alignment="CENTER_LEFT" layoutX="27.0" layoutY="199.0" prefHeight="42.0" prefWidth="954.0" spacing="16.0" style="-fx-background-color: #072138; -fx-padding: 12; -fx-background-radius: 10 10 0 0">
             <children>
-                <Label prefWidth="80" style="-fx-text-fill: white; -fx-font-weight: bold;" text="ID" />
-                <Label prefWidth="80" style="-fx-text-fill: white; -fx-font-weight: bold;" text="Foto" />
-                <Label prefWidth="150" style="-fx-text-fill: white; -fx-font-weight: bold;" text="Nama" />
-                <Label prefWidth="150" style="-fx-text-fill: white; -fx-font-weight: bold;" text="Jenis Kelamin" />
-                <Label prefWidth="120" style="-fx-text-fill: white; -fx-font-weight: bold;" text="Tanggal Lahir" />
-                <Label prefWidth="150" style="-fx-text-fill: white; -fx-font-weight: bold;" text="Kendaraan" />
+                <Label prefWidth="80" style="-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold;" text="ID" />
+                <Label prefWidth="50" style="-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold;" text="Foto" />
+                <Label prefWidth="120" style="-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold;" text="Nama" />
+                <Label prefWidth="150" style="-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold;" text="Jenis Kelamin" />
+                <Label prefWidth="150" style="-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold;" text="Tanggal Lahir" />
+                <Label prefWidth="150" style="-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold;" text="Kendaraan" />
             </children>
         </HBox>
 
         <!-- Daftar Kurir -->
-        <VBox fx:id="kurirContainer" layoutX="27.0" layoutY="247.0" prefHeight="412.0" prefWidth="954.0" spacing="20" />
+        <VBox fx:id="kurirContainer" layoutX="27.0" layoutY="247.0" prefHeight="412.0" prefWidth="954.0" spacing="8" />
 
         <!-- Pagination -->
         <Button fx:id="prevButton" layoutX="789.0" layoutY="667.0" prefHeight="34.0" prefWidth="89.0" styleClass="button-navy" text="Previous" />

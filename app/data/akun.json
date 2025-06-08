@@ -18,14 +18,4 @@
   "username" : "agus123",
   "password" : "agusganteng",
   "admin" : false
-}, {
-  "id" : "K006",
-  "username" : "agus123WERQW",
-  "password" : "DASADSADASDAS",
-  "admin" : false
-}, {
-  "id" : "K007",
-  "username" : "odycantik",
-  "password" : "odyyaaaaa",
-  "admin" : false
 } ]

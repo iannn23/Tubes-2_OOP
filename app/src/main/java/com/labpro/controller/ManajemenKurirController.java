@@ -2,13 +2,18 @@ package com.labpro.controller;
 
 import java.io.IOException;
 import java.net.URL;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.ResourceBundle;
+import java.util.stream.Collectors;
 
 import com.fasterxml.jackson.core.type.TypeReference;
+import com.labpro.datastore.AkunRepository;
 import com.labpro.datastore.JSONAdapter;
 import com.labpro.datastore.KurirRepository;
+import com.labpro.model.Akun;
 import com.labpro.model.Kurir;
 
 import javafx.fxml.FXML;
@@ -22,6 +27,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
@@ -41,6 +47,10 @@ public class ManajemenKurirController implements Initializable {
     @FXML private VBox kurirContainer;
     @FXML private Button nextButton, prevButton;
     @FXML private Button btnTambahKurir;
+    @FXML private TextField searchField;
+    @FXML private Button searchButton;
+
+    private List<Kurir> allKurirs;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -66,6 +76,7 @@ public class ManajemenKurirController implements Initializable {
     public void refreshList() {
         KurirRepository repo = new KurirRepository(new JSONAdapter<>(new TypeReference<List<Kurir>>() {}));
         listKurir = new ArrayList<>(repo.findAll());
+        allKurirs = new ArrayList<>(listKurir);
         loadPage(currentPage);
     }
 
@@ -82,20 +93,26 @@ public class ManajemenKurirController implements Initializable {
         nextButton.setDisable(end >= listKurir.size());
     }
 
+    private Label createStyledLabel(String text) {
+        Label label = new Label(text);
+        label.setStyle("-fx-font-size: 12px;");
+        return label;
+    }
+
     private HBox createKurirBox(Kurir k) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd MMMM yyyy", new Locale("id", "ID"));
+
         HBox box = new HBox(20);
         box.setAlignment(Pos.CENTER_LEFT);
         box.setStyle("-fx-background-color: white; -fx-padding: 10 15; -fx-background-radius: 8;");
         box.setPrefHeight(40);
 
-        //Kolom
-        Label id = new Label(k.getId());
-        Label nama = new Label(k.getNama());
-        Label gender = new Label(k.getJenisKelamin().name());
-        Label umur = new Label(k.getUmur() + " tahun");
-        Label kendaraan = new Label(k.getJenisKendaraan());
+        Label id = createStyledLabel(k.getId());
+        Label nama = createStyledLabel(k.getNama());
+        Label gender = createStyledLabel(k.getJenisKelamin().name());
+        Label tanggalLahir = createStyledLabel(k.getTanggalLahir().format(formatter));
+        Label kendaraan = createStyledLabel(k.getJenisKendaraan());
 
-        // Foto sebagai thumbnail
         ImageView fotoView = new ImageView();
         try {
             fotoView.setImage(new Image("file:" + k.getFotoPath(), 50, 50, true, true));
@@ -105,7 +122,6 @@ public class ManajemenKurirController implements Initializable {
         fotoView.setPreserveRatio(true);
         fotoView.setFitHeight(40);
 
-        // Klik thumbnail untuk preview
         fotoView.setOnMouseClicked(e -> {
             Stage previewStage = new Stage();
             ImageView fullView = new ImageView(new Image("file:" + k.getFotoPath()));
@@ -118,17 +134,17 @@ public class ManajemenKurirController implements Initializable {
             previewStage.show();
         });
 
-        // Tombol Edit
         ImageView iconEdit = new ImageView(new Image(getClass().getResource("/image/edit.png").toExternalForm()));
         iconEdit.setFitHeight(20); iconEdit.setFitWidth(20);
         Button btnEdit = new Button("", iconEdit);
         btnEdit.getStyleClass().add("icon-button");
         btnEdit.setOnAction(e -> showUpdateForm(k));
+        btnEdit.setStyle("-fx-padding: 4;");
 
-        // Tombol Delete
         ImageView iconDelete = new ImageView(new Image(getClass().getResource("/image/Trash 2.png").toExternalForm()));
         iconDelete.setFitHeight(20); iconDelete.setFitWidth(20);
         Button btnDelete = new Button("", iconDelete);
+        btnDelete.setStyle("-fx-padding: 4;");
         btnDelete.getStyleClass().add("icon-button");
         btnDelete.setOnAction(e -> {
             Alert alert = new Alert(Alert.AlertType.CONFIRMATION, "Hapus kurir ini?", ButtonType.YES, ButtonType.NO);
@@ -137,25 +153,29 @@ public class ManajemenKurirController implements Initializable {
             if (alert.showAndWait().orElse(ButtonType.NO) == ButtonType.YES) {
                 KurirRepository repo = new KurirRepository(new JSONAdapter<>(new TypeReference<List<Kurir>>() {}));
                 repo.delete(k.getId());
+
+                AkunRepository akunRepo = new AkunRepository(new JSONAdapter<>(new TypeReference<List<Akun>>() {}));
+                akunRepo.delete(k.getId());
                 refreshList();
             }
         });
 
-        // Penataan kolom dan tombol
-    id.setPrefWidth(80);
-    fotoView.setFitWidth(40);
-    nama.setPrefWidth(150);
-    gender.setPrefWidth(150);
-    umur.setPrefWidth(120);
-    kendaraan.setPrefWidth(150);
+        id.setPrefWidth(80);
+        fotoView.setFitWidth(40);
+        nama.setPrefWidth(120);
+        gender.setPrefWidth(150);
+        tanggalLahir.setPrefWidth(150);
+        kendaraan.setPrefWidth(150);
 
 
-    Region spacer = new Region();
-    HBox.setHgrow(spacer, Priority.ALWAYS);
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
 
-    HBox actions = new HBox(10, btnEdit, btnDelete);
-    box.getChildren().addAll(id, fotoView, nama, gender, umur, kendaraan, spacer, actions);
-    return box;
+        HBox actions = new HBox(10, btnEdit, btnDelete);
+        actions.setAlignment(Pos.CENTER);
+        actions.setPrefHeight(40);
+        box.getChildren().addAll(id, fotoView, nama, gender, tanggalLahir, kendaraan, spacer, actions);
+        return box;
     }
 
 
@@ -221,4 +241,31 @@ public class ManajemenKurirController implements Initializable {
         stage.setTitle("Tambah Kurir");
         stage.show();
     }
+
+    private void renderKurirTable(List<Kurir> kurirs) {
+        kurirContainer.getChildren().clear();
+        listKurir = kurirs;
+        currentPage = 0;
+        loadPage(currentPage);
+    }
+
+    @FXML
+    private void handleSearch() {
+        String keyword = searchField.getText().toLowerCase().trim();
+        if (keyword.isEmpty()) {
+            renderKurirTable(allKurirs);
+            return;
+        }
+
+        List<Kurir> filtered = allKurirs.stream()
+            .filter(kurir ->
+                kurir.getId().toLowerCase().contains(keyword) ||
+                kurir.getNama().toLowerCase().contains(keyword) ||
+                kurir.getJenisKendaraan().toLowerCase().contains(keyword)
+            )
+            .collect(Collectors.toList());
+
+        renderKurirTable(filtered);
+    }
+
 }

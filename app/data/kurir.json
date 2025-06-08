@@ -7,7 +7,7 @@
   "jenisKendaraan" : "mobil",
   "username" : "agus123",
   "password" : "agusganteng",
-  "admin" : false,
+  "umur" : 4,
   "deleted" : false,
-  "umur" : 4
+  "admin" : false
 } ]

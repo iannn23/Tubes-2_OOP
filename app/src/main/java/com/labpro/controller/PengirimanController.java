@@ -1,44 +1,47 @@
 package com.labpro.controller;
 
+import java.io.IOException;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
-import java.io.IOException;
-import java.net.URL;
-import javafx.fxml.Initializable;
+
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.labpro.datastore.DataAdapter;
+import com.labpro.datastore.JSONAdapter;
+import com.labpro.datastore.ParselRepository;
+import com.labpro.datastore.PengirimanRepository;
+import com.labpro.model.Parsel;
+import com.labpro.model.Pengiriman;
+import com.labpro.model.SearchSystem.KeywordSpecification;
+import com.labpro.model.SearchSystem.MainSearcher;
+import com.labpro.model.SearchSystem.Specification;
+import com.labpro.model.SearchSystem.StatusSpecification;
+import com.labpro.model.SearchSystem.TipeSpecification;
+import com.labpro.model.Status;
+
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Dialog;
+import javafx.scene.control.DialogPane;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
-import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-import javafx.scene.image.Image;
-import javafx.scene.control.Dialog;
-import javafx.scene.control.DialogPane;
-import javafx.scene.control.ButtonType;
-import javafx.scene.image.ImageView;
-import javafx.scene.control.TextField;
-import javafx.fxml.FXMLLoader;
-
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.labpro.datastore.DataAdapter;
-import com.labpro.datastore.JSONAdapter;
-import com.labpro.datastore.PengirimanRepository;
-import com.labpro.model.Pengiriman;
-import com.labpro.model.Status;
-import com.labpro.model.SearchSystem.Specification;
-import com.labpro.model.SearchSystem.KeywordSpecification;
-import com.labpro.model.SearchSystem.MainSearcher;
-import com.labpro.model.SearchSystem.StatusSpecification;
-import com.labpro.model.SearchSystem.TipeSpecification;
 
 
 
@@ -230,6 +233,16 @@ public class PengirimanController implements Initializable {
             if (alert.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
                 DataAdapter<List<Pengiriman>> pengirimanAdapter = new JSONAdapter<>(new TypeReference<List<Pengiriman>>() {});
                 PengirimanRepository pengirimanRepo = new PengirimanRepository(pengirimanAdapter);
+                List<Parsel> parselList = p.getListParsel();
+                DataAdapter<List<Parsel>> parselAdapter = new JSONAdapter<>(
+                        new TypeReference<List<Parsel>>() {
+                        });
+                ParselRepository parselRepo = new ParselRepository(parselAdapter);
+                for (Parsel parsel : parselList) {
+                    parsel.setStatus("Unregistered");
+                    parselRepo.update(parsel);
+                }
+                
                 pengirimanRepo.delete(p.getId());
                 refreshList();
             }
@@ -239,6 +252,7 @@ public class PengirimanController implements Initializable {
         btnDetail.getStyleClass().add("icon-button");
         btnEdit.getStyleClass().add("icon-button");
         btnEdit.setDisable(p.getStatus().toString()==Status.Tiba_Di_Tujuan.toString() || p.getStatus().toString()==Status.Gagal.toString() || p.getStatus().toString()==Status.Dikirim.toString());
+        btnDelete.setDisable(p.getStatus().toString()==Status.Tiba_Di_Tujuan.toString() || p.getStatus().toString()==Status.Gagal.toString() || p.getStatus().toString()==Status.Dikirim.toString());
         btnDelete.getStyleClass().add("icon-button");
         HBox buttonBar = new HBox(btnDetail, btnEdit, btnDelete);
         buttonBar.setStyle("-fx-alignment: center; -fx-spacing: 15; -fx-padding: 0 0 0 30;");

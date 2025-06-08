@@ -30,7 +30,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Button fx:id="btnLaporan" onAction="#loadLaporan" prefHeight="68.0" prefWidth="253.0" styleClass="button-navbar" text="Manajemen&#10;Parsel">
+            <Button fx:id="btnLaporan" onAction="#loadManajemenParsel" prefHeight="68.0" prefWidth="253.0" styleClass="button-navbar" text="Manajemen&#10;Parsel">
                <graphic>
                   <ImageView fitHeight="40.0" fitWidth="52.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -88,6 +88,9 @@
             </ImageView>
          </graphic>
       </MenuButton>
-      <AnchorPane fx:id="contentPane" layoutX="291.0" prefHeight="720.0" prefWidth="1041.0" />
+      <AnchorPane fx:id="contentPane" layoutX="291.0" prefHeight="720.0" prefWidth="1041.0">
+         <children>
+            <ProgressIndicator fx:id="loadingIndicator" layoutX="506.0" layoutY="339.0" prefWidth="230.0" progress="0.0" scaleX="10.0" scaleY="10.0" visible="false" />
+         </children></AnchorPane>
    </children>
 </AnchorPane>

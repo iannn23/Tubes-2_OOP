@@ -15,18 +15,22 @@ import com.labpro.datastore.KurirRepository;
 import com.labpro.model.Akun;
 import com.labpro.model.Kurir;
 
+import javafx.animation.FadeTransition;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuButton;
+import javafx.scene.control.ProgressIndicator;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
 
 public class MainController implements Initializable {
@@ -41,6 +45,9 @@ public class MainController implements Initializable {
     // Komponen digital clock untuk dashboard
     @FXML private Label dashboardClockLabel;
     @FXML private Label dashboardDateLabel;
+
+    // Komponen loading
+    @FXML private ProgressIndicator loadingIndicator;
 
     // Threading untuk digital clock
     private Thread digitalClockThread;
@@ -82,47 +89,34 @@ public class MainController implements Initializable {
 
     @FXML
     public void loadDashboard() throws Exception {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/Dashboard.fxml"));
-        AnchorPane pane = loader.load();
-        contentPane.getChildren().removeIf(node -> node != userDropDown);
-        AnchorPane.setTopAnchor(pane, 0.0);
-        AnchorPane.setBottomAnchor(pane, 0.0);
-        AnchorPane.setLeftAnchor(pane, 0.0);
-        AnchorPane.setRightAnchor(pane, 0.0);
-        contentPane.getChildren().add(pane);
-        userDropDown.toFront();
+        showLoading();
+        new Thread(() -> {
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/Dashboard.fxml"));
+                AnchorPane pane = loader.load();
 
-        dashboardController = loader.getController();
+                dashboardController = loader.getController();
+                settingsController = null;
 
-        try {
-            dashboardClockLabel = (Label) pane.lookup("#dashboardClockLabel");
-            dashboardDateLabel = (Label) pane.lookup("#dashboardDateLabel");
-        } catch (Exception e) {
-            dashboardClockLabel = null;
-            dashboardDateLabel = null;
-        }
+                try {
+                    dashboardClockLabel = (Label) pane.lookup("#dashboardClockLabel");
+                    dashboardDateLabel = (Label) pane.lookup("#dashboardDateLabel");
+                } catch (Exception e) {
+                    dashboardClockLabel = null;
+                    dashboardDateLabel = null;
+                }
 
-        settingsController = null;
+                Platform.runLater(() -> {
+                    setContentWithFade(pane);
+                    hideLoading();
+                });
+
+            } catch (Exception e) {
+                Platform.runLater(this::hideLoading);
+                e.printStackTrace();
+            }
+        }).start();
         
-        System.out.println("Dashboard loaded successfully");
-    }
-
-    @FXML
-    private void loadTransaksi() throws Exception {
-        AnchorPane pane = FXMLLoader.load(getClass().getResource("/fxml/Transaksi.fxml"));
-        contentPane.getChildren().removeIf(node -> node != userDropDown);
-        AnchorPane.setTopAnchor(pane, 0.0);
-        AnchorPane.setBottomAnchor(pane, 0.0);
-        AnchorPane.setLeftAnchor(pane, 0.0);
-        AnchorPane.setRightAnchor(pane, 0.0);
-        contentPane.getChildren().add(pane);
-        userDropDown.toFront();
-
-        dashboardClockLabel = null;
-        dashboardDateLabel = null;
-        settingsController = null;
-        
-        System.out.println("Transaksi page loaded successfully");
     }
 
     @FXML
@@ -173,76 +167,85 @@ public class MainController implements Initializable {
     }
 
     @FXML
-    private void loadLaporan() throws Exception {
-        // Load halaman Manajemen Parsel yang sudah dibuat
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/ManajemenParsel.fxml"));
-        AnchorPane pane = loader.load();
-        contentPane.getChildren().removeIf(node -> node != userDropDown);
-        AnchorPane.setTopAnchor(pane, 0.0);
-        AnchorPane.setBottomAnchor(pane, 0.0);
-        AnchorPane.setLeftAnchor(pane, 0.0);
-        AnchorPane.setRightAnchor(pane, 0.0);
-        contentPane.getChildren().add(pane);
-        userDropDown.toFront();
+    private void loadManajemenParsel() throws Exception {
+        showLoading();
+        new Thread(() -> {
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/ManajemenParsel.fxml"));
+                AnchorPane pane = loader.load();
 
-        // Simpan reference ke controller untuk keperluan refresh data
-        manajemenParselController = loader.getController();
+                // Simpan reference ke controller untuk keperluan refresh data
+                manajemenParselController = loader.getController();
 
-        // Reset clock labels dan settings controller
-        dashboardClockLabel = null;
-        dashboardDateLabel = null;
-        settingsController = null;
+                // Reset clock labels dan settings controller
+                dashboardClockLabel = null;
+                dashboardDateLabel = null;
+                settingsController = null;
 
-        System.out.println("Manajemen Parsel page loaded successfully");
+                Platform.runLater(() -> {
+                    setContentWithFade(pane);
+                    hideLoading();
+                });
+
+            } catch (Exception e) {
+                Platform.runLater(this::hideLoading);
+                e.printStackTrace();
+            }
+        }).start();
     }
+
 
     @FXML
     private void loadManajemenPengiriman() throws Exception {
-        AnchorPane pane = FXMLLoader.load(getClass().getResource("/fxml/ManajemenPengiriman.fxml"));
-        contentPane.getChildren().removeIf(node -> node != userDropDown); // hapus semua kecuali userDropDown
-        AnchorPane.setTopAnchor(pane, 0.0);
-        AnchorPane.setBottomAnchor(pane, 0.0);
-        AnchorPane.setLeftAnchor(pane, 0.0);
-        AnchorPane.setRightAnchor(pane, 0.0);
-        contentPane.getChildren().add(pane);
-        userDropDown.toFront(); // pastikan tombol tetap di atas
+        showLoading();
+        new Thread(() -> {
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/ManajemenPengiriman.fxml"));
+                AnchorPane pane = loader.load();
+
+                Platform.runLater(() -> {
+                    setContentWithFade(pane);
+                    hideLoading();
+                });
+
+            } catch (Exception e) {
+                Platform.runLater(this::hideLoading);
+                e.printStackTrace();
+            }
+        }).start();
     }
 
     @FXML
     private void loadSetting() throws Exception {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/Settings.fxml"));
-            AnchorPane pane = loader.load();
-            contentPane.getChildren().removeIf(node -> node != userDropDown);
-            AnchorPane.setTopAnchor(pane, 0.0);
-            AnchorPane.setBottomAnchor(pane, 0.0);
-            AnchorPane.setLeftAnchor(pane, 0.0);
-            AnchorPane.setRightAnchor(pane, 0.0);
-            contentPane.getChildren().add(pane);
-            userDropDown.toFront();
-
-            // Simpan reference ke settings controller
-            settingsController = loader.getController();
-
-            dashboardClockLabel = null;
-            dashboardDateLabel = null;
-            
+        showLoading();
+        new Thread(() -> {
             try {
-                dashboardClockLabel = (Label) pane.lookup("#dashboardClockLabel");
-                dashboardDateLabel = (Label) pane.lookup("#dashboardDateLabel");
-            } catch (Exception e) {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/Settings.fxml"));
+                AnchorPane pane = loader.load();
+
+                settingsController = loader.getController();
+
                 dashboardClockLabel = null;
                 dashboardDateLabel = null;
+
+                try {
+                    dashboardClockLabel = (Label) pane.lookup("#dashboardClockLabel");
+                    dashboardDateLabel = (Label) pane.lookup("#dashboardDateLabel");
+                } catch (Exception e) {
+                    dashboardClockLabel = null;
+                    dashboardDateLabel = null;
+                }
+
+                Platform.runLater(() -> {
+                    setContentWithFade(pane);
+                    hideLoading();
+                });
+
+            } catch (Exception e) {
+                Platform.runLater(this::hideLoading);
+                e.printStackTrace();
             }
-            
-            System.out.println("Settings page loaded successfully");
-            System.out.println("Settings controller initialized: " + (settingsController != null));
-            
-        } catch (Exception e) {
-            System.err.println("Error loading Settings page: " + e.getMessage());
-            e.printStackTrace();
-            throw e;
-        }
+        }).start();
     }
 
     private void startDigitalClockThread() {
@@ -409,10 +412,35 @@ public class MainController implements Initializable {
         confirm.setTitle("Konfirmasi Keluar dari Akun");
         confirm.setHeaderText("Apakah Anda yakin ingin keluar dari akun anda?");
         if (confirm.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
-            Stage stage = (Stage) dashboardClockLabel.getScene().getWindow();
+            Stage stage = (Stage) userDropDown.getScene().getWindow();
             com.labpro.utils.SceneManager sceneManager = new com.labpro.utils.SceneManager(stage);
             sceneManager.showLoginPage();
         }
     }
+
+    private void showLoading() {
+        if (loadingIndicator != null) loadingIndicator.setVisible(true);
+    }
+
+    private void hideLoading() {
+        if (loadingIndicator != null) loadingIndicator.setVisible(false);
+    }
+
+    private void setContentWithFade(Node newContent) {
+        AnchorPane.setTopAnchor(newContent, 0.0);
+        AnchorPane.setBottomAnchor(newContent, 0.0);
+        AnchorPane.setLeftAnchor(newContent, 0.0);
+        AnchorPane.setRightAnchor(newContent, 0.0);
+
+        contentPane.getChildren().removeIf(node -> node != userDropDown);
+        contentPane.getChildren().add(newContent);
+        userDropDown.toFront();
+
+        FadeTransition fadeIn = new FadeTransition(Duration.millis(400), newContent);
+        fadeIn.setFromValue(0.0);
+        fadeIn.setToValue(1.0);
+        fadeIn.play();
+    }
+
 }
 
